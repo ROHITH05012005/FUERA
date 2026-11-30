@@ -38,9 +38,7 @@ import laptopImg from "@/imports/card-laptop.png";
 import megaphoneImg from "@/imports/card-megaphone.png";
 import founderImg from "@/imports/founder.png";
 import cofounderImg from "@/imports/cofounder.png";
-import ceoImg from "@/imports/ceo.png";
 import manyaImg from "@/imports/manya.png";
-import manjunathaImg from "@/imports/manjunatha.png";
 import floatingIslandImg from "@/imports/floating-island-dark.png";
 import fueraEagleArt from "@/imports/fuera-eagle-art.png";
 import OpeningSequence from "./components/OpeningSequence";
@@ -243,28 +241,12 @@ const LEADERSHIP = [
     bio: "Strategist shaping brand operations, partner networks, and product innovation roadmaps.",
   },
   {
-    name: "Rohith B",
-    role: "Chief Executive Officer (CEO)",
-    title: "Executive Leadership",
-    badge: "Executive Leadership",
-    image: ceoImg,
-    bio: "Leading execution, client relationships, and business development across all digital verticals.",
-  },
-  {
     name: "Manya H. R.",
     role: "President",
     title: "Executive Leadership",
     badge: "Operations & Strategy",
     image: manyaImg,
     bio: "Spearheading organizational vision, corporate governance, and high-level strategy across both FUERA departments.",
-  },
-  {
-    name: "Manjunatha Reddy",
-    role: "Chief Operating Officer (COO)",
-    title: "Executive Leadership",
-    badge: "Client Success",
-    image: manjunathaImg,
-    bio: "Overseeing day-to-day operations, delivery infrastructure, and operational excellence across technology and digital verticals.",
   },
 ];
 
@@ -1520,7 +1502,7 @@ export default function App() {
                       <input
                         required
                         type="text"
-                        placeholder="e.g. Rohith"
+                        placeholder="e.g. Akash"
                         className="w-full px-3.5 py-2 rounded-xl border border-white/15 bg-[#15151E] text-white placeholder-white/30 text-xs focus:outline-none focus:border-[#E6002A]"
                       />
                     </div>

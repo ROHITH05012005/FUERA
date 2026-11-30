@@ -5,9 +5,7 @@ import PageLayout from "../components/PageLayout";
 import { useSEO } from "../hooks/useSEO";
 import founderImg from "@/imports/founder.png";
 import cofounderImg from "@/imports/cofounder.png";
-import ceoImg from "@/imports/ceo.png";
 import manyaImg from "@/imports/manya.png";
-import manjunathaImg from "@/imports/manjunatha.png";
 
 // Define Executive Leaders data
 const EXECUTIVES = [
@@ -30,15 +28,6 @@ const EXECUTIVES = [
     bio: "Strategist shaping brand operations, partner networks, and product innovation roadmaps.",
   },
   {
-    name: "Rohith B",
-    role: "Chief Executive Officer (CEO)",
-    initials: "RB",
-    image: ceoImg,
-    gradient: "from-amber-500 via-orange-600 to-red-700",
-    glow: "shadow-orange-500/20",
-    bio: "Leading execution, client relationships, and business development across all digital verticals.",
-  },
-  {
     name: "Manya H. R.",
     role: "President",
     initials: "MH",
@@ -46,15 +35,6 @@ const EXECUTIVES = [
     gradient: "from-teal-400 to-emerald-600",
     glow: "shadow-emerald-500/20",
     bio: "Spearheading organizational vision, corporate governance, and high-level strategy across both FUERA departments.",
-  },
-  {
-    name: "Manjunatha Reddy",
-    role: "Chief Operating Officer (COO)",
-    initials: "MR",
-    image: manjunathaImg,
-    gradient: "from-violet-400 to-purple-600",
-    glow: "shadow-purple-500/20",
-    bio: "Overseeing day-to-day operations, delivery infrastructure, and operational excellence across technology and digital verticals.",
   },
 ];
 
