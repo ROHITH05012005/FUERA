@@ -41,6 +41,8 @@ import cofounderImg from "@/imports/cofounder.png";
 import ceoImg from "@/imports/ceo.png";
 import manyaImg from "@/imports/manya.png";
 import manjunathaImg from "@/imports/manjunatha.png";
+import floatingIslandImg from "@/imports/floating-island-dark.png";
+import fueraEagleArt from "@/imports/fuera-eagle-art.png";
 import OpeningSequence from "./components/OpeningSequence";
 import { useSEO } from "./hooks/useSEO";
 
@@ -228,6 +230,7 @@ const LEADERSHIP = [
     name: "R. Akash",
     role: "Founder",
     title: "Executive Leadership",
+    badge: "Executive Leadership",
     image: founderImg,
     bio: "Visionary leader driving the core expansion and technical direction of FUERA.",
   },
@@ -235,6 +238,7 @@ const LEADERSHIP = [
     name: "Niranjith M",
     role: "Co-Founder",
     title: "Executive Leadership",
+    badge: "Executive Leadership",
     image: cofounderImg,
     bio: "Strategist shaping brand operations, partner networks, and product innovation roadmaps.",
   },
@@ -242,6 +246,7 @@ const LEADERSHIP = [
     name: "Rohith B",
     role: "Chief Executive Officer (CEO)",
     title: "Executive Leadership",
+    badge: "Executive Leadership",
     image: ceoImg,
     bio: "Leading execution, client relationships, and business development across all digital verticals.",
   },
@@ -249,6 +254,7 @@ const LEADERSHIP = [
     name: "Manya H. R.",
     role: "President",
     title: "Executive Leadership",
+    badge: "Operations & Strategy",
     image: manyaImg,
     bio: "Spearheading organizational vision, corporate governance, and high-level strategy across both FUERA departments.",
   },
@@ -256,6 +262,7 @@ const LEADERSHIP = [
     name: "Manjunatha Reddy",
     role: "Chief Operating Officer (COO)",
     title: "Executive Leadership",
+    badge: "Client Success",
     image: manjunathaImg,
     bio: "Overseeing day-to-day operations, delivery infrastructure, and operational excellence across technology and digital verticals.",
   },
@@ -329,13 +336,17 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#121214] font-sans antialiased selection:bg-[#E6002A] selection:text-white relative">
+    <div className="min-h-screen bg-[#070709] text-[#F4F4F6] font-sans antialiased selection:bg-[#E6002A] selection:text-white relative overflow-x-hidden">
       
+      {/* ── AMBIENT RED HIGHLIGHTS ── */}
+      <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[550px] bg-[#E6002A]/[0.07] blur-[180px] pointer-events-none -z-10" />
+      <div className="fixed bottom-0 right-0 w-[600px] h-[600px] bg-[#E6002A]/[0.05] blur-[180px] pointer-events-none -z-10" />
+
       {/* ── 1. ANIMATED OPENING SEQUENCE ── */}
       {showIntro && <OpeningSequence onComplete={handleIntroComplete} />}
 
       {/* ── 2. EDITORIAL LUXURY NAVIGATION ── */}
-      <header className="sticky top-0 z-50 bg-[#FAF9F6]/80 backdrop-blur-xl border-b border-[#121214]/6 transition-all">
+      <header className="sticky top-0 z-50 bg-[#070709]/85 backdrop-blur-xl border-b border-white/[0.08] transition-all">
         {/* Main Navbar */}
         <div className="max-w-7xl mx-auto px-6 sm:px-10 h-20 flex items-center justify-between gap-8">
           {/* Logo Lockup */}
@@ -353,7 +364,7 @@ export default function App() {
               className="w-8 h-8 sm:w-9 sm:h-9 object-contain transition-transform duration-300 group-hover:scale-105"
             />
             <span
-              className="font-black text-xl sm:text-2xl tracking-[0.18em] text-[#121214] flex items-center gap-1.5"
+              className="font-black text-xl sm:text-2xl tracking-[0.18em] text-white flex items-center gap-1.5"
               style={{ fontFamily: "'Poppins', sans-serif" }}
             >
               FUERA
@@ -362,7 +373,7 @@ export default function App() {
           </a>
 
           {/* Minimal Luxury Navigation Links */}
-          <nav className="hidden md:flex items-center gap-8 text-[13px] font-medium tracking-wide text-[#121214]/70">
+          <nav className="hidden md:flex items-center gap-8 text-[13px] font-medium tracking-wide text-white/70">
             <button
               onClick={() => scrollTo("departments-section")}
               className="hover:text-[#E6002A] transition-colors cursor-pointer py-1"
@@ -416,7 +427,7 @@ export default function App() {
           {/* Mobile Hamburger Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden w-10 h-10 rounded-xl bg-white border border-[#121214]/10 flex items-center justify-center text-[#121214] cursor-pointer"
+            className="md:hidden w-10 h-10 rounded-xl bg-[#0D0D12] border border-white/10 flex items-center justify-center text-white cursor-pointer"
           >
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -429,16 +440,16 @@ export default function App() {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="md:hidden border-t border-[#121214]/8 bg-[#FAF9F6] px-6 py-6 space-y-4 overflow-hidden"
+              className="md:hidden border-t border-white/10 bg-[#070709] px-6 py-6 space-y-4 overflow-hidden"
             >
               <div className="flex flex-col gap-2">
-                <span className="text-[10px] font-mono tracking-widest text-[#121214]/40 uppercase">Departments</span>
+                <span className="text-[10px] font-mono tracking-widest text-white/40 uppercase">Departments</span>
                 <button
                   onClick={() => {
                     setActiveDept("tech");
                     scrollTo("tech-solutions");
                   }}
-                  className="flex items-center justify-between p-3 rounded-xl bg-white border border-[#121214]/8 text-left font-bold text-sm"
+                  className="flex items-center justify-between p-3 rounded-xl bg-[#0D0D12] border border-white/10 text-left font-bold text-sm text-white"
                 >
                   <span className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-[#E6002A]" />
@@ -451,7 +462,7 @@ export default function App() {
                     setMobileMenuOpen(false);
                     navigate("/digital-marketing");
                   }}
-                  className="flex items-center justify-between p-3 rounded-xl bg-white border border-[#121214]/8 text-left font-bold text-sm hover:border-[#E6002A]/40 transition-colors"
+                  className="flex items-center justify-between p-3 rounded-xl bg-[#0D0D12] border border-white/10 text-left font-bold text-sm text-white hover:border-[#E6002A]/40 transition-colors"
                 >
                   <span className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-[#E6002A]" />
@@ -461,7 +472,7 @@ export default function App() {
                 </button>
               </div>
 
-              <div className="pt-2 flex flex-col gap-2 text-sm font-semibold text-[#121214]/75">
+              <div className="pt-2 flex flex-col gap-2 text-sm font-semibold text-white/75">
                 <button onClick={() => scrollTo("synergy-matrix")} className="text-left py-1 hover:text-[#E6002A]">
                   Synergy Matrix
                 </button>
@@ -481,7 +492,7 @@ export default function App() {
                   setMobileMenuOpen(false);
                   setEnquiryModalOpen(true);
                 }}
-                className="w-full py-3.5 rounded-xl bg-[#E6002A] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2"
+                className="w-full py-3.5 rounded-xl bg-[#E6002A] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(230,0,42,0.35)]"
               >
                 <span>Request Project Consultation</span>
                 <ArrowRight size={14} />
@@ -491,253 +502,286 @@ export default function App() {
         </AnimatePresence>
       </header>
 
-      {/* ── 3. HERO: DUAL-DEPARTMENT DIGITAL EXPERIENCE ── */}
-      <section id="top" className="relative pt-12 sm:pt-20 pb-16 sm:pb-24 overflow-hidden">
-        {/* Subtle Architectural Grid Hairlines */}
+      {/* ── 3. HERO: DUAL-DEPARTMENT DIGITAL EXPERIENCE (MATCHING IMAGE 1 CONCEPT) ── */}
+      <section id="top" className="relative pt-6 sm:pt-12 pb-16 sm:pb-24 overflow-hidden">
+        {/* Subtle Architectural Grid Hairlines & Cosmic Red Spotlight */}
         <div
           className="absolute inset-0 pointer-events-none opacity-30"
           style={{
-            backgroundImage: `radial-gradient(circle at 50% 30%, rgba(230,0,42,0.06) 0%, transparent 60%),
-                              linear-gradient(to right, rgba(18,18,20,0.04) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(18,18,20,0.04) 1px, transparent 1px)`,
-            backgroundSize: "100% 100%, 6rem 6rem, 6rem 6rem",
+            backgroundImage: `radial-gradient(circle at 50% 30%, rgba(230,0,42,0.18) 0%, transparent 65%),
+                              linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)`,
+            backgroundSize: "100% 100%, 5rem 5rem, 5rem 5rem",
           }}
         />
 
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10 text-center flex flex-col items-center">
+        {/* Ambient Orbiting Laser Rings */}
+        <div className="absolute top-[42%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[300px] border border-[#E6002A]/25 rounded-[100%] pointer-events-none rotate-[-10deg] shadow-[0_0_40px_rgba(230,0,42,0.2)] animate-pulse" />
+        <div className="absolute top-[42%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[980px] h-[380px] border border-white/[0.05] rounded-[100%] pointer-events-none rotate-[6deg]" />
+
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
           
-          {/* Editorial Minimal Eyebrow */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="flex items-center gap-2 text-xs font-mono font-semibold tracking-[0.25em] text-[#E6002A] uppercase mb-6"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#E6002A]" />
-            <span>Tech Solutions &amp; Digital Marketing</span>
-          </motion.div>
-
-          {/* Editorial Headline */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl sm:text-6xl md:text-7xl font-black text-[#121214] tracking-tight leading-[1.05] max-w-5xl mb-6 uppercase"
-            style={{ fontFamily: "'Poppins', sans-serif" }}
-          >
-            BUILD THE <span className="text-[#E6002A]">FUTURE</span> OF YOUR BUSINESS.
-          </motion.h1>
-
-          {/* Editorial Subtitle */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-base sm:text-xl text-[#121214]/70 font-normal max-w-3xl leading-relaxed mb-12"
-          >
-            FUERA operates across two dedicated departments under a unified standard of excellence — precision technology engineering and data-driven creative growth.
-          </motion.p>
-
-          {/* Dual Department Hero Showcase Cards */}
-          <div id="departments-section" className="w-full grid md:grid-cols-2 gap-6 sm:gap-8 max-w-5xl text-left mb-16">
-            
-            {/* Card 01 — FUERA Tech Solutions */}
+          {/* Central Top Artwork: The 3D Low-Poly Eagle & Typography */}
+          <div className="flex flex-col items-center text-center mb-6 sm:mb-8 relative">
             <motion.div
-              initial={{ opacity: 0, y: 25 }}
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8 }}
+              className="relative w-full max-w-xl flex flex-col items-center justify-center -mb-2"
+            >
+              {/* Glowing Red Underlight Halo */}
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-32 bg-[#E6002A]/25 blur-[80px] rounded-full pointer-events-none" />
+              
+              {/* Eagle Graphic */}
+              <img
+                src={fueraEagleArt}
+                alt="FUERA Iconic Eagle"
+                className="w-full max-w-sm sm:max-w-md object-contain drop-shadow-[0_12px_40px_rgba(230,0,42,0.35)] select-none pointer-events-none"
+              />
+
+              {/* Laser Pointer down to the silhouette figure */}
+              <div className="w-[1px] h-10 bg-gradient-to-b from-[#E6002A] to-transparent relative mt-2 flex items-center justify-center">
+                <span className="w-1.5 h-1.5 rotate-45 bg-[#E6002A] shadow-[0_0_8px_#E6002A] absolute bottom-0" />
+              </div>
+            </motion.div>
+
+            {/* Editorial Central Headline */}
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              whileHover={{ y: -4 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="space-y-2 max-w-3xl mt-2"
+            >
+              <h1
+                className="text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-wider leading-none uppercase"
+                style={{ fontFamily: "'Poppins', sans-serif" }}
+              >
+                BUILD THE <span className="text-[#E6002A]">FUTURE</span> OF YOUR BUSINESS
+              </h1>
+              <p className="text-[11px] sm:text-xs font-mono tracking-[0.25em] text-white/60 uppercase">
+                Two Dedicated Departments · One Unified Standard
+              </p>
+            </motion.div>
+          </div>
+
+          {/* ── 3D HERO STAGE: LEFT CARD, CENTRAL FLOATING ISLAND, RIGHT CARD ── */}
+          <div id="departments-section" className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center mb-12 sm:mb-16 relative">
+            
+            {/* ── CARD 01: FUERA TECH SOLUTIONS (LEFT) ── */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, delay: 0.3 }}
+              whileHover={{ y: -6, scale: 1.01 }}
               onClick={() => {
                 setActiveDept("tech");
                 scrollTo("tech-solutions");
               }}
-              className="group relative bg-white border border-[#121214]/10 hover:border-[#121214]/30 rounded-3xl p-7 sm:p-9 shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between overflow-hidden"
+              className="lg:col-span-4 group relative bg-[#0D0D12]/85 backdrop-blur-2xl border border-white/10 hover:border-[#E6002A]/50 rounded-3xl p-6 sm:p-7 shadow-2xl hover:shadow-[0_20px_60px_rgba(230,0,42,0.25)] transition-all duration-500 cursor-pointer flex flex-col justify-between min-h-[360px] overflow-hidden"
             >
-              {/* Subtle top indicator bar */}
-              <div className="absolute top-0 left-0 right-0 h-1 bg-[#121214]" />
+              {/* Red Neon Orbital Ring Accent */}
+              <div className="absolute -top-10 -right-10 w-44 h-44 border border-[#E6002A]/30 rounded-full pointer-events-none group-hover:border-[#E6002A]/70 group-hover:scale-110 transition-all duration-700 shadow-[0_0_20px_rgba(230,0,42,0.15)]" />
 
-              <div>
-                <div className="flex items-center justify-between mb-6">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#E6002A]" />
-                    <span className="text-[10px] font-mono font-bold tracking-[0.25em] text-[#121214]/60 uppercase">
-                      DEPARTMENT 01
-                    </span>
-                  </div>
-                  <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-[#F4F3EE] text-[#121214]">
-                    ENGINEERING
+              <div className="relative z-10">
+                {/* Index & Badge */}
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-sm font-mono font-bold tracking-[0.25em] text-white/50">
+                    01
+                  </span>
+                  <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-white/90 border border-white/10 uppercase">
+                    Department 01
                   </span>
                 </div>
 
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <h2
-                      className="text-2xl sm:text-3xl font-black text-[#121214] mb-1.5 group-hover:text-[#E6002A] transition-colors"
-                      style={{ fontFamily: "'Poppins', sans-serif" }}
-                    >
-                      FUERA Tech Solutions
-                    </h2>
-                    <p className="text-xs font-mono font-bold tracking-wider text-[#E6002A] uppercase mb-4">
-                      Innovate. Develop. Transform.
-                    </p>
-                  </div>
-                  <div className="w-20 h-20 shrink-0 flex items-center justify-center p-1 bg-[#F9F8F6] rounded-2xl border border-[#121214]/5 group-hover:scale-105 transition-transform">
-                    <img src={laptopImg} alt="FUERA Tech Solutions" className="w-full h-full object-contain" />
-                  </div>
-                </div>
-
-                <p className="text-sm text-[#121214]/70 leading-relaxed mb-6">
-                  Specialized engineering of custom web applications, React/Next.js architectures, modern digital storefronts, and sub-second business platforms.
+                {/* Header */}
+                <h2
+                  className="text-2xl sm:text-3xl font-black text-white leading-tight mb-1"
+                  style={{ fontFamily: "'Poppins', sans-serif" }}
+                >
+                  FUERA<br />
+                  <span className="text-[#E6002A]">Tech</span> Solutions
+                </h2>
+                <p className="text-xs font-mono font-bold tracking-wider text-white/70 uppercase mb-3">
+                  Innovate. Develop. Transform.
                 </p>
 
-                <div className="grid grid-cols-2 gap-2 text-xs font-medium text-[#121214]/80 mb-6">
-                  <div className="flex items-center gap-1.5">
-                    <Check size={14} className="text-[#E6002A]" />
-                    <span>Custom Web Engines</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <Check size={14} className="text-[#E6002A]" />
-                    <span>Clean TypeScript Code</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <Check size={14} className="text-[#E6002A]" />
-                    <span>Sub-Second Load Time</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <Check size={14} className="text-[#E6002A]" />
-                    <span>Full Security &amp; SLAs</span>
-                  </div>
-                </div>
+                <p className="text-xs text-white/60 leading-relaxed mb-6 max-w-[220px]">
+                  Custom web applications, React/Next.js architectures, enterprise portals, and sub-second platforms.
+                </p>
               </div>
 
-              <div className="pt-4 border-t border-[#121214]/8 flex items-center justify-between text-xs font-bold text-[#121214]">
-                <span className="flex items-center gap-1.5 group-hover:text-[#E6002A] transition-colors">
-                  <span>Explore Tech Solutions</span>
-                  <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+              {/* Floating 3D Laptop Graphic */}
+              <div className="absolute right-2 sm:right-3 bottom-12 sm:bottom-14 w-32 sm:w-40 h-32 sm:h-40 pointer-events-none flex items-center justify-center">
+                <motion.img
+                  animate={{ y: [0, -8, 0] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                  src={laptopImg}
+                  alt="FUERA Tech Solutions Laptop"
+                  className="w-full h-full object-contain drop-shadow-[0_15px_30px_rgba(230,0,42,0.35)]"
+                />
+              </div>
+
+              {/* Interactive Arrow Button */}
+              <div className="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between">
+                <div className="w-11 h-11 rounded-full bg-black/80 border border-white/20 group-hover:border-[#E6002A] group-hover:bg-[#E6002A] text-white flex items-center justify-center transition-all duration-300 shadow-lg group-hover:scale-110">
+                  <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+                </div>
+                <span className="text-[11px] font-mono text-white/50 tracking-wider group-hover:text-white transition-colors">
+                  EXPLORE TECH →
                 </span>
-                <span className="font-mono text-[#121214]/40 text-[11px]">01 // TECH</span>
               </div>
             </motion.div>
 
-            {/* Card 02 — FUERA Digital Marketing */}
+            {/* ── CENTRAL FLOATING ROCK ISLAND WITH SILHOUETTE FIGURE ── */}
             <motion.div
-              initial={{ opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              whileHover={{ y: -4 }}
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="lg:col-span-4 flex flex-col items-center justify-center relative py-2 lg:py-0 select-none"
+            >
+              {/* Atmospheric Red Flare underneath */}
+              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-60 h-20 bg-[#E6002A]/20 blur-[50px] rounded-full pointer-events-none" />
+
+              {/* Floating Island Graphic */}
+              <motion.div
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                className="relative w-full max-w-xs sm:max-w-sm flex flex-col items-center"
+              >
+                <img
+                  src={floatingIslandImg}
+                  alt="FUERA Central Floating Island & Silhouette"
+                  className="w-full object-contain drop-shadow-[0_20px_45px_rgba(230,0,42,0.4)] pointer-events-none"
+                />
+              </motion.div>
+
+              {/* Center Badge below rock */}
+              <div className="mt-3 px-4 py-1.5 rounded-full bg-[#0D0D12]/90 border border-white/10 backdrop-blur-md text-[10px] font-mono font-bold text-white/80 tracking-[0.2em] uppercase flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#E6002A] animate-pulse" />
+                <span>TWO BRANCHES · ONE FUERA</span>
+              </div>
+            </motion.div>
+
+            {/* ── CARD 02: FUERA DIGITAL MARKETING (RIGHT) ── */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, delay: 0.4 }}
+              whileHover={{ y: -6, scale: 1.01 }}
               onClick={() => {
                 navigate("/digital-marketing");
               }}
-              className="group relative bg-white border border-[#121214]/10 hover:border-[#E6002A]/40 rounded-3xl p-7 sm:p-9 shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between overflow-hidden"
+              className="lg:col-span-4 group relative bg-[#0D0D12]/85 backdrop-blur-2xl border border-white/10 hover:border-[#E6002A]/50 rounded-3xl p-6 sm:p-7 shadow-2xl hover:shadow-[0_20px_60px_rgba(230,0,42,0.25)] transition-all duration-500 cursor-pointer flex flex-col justify-between min-h-[360px] overflow-hidden"
             >
-              {/* Subtle top indicator bar in FUERA red */}
-              <div className="absolute top-0 left-0 right-0 h-1 bg-[#E6002A]" />
+              {/* Red Neon Orbital Ring Accent */}
+              <div className="absolute -top-10 -left-10 w-44 h-44 border border-[#E6002A]/30 rounded-full pointer-events-none group-hover:border-[#E6002A]/70 group-hover:scale-110 transition-all duration-700 shadow-[0_0_20px_rgba(230,0,42,0.15)]" />
 
-              <div>
-                <div className="flex items-center justify-between mb-6">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#E6002A]" />
-                    <span className="text-[10px] font-mono font-bold tracking-[0.25em] text-[#121214]/60 uppercase">
-                      DEPARTMENT 02
-                    </span>
-                  </div>
-                  <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-[#FFEBEF] text-[#E6002A]">
-                    CREATIVE &amp; GROWTH
+              <div className="relative z-10">
+                {/* Index & Badge */}
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-sm font-mono font-bold tracking-[0.25em] text-white/50">
+                    02
+                  </span>
+                  <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#E6002A]/20 text-[#FF3355] border border-[#E6002A]/30 uppercase">
+                    Department 02
                   </span>
                 </div>
 
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <h2
-                      className="text-2xl sm:text-3xl font-black text-[#121214] mb-1.5 group-hover:text-[#E6002A] transition-colors"
-                      style={{ fontFamily: "'Poppins', sans-serif" }}
-                    >
-                      FUERA Digital Marketing
-                    </h2>
-                    <p className="text-xs font-mono font-bold tracking-wider text-[#E6002A] uppercase mb-4">
-                      Strategize. Create. Grow.
-                    </p>
-                  </div>
-                  <div className="w-20 h-20 shrink-0 flex items-center justify-center p-1 bg-[#F9F8F6] rounded-2xl border border-[#121214]/5 group-hover:scale-105 transition-transform">
-                    <img src={megaphoneImg} alt="FUERA Digital Marketing" className="w-full h-full object-contain" />
-                  </div>
-                </div>
-
-                <p className="text-sm text-[#121214]/70 leading-relaxed mb-6">
-                  Targeted performance marketing, Google &amp; Local SEO dominance, high-impact short-form video creation, and measurable full-funnel customer acquisition.
+                {/* Header */}
+                <h2
+                  className="text-2xl sm:text-3xl font-black text-white leading-tight mb-1"
+                  style={{ fontFamily: "'Poppins', sans-serif" }}
+                >
+                  FUERA<br />
+                  <span className="text-[#E6002A]">Digital</span> Marketing
+                </h2>
+                <p className="text-xs font-mono font-bold tracking-wider text-white/70 uppercase mb-3">
+                  Strategize. Create. Grow.
                 </p>
 
-                <div className="grid grid-cols-2 gap-2 text-xs font-medium text-[#121214]/80 mb-6">
-                  <div className="flex items-center gap-1.5">
-                    <Check size={14} className="text-[#E6002A]" />
-                    <span>Google SEO Dominance</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <Check size={14} className="text-[#E6002A]" />
-                    <span>Meta &amp; Google Ads (ROAS)</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <Check size={14} className="text-[#E6002A]" />
-                    <span>Viral Reels &amp; Content</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <Check size={14} className="text-[#E6002A]" />
-                    <span>Review &amp; Brand Systems</span>
-                  </div>
-                </div>
+                <p className="text-xs text-white/60 leading-relaxed mb-6 max-w-[220px]">
+                  Google SEO dominance, high-ROAS Meta Ads, viral Reels production, and dedicated interactive studio.
+                </p>
               </div>
 
-              <div className="pt-4 border-t border-[#121214]/8 flex items-center justify-between text-xs font-bold text-[#121214]">
-                <span className="flex items-center gap-1.5 group-hover:text-[#E6002A] transition-colors">
-                  <span>Explore Digital Marketing</span>
-                  <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+              {/* Floating 3D Megaphone Graphic with social badges */}
+              <div className="absolute right-2 sm:right-3 bottom-12 sm:bottom-14 w-32 sm:w-40 h-32 sm:h-40 pointer-events-none flex items-center justify-center">
+                <motion.img
+                  animate={{ y: [0, -8, 0] }}
+                  transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+                  src={megaphoneImg}
+                  alt="FUERA Digital Marketing Megaphone"
+                  className="w-full h-full object-contain drop-shadow-[0_15px_30px_rgba(230,0,42,0.35)]"
+                />
+              </div>
+
+              {/* Interactive Arrow Button */}
+              <div className="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between">
+                <div className="w-11 h-11 rounded-full bg-black/80 border border-white/20 group-hover:border-[#E6002A] group-hover:bg-[#E6002A] text-white flex items-center justify-center transition-all duration-300 shadow-lg group-hover:scale-110">
+                  <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+                </div>
+                <span className="text-[11px] font-mono text-white/50 tracking-wider group-hover:text-[#E6002A] transition-colors">
+                  ENTER STUDIO →
                 </span>
-                <span className="font-mono text-[#121214]/40 text-[11px]">02 // GROWTH</span>
               </div>
             </motion.div>
 
           </div>
 
           {/* Quick Metrics Bar */}
-          <div className="w-full max-w-5xl bg-white border border-[#121214]/8 rounded-2xl p-6 sm:p-8 shadow-2xs grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+          <div className="w-full max-w-5xl mx-auto bg-[#0D0D12] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-xl grid grid-cols-2 lg:grid-cols-4 gap-6 text-center mb-8">
             {STATS.map((s) => (
               <div key={s.label} className="space-y-1">
                 <div
-                  className="text-3xl sm:text-4xl font-black text-[#121214] tracking-tight"
+                  className="text-3xl sm:text-4xl font-black text-white tracking-tight"
                   style={{ fontFamily: "'Poppins', sans-serif" }}
                 >
                   {s.val}
                 </div>
-                <div className="text-xs font-bold text-[#121214] uppercase tracking-wider">{s.label}</div>
-                <div className="text-[11px] text-[#121214]/50">{s.sub}</div>
+                <div className="text-xs font-bold text-white/90 uppercase tracking-wider">{s.label}</div>
+                <div className="text-[11px] text-white/50">{s.sub}</div>
               </div>
             ))}
+          </div>
+
+          {/* Hero Bottom Bar (Image 1 Concept) */}
+          <div className="w-full max-w-5xl mx-auto pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono text-white/50 tracking-widest uppercase">
+            <div>© 2026 FUERA · FUTURE ERA</div>
+            <div className="flex items-center gap-2 text-white/70">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#E6002A]" />
+              <span>TWO BRANCHES — ONE FUERA</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#E6002A]" />
+            </div>
+            <div className="flex items-center gap-1.5 text-white/60">
+              <span>Powered by Innovation</span>
+              <span className="text-[#E6002A] font-bold">+</span>
+            </div>
           </div>
 
         </div>
       </section>
 
       {/* ── 4. DEPARTMENT 01: FUERA TECH SOLUTIONS DEEP DIVE ── */}
-      <section id="tech-solutions" className="py-20 sm:py-28 bg-[#F4F3EE]/60 border-t border-[#121214]/8 relative">
+      <section id="tech-solutions" className="py-20 sm:py-28 bg-[#0A0A0E] border-t border-white/[0.08] relative">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           
           {/* Department Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
             <div>
               <div className="flex items-center gap-2 mb-3">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#121214]" />
-                <span className="text-xs font-mono font-bold uppercase tracking-[0.25em] text-[#121214]">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#E6002A]" />
+                <span className="text-xs font-mono font-bold uppercase tracking-[0.25em] text-white/80">
                   DEPARTMENT 01 // DIGITAL TECHNOLOGY SOLUTIONS
                 </span>
               </div>
               <h2
-                className="text-3xl sm:text-5xl font-black text-[#121214] tracking-tight max-w-2xl"
+                className="text-3xl sm:text-5xl font-black text-white tracking-tight max-w-2xl"
                 style={{ fontFamily: "'Poppins', sans-serif" }}
               >
                 High-Performance Web &amp; Software Engineering.
               </h2>
             </div>
-            <p className="text-sm text-[#121214]/70 max-w-md leading-relaxed">
+            <p className="text-sm text-white/70 max-w-md leading-relaxed">
               We architect digital platforms built for scale, lightning-fast execution, and seamless user experiences. No templates, no bloated codebases — only custom, production-grade systems.
             </p>
           </div>
@@ -747,31 +791,31 @@ export default function App() {
             {TECH_SERVICES.map((srv) => (
               <div
                 key={srv.id}
-                className="bg-white border border-[#121214]/8 rounded-3xl p-7 sm:p-9 shadow-xs hover:border-[#121214]/25 transition-all flex flex-col justify-between group"
+                className="bg-[#0D0D12] border border-white/10 rounded-3xl p-7 sm:p-9 shadow-lg hover:border-white/25 transition-all flex flex-col justify-between group"
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <div className="w-12 h-12 rounded-2xl bg-[#FAF9F6] border border-[#121214]/10 flex items-center justify-center text-[#121214] group-hover:bg-[#121214] group-hover:text-white transition-colors">
+                    <div className="w-12 h-12 rounded-2xl bg-[#15151E] border border-white/10 flex items-center justify-center text-white group-hover:bg-[#E6002A] group-hover:text-white transition-colors">
                       <srv.icon size={22} />
                     </div>
-                    <span className="text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-[#F4F3EE] text-[#121214]">
+                    <span className="text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-white/10 text-white border border-white/10">
                       {srv.metric}
                     </span>
                   </div>
 
                   <h3
-                    className="text-xl sm:text-2xl font-bold text-[#121214] mb-3 group-hover:text-[#E6002A] transition-colors"
+                    className="text-xl sm:text-2xl font-bold text-white mb-3 group-hover:text-[#E6002A] transition-colors"
                     style={{ fontFamily: "'Poppins', sans-serif" }}
                   >
                     {srv.title}
                   </h3>
-                  <p className="text-sm text-[#121214]/70 leading-relaxed mb-6">
+                  <p className="text-sm text-white/70 leading-relaxed mb-6">
                     {srv.desc}
                   </p>
 
                   <ul className="space-y-2 mb-6">
                     {srv.features.map((f) => (
-                      <li key={f} className="text-xs text-[#121214]/80 flex items-center gap-2">
+                      <li key={f} className="text-xs text-white/80 flex items-center gap-2">
                         <Check size={14} className="text-[#E6002A] shrink-0" />
                         <span>{f}</span>
                       </li>
@@ -779,60 +823,60 @@ export default function App() {
                   </ul>
                 </div>
 
-                <div className="pt-4 border-t border-[#121214]/6 flex items-center justify-between">
+                <div className="pt-4 border-t border-white/10 flex items-center justify-between">
                   <button
                     onClick={() => {
                       setSelectedDeptForEnquiry("Department 01 — FUERA Tech Solutions");
                       setEnquiryModalOpen(true);
                     }}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#121214] hover:text-[#E6002A] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-[#E6002A] transition-colors cursor-pointer"
                   >
                     <span>Request Engineering Scope</span>
                     <ArrowRight size={13} />
                   </button>
-                  <span className="text-[10px] font-mono text-[#121214]/40">SLA GUARANTEED</span>
+                  <span className="text-[10px] font-mono text-white/40">SLA GUARANTEED</span>
                 </div>
               </div>
             ))}
           </div>
 
           {/* Department 01 Verified Case Studies */}
-          <div className="bg-white border border-[#121214]/8 rounded-3xl p-8 sm:p-10 shadow-xs">
-            <div className="flex items-center justify-between mb-8 pb-4 border-b border-[#121214]/8">
+          <div className="bg-[#0D0D12] border border-white/10 rounded-3xl p-8 sm:p-10 shadow-lg">
+            <div className="flex items-center justify-between mb-8 pb-4 border-b border-white/10">
               <div>
                 <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#E6002A] block mb-1">
                   PROVEN CLIENT WORK
                 </span>
-                <h3 className="text-xl sm:text-2xl font-black text-[#121214]">
+                <h3 className="text-xl sm:text-2xl font-black text-white">
                   Tech Solutions Case Studies
                 </h3>
               </div>
-              <span className="text-xs font-mono text-[#121214]/50">3 VERIFIED CASE STUDIES</span>
+              <span className="text-xs font-mono text-white/50">3 VERIFIED CASE STUDIES</span>
             </div>
 
             <div className="grid md:grid-cols-3 gap-6">
               {TECH_CASE_STUDIES.map((cs) => (
                 <div
                   key={cs.client}
-                  className="bg-[#FAF9F6] border border-[#121214]/6 rounded-2xl p-6 flex flex-col justify-between"
+                  className="bg-[#15151E] border border-white/[0.08] rounded-2xl p-6 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-xs font-bold text-[#121214]">{cs.client}</span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white border border-[#121214]/10 text-[#121214]/70">
+                      <span className="text-xs font-bold text-white">{cs.client}</span>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/10 border border-white/10 text-white/80">
                         {cs.industry}
                       </span>
                     </div>
-                    <div className="text-2xl font-black text-[#121214] mb-3" style={{ fontFamily: "'Poppins', sans-serif" }}>
+                    <div className="text-2xl font-black text-white mb-3" style={{ fontFamily: "'Poppins', sans-serif" }}>
                       {cs.result}
                     </div>
-                    <p className="text-xs text-[#121214]/70 leading-relaxed mb-4">
+                    <p className="text-xs text-white/70 leading-relaxed mb-4">
                       {cs.solution}
                     </p>
                   </div>
-                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#121214]/6">
+                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/10">
                     {cs.metrics.map((m) => (
-                      <span key={m} className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-white border border-[#121214]/8 text-[#121214]/80">
+                      <span key={m} className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-white/80">
                         {m}
                       </span>
                     ))}
@@ -846,7 +890,7 @@ export default function App() {
       </section>
 
       {/* ── 5. DEPARTMENT 02: FUERA DIGITAL MARKETING DEEP DIVE ── */}
-      <section id="digital-marketing" className="py-20 sm:py-28 bg-[#FAF9F6] border-t border-[#121214]/8 relative">
+      <section id="digital-marketing" className="py-20 sm:py-28 bg-[#070709] border-t border-white/[0.08] relative">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           
           {/* Department Header */}
@@ -859,19 +903,19 @@ export default function App() {
                 </span>
               </div>
               <h2
-                className="text-3xl sm:text-5xl font-black text-[#121214] tracking-tight max-w-2xl"
+                className="text-3xl sm:text-5xl font-black text-white tracking-tight max-w-2xl"
                 style={{ fontFamily: "'Poppins', sans-serif" }}
               >
                 Data-Driven Growth, SEO &amp; Visual Storytelling.
               </h2>
             </div>
-            <p className="text-sm text-[#121214]/70 max-w-md leading-relaxed">
+            <p className="text-sm text-white/70 max-w-md leading-relaxed">
               We engineer scalable customer acquisition systems that blend algorithmic performance ads, dominant local search rankings, and creative content that captures and holds attention.
             </p>
           </div>
 
           {/* Interactive Creative Reel & Shutter Theme Showcase Banner */}
-          <div className="mb-14 p-7 sm:p-9 rounded-3xl bg-gradient-to-br from-[#2c2d1e] via-[#3a3c26] to-[#121214] text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl border border-white/10 relative overflow-hidden group">
+          <div className="mb-14 p-7 sm:p-9 rounded-3xl bg-gradient-to-br from-[#1c1d18] via-[#2a2c1d] to-[#0A0A0E] text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl border border-white/15 relative overflow-hidden group">
             <div className="relative z-10">
               <div className="flex items-center gap-2 mb-3">
                 <span className="w-2 h-2 rounded-full bg-[#E6002A]" />
@@ -888,7 +932,7 @@ export default function App() {
             </div>
             <button
               onClick={() => navigate("/digital-marketing")}
-              className="relative z-10 inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#E6002A] hover:bg-[#CC0025] text-white text-xs font-bold tracking-wider uppercase shadow-xl transition-all hover:scale-105 shrink-0 cursor-pointer"
+              className="relative z-10 inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#E6002A] hover:bg-[#CC0025] text-white text-xs font-bold tracking-wider uppercase shadow-[0_4px_20px_rgba(230,0,42,0.4)] transition-all hover:scale-105 shrink-0 cursor-pointer"
             >
               <span>Launch Studio Experience</span>
               <ArrowRight size={14} />
@@ -900,31 +944,31 @@ export default function App() {
             {MARKETING_SERVICES.map((srv) => (
               <div
                 key={srv.id}
-                className="bg-white border border-[#121214]/8 rounded-3xl p-7 sm:p-9 shadow-xs hover:border-[#E6002A]/30 transition-all flex flex-col justify-between group"
+                className="bg-[#0D0D12] border border-white/10 rounded-3xl p-7 sm:p-9 shadow-lg hover:border-[#E6002A]/40 transition-all flex flex-col justify-between group"
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <div className="w-12 h-12 rounded-2xl bg-[#FAF9F6] border border-[#121214]/10 flex items-center justify-center text-[#E6002A] group-hover:bg-[#E6002A] group-hover:text-white transition-colors">
+                    <div className="w-12 h-12 rounded-2xl bg-[#15151E] border border-white/10 flex items-center justify-center text-[#FF3355] group-hover:bg-[#E6002A] group-hover:text-white transition-colors">
                       <srv.icon size={22} />
                     </div>
-                    <span className="text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-[#FFEBEF] text-[#E6002A]">
+                    <span className="text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-[#E6002A]/15 border border-[#E6002A]/30 text-[#FF3355]">
                       {srv.metric}
                     </span>
                   </div>
 
                   <h3
-                    className="text-xl sm:text-2xl font-bold text-[#121214] mb-3 group-hover:text-[#E6002A] transition-colors"
+                    className="text-xl sm:text-2xl font-bold text-white mb-3 group-hover:text-[#E6002A] transition-colors"
                     style={{ fontFamily: "'Poppins', sans-serif" }}
                   >
                     {srv.title}
                   </h3>
-                  <p className="text-sm text-[#121214]/70 leading-relaxed mb-6">
+                  <p className="text-sm text-white/70 leading-relaxed mb-6">
                     {srv.desc}
                   </p>
 
                   <ul className="space-y-2 mb-6">
                     {srv.features.map((f) => (
-                      <li key={f} className="text-xs text-[#121214]/80 flex items-center gap-2">
+                      <li key={f} className="text-xs text-white/80 flex items-center gap-2">
                         <Check size={14} className="text-[#E6002A] shrink-0" />
                         <span>{f}</span>
                       </li>
@@ -932,60 +976,60 @@ export default function App() {
                   </ul>
                 </div>
 
-                <div className="pt-4 border-t border-[#121214]/6 flex items-center justify-between">
+                <div className="pt-4 border-t border-white/10 flex items-center justify-between">
                   <button
                     onClick={() => {
                       setSelectedDeptForEnquiry("Department 02 — FUERA Digital Marketing");
                       setEnquiryModalOpen(true);
                     }}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#121214] hover:text-[#E6002A] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-[#E6002A] transition-colors cursor-pointer"
                   >
                     <span>Request Growth Strategy</span>
                     <ArrowRight size={13} />
                   </button>
-                  <span className="text-[10px] font-mono text-[#121214]/40">VERIFIED ATTRIBUTION</span>
+                  <span className="text-[10px] font-mono text-white/40">VERIFIED ATTRIBUTION</span>
                 </div>
               </div>
             ))}
           </div>
 
           {/* Department 02 Verified Case Studies */}
-          <div className="bg-white border border-[#121214]/8 rounded-3xl p-8 sm:p-10 shadow-xs">
-            <div className="flex items-center justify-between mb-8 pb-4 border-b border-[#121214]/8">
+          <div className="bg-[#0D0D12] border border-white/10 rounded-3xl p-8 sm:p-10 shadow-lg">
+            <div className="flex items-center justify-between mb-8 pb-4 border-b border-white/10">
               <div>
                 <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#E6002A] block mb-1">
                   PROVEN CLIENT WORK
                 </span>
-                <h3 className="text-xl sm:text-2xl font-black text-[#121214]">
+                <h3 className="text-xl sm:text-2xl font-black text-white">
                   Digital Marketing Case Studies
                 </h3>
               </div>
-              <span className="text-xs font-mono text-[#121214]/50">3 VERIFIED CASE STUDIES</span>
+              <span className="text-xs font-mono text-white/50">3 VERIFIED CASE STUDIES</span>
             </div>
 
             <div className="grid md:grid-cols-3 gap-6">
               {MARKETING_CASE_STUDIES.map((cs) => (
                 <div
                   key={cs.client}
-                  className="bg-[#FAF9F6] border border-[#121214]/6 rounded-2xl p-6 flex flex-col justify-between"
+                  className="bg-[#15151E] border border-white/[0.08] rounded-2xl p-6 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-xs font-bold text-[#121214]">{cs.client}</span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white border border-[#121214]/10 text-[#121214]/70">
+                      <span className="text-xs font-bold text-white">{cs.client}</span>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/10 border border-white/10 text-white/80">
                         {cs.industry}
                       </span>
                     </div>
-                    <div className="text-2xl font-black text-[#E6002A] mb-3" style={{ fontFamily: "'Poppins', sans-serif" }}>
+                    <div className="text-2xl font-black text-[#FF3355] mb-3" style={{ fontFamily: "'Poppins', sans-serif" }}>
                       {cs.result}
                     </div>
-                    <p className="text-xs text-[#121214]/70 leading-relaxed mb-4">
+                    <p className="text-xs text-white/70 leading-relaxed mb-4">
                       {cs.solution}
                     </p>
                   </div>
-                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#121214]/6">
+                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/10">
                     {cs.metrics.map((m) => (
-                      <span key={m} className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-white border border-[#121214]/8 text-[#121214]/80">
+                      <span key={m} className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-white/80">
                         {m}
                       </span>
                     ))}
@@ -999,7 +1043,7 @@ export default function App() {
       </section>
 
       {/* ── 6. SYNERGY MATRIX: WHY TWO DEPARTMENTS UNDER ONE ROOF ── */}
-      <section id="synergy-matrix" className="py-20 sm:py-24 bg-[#F4F3EE]/80 border-t border-[#121214]/8">
+      <section id="synergy-matrix" className="py-20 sm:py-24 bg-[#0A0A0E] border-t border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16">
@@ -1007,49 +1051,49 @@ export default function App() {
               THE FULL-SPECTRUM ADVANTAGE
             </span>
             <h2
-              className="text-3xl sm:text-4xl md:text-5xl font-black text-[#121214] tracking-tight mb-4 uppercase"
+              className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight mb-4 uppercase"
               style={{ fontFamily: "'Poppins', sans-serif" }}
             >
               How Tech &amp; Marketing Multiply Each Other.
             </h2>
-            <p className="text-sm sm:text-base text-[#121214]/70 leading-relaxed">
+            <p className="text-sm sm:text-base text-white/70 leading-relaxed">
               Most businesses lose revenue because their web development team and marketing agency work in separate silos. At FUERA, code and creative are engineered together from day one.
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-white border border-[#121214]/8 rounded-3xl p-7 shadow-xs">
-              <div className="w-10 h-10 rounded-xl bg-[#FAF9F6] border border-[#121214]/10 flex items-center justify-center text-[#121214] mb-5">
+            <div className="bg-[#0D0D12] border border-white/10 rounded-3xl p-7 shadow-lg">
+              <div className="w-10 h-10 rounded-xl bg-[#15151E] border border-white/10 flex items-center justify-center text-white mb-5">
                 <Zap size={20} className="text-[#E6002A]" />
               </div>
-              <h3 className="text-lg font-bold text-[#121214] mb-2" style={{ fontFamily: "'Poppins', sans-serif" }}>
+              <h3 className="text-lg font-bold text-white mb-2" style={{ fontFamily: "'Poppins', sans-serif" }}>
                 Speed Lowers Ad Cost (PPC)
               </h3>
-              <p className="text-xs text-[#121214]/70 leading-relaxed">
+              <p className="text-xs text-white/70 leading-relaxed">
                 When FUERA Tech builds a sub-second web platform, Google and Meta assign higher Quality Scores to your ads — slashing your Cost Per Click (CPC) and boosting landing page conversion.
               </p>
             </div>
 
-            <div className="bg-white border border-[#121214]/8 rounded-3xl p-7 shadow-xs">
-              <div className="w-10 h-10 rounded-xl bg-[#FAF9F6] border border-[#121214]/10 flex items-center justify-center text-[#121214] mb-5">
+            <div className="bg-[#0D0D12] border border-white/10 rounded-3xl p-7 shadow-lg">
+              <div className="w-10 h-10 rounded-xl bg-[#15151E] border border-white/10 flex items-center justify-center text-white mb-5">
                 <Search size={20} className="text-[#E6002A]" />
               </div>
-              <h3 className="text-lg font-bold text-[#121214] mb-2" style={{ fontFamily: "'Poppins', sans-serif" }}>
+              <h3 className="text-lg font-bold text-white mb-2" style={{ fontFamily: "'Poppins', sans-serif" }}>
                 Clean Code Accelerates SEO
               </h3>
-              <p className="text-xs text-[#121214]/70 leading-relaxed">
+              <p className="text-xs text-white/70 leading-relaxed">
                 Our developers write semantic HTML5 and JSON-LD schema right alongside our marketing SEO strategists, ensuring Google crawl bots index and rank your pages in record time.
               </p>
             </div>
 
-            <div className="bg-white border border-[#121214]/8 rounded-3xl p-7 shadow-xs">
-              <div className="w-10 h-10 rounded-xl bg-[#FAF9F6] border border-[#121214]/10 flex items-center justify-center text-[#121214] mb-5">
+            <div className="bg-[#0D0D12] border border-white/10 rounded-3xl p-7 shadow-lg">
+              <div className="w-10 h-10 rounded-xl bg-[#15151E] border border-white/10 flex items-center justify-center text-white mb-5">
                 <Palette size={20} className="text-[#E6002A]" />
               </div>
-              <h3 className="text-lg font-bold text-[#121214] mb-2" style={{ fontFamily: "'Poppins', sans-serif" }}>
+              <h3 className="text-lg font-bold text-white mb-2" style={{ fontFamily: "'Poppins', sans-serif" }}>
                 Brand Cohesion Builds Trust
               </h3>
-              <p className="text-xs text-[#121214]/70 leading-relaxed">
+              <p className="text-xs text-white/70 leading-relaxed">
                 Every customer touchpoint — from social Reels and Google Search to the live website checkout — feels unified, premium, and trustworthy, maximizing client lifetime value.
               </p>
             </div>
@@ -1059,7 +1103,7 @@ export default function App() {
       </section>
 
       {/* ── 7. VERIFIED EXECUTIVE LEADERSHIP TEAM ── */}
-      <section id="leadership" className="py-20 sm:py-28 bg-white border-t border-[#121214]/8">
+      <section id="leadership" className="py-20 sm:py-28 bg-[#070709] border-t border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
@@ -1068,13 +1112,13 @@ export default function App() {
                 WHO WE ARE // PROVEN LEADERSHIP
               </span>
               <h2
-                className="text-3xl sm:text-5xl font-black text-[#121214] tracking-tight"
+                className="text-3xl sm:text-5xl font-black text-white tracking-tight"
                 style={{ fontFamily: "'Poppins', sans-serif" }}
               >
                 Executive Leadership Team.
               </h2>
             </div>
-            <p className="text-sm text-[#121214]/70 max-w-md leading-relaxed">
+            <p className="text-sm text-white/70 max-w-md leading-relaxed">
               Meet the executive leadership driving FUERA's technological innovation, web development standards, and creative digital marketing strategies.
             </p>
           </div>
@@ -1083,10 +1127,10 @@ export default function App() {
             {LEADERSHIP.map((leader) => (
               <div
                 key={leader.name}
-                className="bg-[#FAF9F6] border border-[#121214]/8 rounded-3xl p-6 sm:p-7 shadow-2xs hover:shadow-sm transition-all flex flex-col justify-between group"
+                className="bg-[#0D0D12] border border-white/10 rounded-3xl p-6 sm:p-7 shadow-lg hover:border-white/20 transition-all flex flex-col justify-between group"
               >
                 <div>
-                  <div className="w-full aspect-square rounded-2xl bg-white border border-[#121214]/8 overflow-hidden mb-6 flex items-center justify-center relative">
+                  <div className="w-full aspect-square rounded-2xl bg-[#15151E] border border-white/10 overflow-hidden mb-6 flex items-center justify-center relative">
                     {leader.image ? (
                       <img
                         src={leader.image}
@@ -1094,17 +1138,17 @@ export default function App() {
                         className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                       />
                     ) : (
-                      <div className="w-20 h-20 rounded-full bg-[#121214]/5 flex items-center justify-center font-bold text-xl text-[#121214]/60">
+                      <div className="w-20 h-20 rounded-full bg-white/10 flex items-center justify-center font-bold text-xl text-white/80">
                         {leader.name.charAt(0)}
                       </div>
                     )}
-                    <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-xs text-[10px] font-mono font-bold border border-[#121214]/10">
-                      {leader.title}
+                    <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#0D0D12]/90 backdrop-blur-xs text-[10px] font-mono font-bold border border-white/10 text-white">
+                      {leader.badge || leader.title}
                     </div>
                   </div>
 
                   <h3
-                    className="text-xl font-bold text-[#121214] mb-1"
+                    className="text-xl font-bold text-white mb-1"
                     style={{ fontFamily: "'Poppins', sans-serif" }}
                   >
                     {leader.name}
@@ -1112,12 +1156,12 @@ export default function App() {
                   <p className="text-xs font-mono font-semibold text-[#E6002A] uppercase mb-3">
                     {leader.role}
                   </p>
-                  <p className="text-xs text-[#121214]/70 leading-relaxed">
+                  <p className="text-xs text-white/70 leading-relaxed">
                     {leader.bio}
                   </p>
                 </div>
 
-                <div className="pt-4 mt-6 border-t border-[#121214]/6 flex items-center justify-between text-[11px] text-[#121214]/40 font-mono">
+                <div className="pt-4 mt-6 border-t border-white/10 flex items-center justify-between text-[11px] text-white/40 font-mono">
                   <span>BANGALORE HQ</span>
                   <span>FUERA EXECUTIVE</span>
                 </div>
@@ -1129,14 +1173,14 @@ export default function App() {
       </section>
 
       {/* ── 8. CLIENT ENDORSEMENTS (VERIFIED TESTIMONIALS) ── */}
-      <section id="testimonials" className="py-20 bg-[#F4F3EE]/60 border-t border-[#121214]/8">
+      <section id="testimonials" className="py-20 bg-[#0A0A0E] border-t border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           
           <div className="text-center max-w-2xl mx-auto mb-14">
             <span className="text-[10px] font-mono font-bold uppercase tracking-[0.25em] text-[#E6002A] block mb-2">
               CLIENT TESTIMONIALS
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black text-[#121214]" style={{ fontFamily: "'Poppins', sans-serif" }}>
+            <h2 className="text-2xl sm:text-4xl font-black text-white" style={{ fontFamily: "'Poppins', sans-serif" }}>
               Trusted by Ambitious Brands.
             </h2>
           </div>
@@ -1145,7 +1189,7 @@ export default function App() {
             {TESTIMONIALS.map((t, idx) => (
               <div
                 key={idx}
-                className="bg-white border border-[#121214]/8 rounded-3xl p-7 sm:p-9 shadow-xs flex flex-col justify-between"
+                className="bg-[#0D0D12] border border-white/10 rounded-3xl p-7 sm:p-9 shadow-lg flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center gap-1 text-[#E6002A] mb-5">
@@ -1153,16 +1197,16 @@ export default function App() {
                       <Star key={i} size={15} fill="#E6002A" />
                     ))}
                   </div>
-                  <p className="text-sm sm:text-base text-[#121214]/80 leading-relaxed italic mb-6">
+                  <p className="text-sm sm:text-base text-white/80 leading-relaxed italic mb-6">
                     "{t.quote}"
                   </p>
                 </div>
-                <div className="pt-4 border-t border-[#121214]/8 flex items-center justify-between">
+                <div className="pt-4 border-t border-white/10 flex items-center justify-between">
                   <div>
-                    <div className="text-sm font-bold text-[#121214]">{t.author}</div>
-                    <div className="text-xs text-[#121214]/50">{t.company}</div>
+                    <div className="text-sm font-bold text-white">{t.author}</div>
+                    <div className="text-xs text-white/50">{t.company}</div>
                   </div>
-                  <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-[#FAF9F6] border border-[#121214]/8 text-[#121214]/70">
+                  <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white/10 border border-white/10 text-white/80">
                     {t.dept}
                   </span>
                 </div>
@@ -1174,17 +1218,17 @@ export default function App() {
       </section>
 
       {/* ── 9. BANGALORE HQ & CONSULTATION CONTACT ── */}
-      <section id="contact-section" className="py-20 sm:py-28 bg-white border-t border-[#121214]/8 relative">
+      <section id="contact-section" className="py-20 sm:py-28 bg-[#070709] border-t border-white/[0.08] relative">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           
-          <div className="bg-[#121214] text-white rounded-3xl p-8 sm:p-14 overflow-hidden relative shadow-xl">
+          <div className="bg-[#0D0D12] border border-white/10 text-white rounded-3xl p-8 sm:p-14 overflow-hidden relative shadow-2xl">
             {/* Background geometric flare */}
             <div className="absolute top-0 right-0 w-96 h-96 bg-[#E6002A]/15 rounded-full blur-3xl pointer-events-none" />
 
             <div className="grid lg:grid-cols-12 gap-10 items-center relative z-10">
               
               <div className="lg:col-span-7 space-y-6">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#E6002A] text-xs font-mono font-bold tracking-wider">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/10 text-[#FF3355] text-xs font-mono font-bold tracking-wider">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#E6002A] animate-ping" />
                   INITIATE A NEW PROJECT
                 </div>
@@ -1220,7 +1264,7 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="lg:col-span-5 bg-white/5 border border-white/10 p-6 sm:p-8 rounded-2xl backdrop-blur-sm space-y-4">
+              <div className="lg:col-span-5 bg-[#15151E]/90 border border-white/10 p-6 sm:p-8 rounded-2xl backdrop-blur-sm space-y-4 shadow-xl">
                 <h3 className="text-xl font-bold text-white mb-1">Schedule a Consultation</h3>
                 <p className="text-xs text-white/60 mb-4">
                   Select the department suited to your immediate goals:
@@ -1232,7 +1276,7 @@ export default function App() {
                       setSelectedDeptForEnquiry("Department 01 — FUERA Tech Solutions");
                       setEnquiryModalOpen(true);
                     }}
-                    className="w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white text-white hover:text-[#121214] font-semibold text-xs tracking-wider uppercase transition-all flex items-center justify-between cursor-pointer"
+                    className="w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white text-white hover:text-[#070709] font-semibold text-xs tracking-wider uppercase transition-all flex items-center justify-between cursor-pointer border border-white/10"
                   >
                     <span>01 // Tech Solutions Only</span>
                     <ArrowRight size={14} />
@@ -1243,7 +1287,7 @@ export default function App() {
                       setSelectedDeptForEnquiry("Department 02 — FUERA Digital Marketing");
                       setEnquiryModalOpen(true);
                     }}
-                    className="w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white text-white hover:text-[#121214] font-semibold text-xs tracking-wider uppercase transition-all flex items-center justify-between cursor-pointer"
+                    className="w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white text-white hover:text-[#070709] font-semibold text-xs tracking-wider uppercase transition-all flex items-center justify-between cursor-pointer border border-white/10"
                   >
                     <span>02 // Digital Marketing Only</span>
                     <ArrowRight size={14} />
@@ -1254,7 +1298,7 @@ export default function App() {
                       setSelectedDeptForEnquiry("Both Departments (Full Spectrum Integration)");
                       setEnquiryModalOpen(true);
                     }}
-                    className="w-full py-3.5 px-4 rounded-xl bg-[#E6002A] hover:bg-[#d00025] text-white font-bold text-xs tracking-wider uppercase transition-all flex items-center justify-between cursor-pointer shadow-sm"
+                    className="w-full py-3.5 px-4 rounded-xl bg-[#E6002A] hover:bg-[#CC0025] text-white font-bold text-xs tracking-wider uppercase transition-all flex items-center justify-between cursor-pointer shadow-[0_4px_20px_rgba(230,0,42,0.4)]"
                   >
                     <span>Both Departments (Full Spectrum)</span>
                     <ArrowRight size={14} />
@@ -1269,31 +1313,31 @@ export default function App() {
       </section>
 
       {/* ── 10. EDITORIAL FOOTER ── */}
-      <footer className="bg-white border-t border-[#121214]/8 pt-16 pb-12">
+      <footer className="bg-[#040406] border-t border-white/[0.08] pt-16 pb-12 text-white">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-[#121214]/8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/[0.08]">
             
             {/* Col 1 & 2: Brand & Address */}
             <div className="lg:col-span-2 space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-[#FAF9F6] border border-[#121214]/10 p-1 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-[#0D0D12] border border-white/10 p-1 flex items-center justify-center">
                   <img src={fueraLogo} alt="FUERA" className="w-full h-full object-contain" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="font-black text-xl tracking-[0.18em] text-[#121214]" style={{ fontFamily: "'Poppins', sans-serif" }}>
+                  <span className="font-black text-xl tracking-[0.18em] text-white" style={{ fontFamily: "'Poppins', sans-serif" }}>
                     FUERA
                   </span>
-                  <span className="text-[9px] font-mono tracking-widest text-[#121214]/50 uppercase">
+                  <span className="text-[9px] font-mono tracking-widest text-white/40 uppercase">
                     TWO BRANCHES • ONE FUERA
                   </span>
                 </div>
               </div>
 
-              <p className="text-xs text-[#121214]/70 leading-relaxed max-w-sm">
+              <p className="text-xs text-white/70 leading-relaxed max-w-sm">
                 Koramangala 5th Block, Bangalore, Karnataka 560068, India
               </p>
-              <p className="text-xs text-[#121214]/60 leading-relaxed">
+              <p className="text-xs text-white/50 leading-relaxed">
                 Operating with two specialized departments: FUERA Tech Solutions (digital software &amp; web architecture) and FUERA Digital Marketing (SEO, performance ads &amp; branding).
               </p>
 
@@ -1302,19 +1346,19 @@ export default function App() {
                   href="https://instagram.com/fuera.official.23"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-lg bg-[#FAF9F6] border border-[#121214]/10 flex items-center justify-center text-[#121214] hover:text-[#E6002A] transition-colors"
+                  className="w-8 h-8 rounded-lg bg-[#0D0D12] border border-white/10 flex items-center justify-center text-white/80 hover:text-[#E6002A] hover:border-[#E6002A]/40 transition-colors"
                 >
                   <Instagram size={15} />
                 </a>
                 <a
                   href="mailto:fuera.solutions.23@gmail.com"
-                  className="w-8 h-8 rounded-lg bg-[#FAF9F6] border border-[#121214]/10 flex items-center justify-center text-[#121214] hover:text-[#E6002A] transition-colors"
+                  className="w-8 h-8 rounded-lg bg-[#0D0D12] border border-white/10 flex items-center justify-center text-white/80 hover:text-[#E6002A] hover:border-[#E6002A]/40 transition-colors"
                 >
                   <Mail size={15} />
                 </a>
                 <a
                   href="tel:+919449658382"
-                  className="w-8 h-8 rounded-lg bg-[#FAF9F6] border border-[#121214]/10 flex items-center justify-center text-[#121214] hover:text-[#E6002A] transition-colors"
+                  className="w-8 h-8 rounded-lg bg-[#0D0D12] border border-white/10 flex items-center justify-center text-white/80 hover:text-[#E6002A] hover:border-[#E6002A]/40 transition-colors"
                 >
                   <Phone size={15} />
                 </a>
@@ -1323,11 +1367,11 @@ export default function App() {
 
             {/* Col 3: Department 01 */}
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-widest text-[#121214] mb-4 font-mono flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#121214]" />
+              <h4 className="text-xs font-bold uppercase tracking-widest text-white mb-4 font-mono flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-white/60" />
                 01 Tech Solutions
               </h4>
-              <ul className="space-y-2 text-xs text-[#121214]/70">
+              <ul className="space-y-2 text-xs text-white/60">
                 <li><button onClick={() => scrollTo("tech-solutions")} className="hover:text-[#E6002A]">Website Development</button></li>
                 <li><button onClick={() => scrollTo("tech-solutions")} className="hover:text-[#E6002A]">Custom Web Software</button></li>
                 <li><button onClick={() => scrollTo("tech-solutions")} className="hover:text-[#E6002A]">E-Commerce Engines</button></li>
@@ -1338,15 +1382,15 @@ export default function App() {
 
             {/* Col 4: Department 02 */}
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-widest text-[#121214] mb-4 font-mono flex items-center gap-1.5">
+              <h4 className="text-xs font-bold uppercase tracking-widest text-white mb-4 font-mono flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#E6002A]" />
                 02 Digital Marketing
               </h4>
-              <ul className="space-y-2 text-xs text-[#121214]/70">
+              <ul className="space-y-2 text-xs text-white/60">
                 <li>
                   <button
                     onClick={() => navigate("/digital-marketing")}
-                    className="font-bold text-[#E6002A] hover:underline flex items-center gap-1 cursor-pointer text-left"
+                    className="font-bold text-[#FF3355] hover:underline flex items-center gap-1 cursor-pointer text-left"
                   >
                     <span>★ Interactive Studio Reel</span>
                     <ArrowRight size={11} />
@@ -1362,10 +1406,10 @@ export default function App() {
 
             {/* Col 5: Company & Quick Links */}
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-widest text-[#121214] mb-4 font-mono">
+              <h4 className="text-xs font-bold uppercase tracking-widest text-white mb-4 font-mono">
                 Company
               </h4>
-              <ul className="space-y-2 text-xs text-[#121214]/70">
+              <ul className="space-y-2 text-xs text-white/60">
                 <li><button onClick={() => scrollTo("leadership")} className="hover:text-[#E6002A]">Executive Leadership</button></li>
                 <li><button onClick={() => scrollTo("synergy-matrix")} className="hover:text-[#E6002A]">Synergy Matrix</button></li>
                 <li><button onClick={() => navigate("/case-studies")} className="hover:text-[#E6002A]">Case Studies Archive</button></li>
@@ -1376,7 +1420,7 @@ export default function App() {
 
           </div>
 
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#121214]/50">
+          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/40">
             <div>© 2026 FUERA Tech Solutions. All rights reserved.</div>
             <div className="flex items-center gap-6">
               <span>Bangalore, Karnataka 560068</span>
@@ -1398,18 +1442,18 @@ export default function App() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-[#121214]/60 backdrop-blur-sm"
+              className="absolute inset-0 bg-black/80 backdrop-blur-md"
               onClick={() => setEnquiryModalOpen(false)}
             />
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
-              className="relative z-10 w-full max-w-lg bg-[#FAF9F6] rounded-3xl p-6 sm:p-8 shadow-2xl border border-[#121214]/10 text-left"
+              className="relative z-10 w-full max-w-lg bg-[#0D0D12] rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/15 text-left text-white"
             >
               <button
                 onClick={() => setEnquiryModalOpen(false)}
-                className="absolute top-5 right-5 w-8 h-8 rounded-full bg-white border border-[#121214]/10 hover:bg-[#121214] hover:text-white flex items-center justify-center text-[#121214] transition-colors cursor-pointer"
+                className="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#15151E] border border-white/10 hover:bg-white hover:text-[#070709] flex items-center justify-center text-white transition-colors cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -1420,20 +1464,20 @@ export default function App() {
                   Direct Project Inquiry
                 </span>
               </div>
-              <h3 className="text-2xl font-black text-[#121214] mb-1" style={{ fontFamily: "'Poppins', sans-serif" }}>
+              <h3 className="text-2xl font-black text-white mb-1" style={{ fontFamily: "'Poppins', sans-serif" }}>
                 Start Your Engagement
               </h3>
-              <p className="text-xs text-[#121214]/70 mb-5">
+              <p className="text-xs text-white/70 mb-5">
                 Our Bangalore team will review your requirements and provide an engineering &amp; growth proposal within 24 hours.
               </p>
 
               {formSubmitted ? (
                 <div className="py-8 text-center space-y-3">
-                  <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-full bg-emerald-950/60 border border-emerald-500/40 text-emerald-400 mx-auto flex items-center justify-center">
                     <CheckCircle size={24} />
                   </div>
-                  <h4 className="text-lg font-bold text-[#121214]">Consultation Request Received</h4>
-                  <p className="text-xs text-[#121214]/70 max-w-sm mx-auto">
+                  <h4 className="text-lg font-bold text-white">Consultation Request Received</h4>
+                  <p className="text-xs text-white/70 max-w-sm mx-auto">
                     Thank you. The FUERA leadership team in Bangalore has received your project details and will connect with you promptly.
                   </p>
                   <button
@@ -1441,7 +1485,7 @@ export default function App() {
                       setFormSubmitted(false);
                       setEnquiryModalOpen(false);
                     }}
-                    className="mt-4 px-6 py-2.5 rounded-full bg-[#121214] text-white text-xs font-bold uppercase tracking-wider"
+                    className="mt-4 px-6 py-2.5 rounded-full bg-white/10 hover:bg-white hover:text-[#070709] text-white text-xs font-bold uppercase tracking-wider transition-all"
                   >
                     Close Window
                   </button>
@@ -1456,64 +1500,64 @@ export default function App() {
                 >
                   {/* Department Selector */}
                   <div>
-                    <label className="text-xs font-semibold text-[#121214] block mb-1">
+                    <label className="text-xs font-semibold text-white/90 block mb-1">
                       Target Department *
                     </label>
                     <select
                       value={selectedDeptForEnquiry}
                       onChange={(e) => setSelectedDeptForEnquiry(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl border border-[#121214]/15 bg-white text-xs font-medium focus:outline-none focus:border-[#E6002A]"
+                      className="w-full px-4 py-2.5 rounded-xl border border-white/15 bg-[#15151E] text-white text-xs font-medium focus:outline-none focus:border-[#E6002A]"
                     >
-                      <option value="Both Departments (Full Spectrum Integration)">Both Departments (Tech + Marketing Integration)</option>
-                      <option value="Department 01 — FUERA Tech Solutions">Department 01 — FUERA Tech Solutions (Web &amp; Software)</option>
-                      <option value="Department 02 — FUERA Digital Marketing">Department 02 — FUERA Digital Marketing (SEO &amp; Ads)</option>
+                      <option value="Both Departments (Full Spectrum Integration)" className="bg-[#15151E] text-white">Both Departments (Tech + Marketing Integration)</option>
+                      <option value="Department 01 — FUERA Tech Solutions" className="bg-[#15151E] text-white">Department 01 — FUERA Tech Solutions (Web &amp; Software)</option>
+                      <option value="Department 02 — FUERA Digital Marketing" className="bg-[#15151E] text-white">Department 02 — FUERA Digital Marketing (SEO &amp; Ads)</option>
                     </select>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="text-xs font-semibold text-[#121214] block mb-1">Your Name *</label>
+                      <label className="text-xs font-semibold text-white/90 block mb-1">Your Name *</label>
                       <input
                         required
                         type="text"
                         placeholder="e.g. Rohith"
-                        className="w-full px-3.5 py-2 rounded-xl border border-[#121214]/15 bg-white text-xs focus:outline-none focus:border-[#E6002A]"
+                        className="w-full px-3.5 py-2 rounded-xl border border-white/15 bg-[#15151E] text-white placeholder-white/30 text-xs focus:outline-none focus:border-[#E6002A]"
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-semibold text-[#121214] block mb-1">Phone / WhatsApp *</label>
+                      <label className="text-xs font-semibold text-white/90 block mb-1">Phone / WhatsApp *</label>
                       <input
                         required
                         type="tel"
                         placeholder="+91 94496 58382"
-                        className="w-full px-3.5 py-2 rounded-xl border border-[#121214]/15 bg-white text-xs focus:outline-none focus:border-[#E6002A]"
+                        className="w-full px-3.5 py-2 rounded-xl border border-white/15 bg-[#15151E] text-white placeholder-white/30 text-xs focus:outline-none focus:border-[#E6002A]"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-xs font-semibold text-[#121214] block mb-1">Corporate Email *</label>
+                    <label className="text-xs font-semibold text-white/90 block mb-1">Corporate Email *</label>
                     <input
                       required
                       type="email"
                       placeholder="name@company.com"
-                      className="w-full px-3.5 py-2 rounded-xl border border-[#121214]/15 bg-white text-xs focus:outline-none focus:border-[#E6002A]"
+                      className="w-full px-3.5 py-2 rounded-xl border border-white/15 bg-[#15151E] text-white placeholder-white/30 text-xs focus:outline-none focus:border-[#E6002A]"
                     />
                   </div>
 
                   <div>
-                    <label className="text-xs font-semibold text-[#121214] block mb-1">Project Goals &amp; Scope *</label>
+                    <label className="text-xs font-semibold text-white/90 block mb-1">Project Goals &amp; Scope *</label>
                     <textarea
                       required
                       rows={3}
                       placeholder="Outline your website, software, or digital marketing objectives..."
-                      className="w-full px-3.5 py-2 rounded-xl border border-[#121214]/15 bg-white text-xs focus:outline-none focus:border-[#E6002A] resize-none"
+                      className="w-full px-3.5 py-2 rounded-xl border border-white/15 bg-[#15151E] text-white placeholder-white/30 text-xs focus:outline-none focus:border-[#E6002A] resize-none"
                     ></textarea>
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full py-3 bg-[#121214] hover:bg-[#E6002A] text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all cursor-pointer shadow-xs"
+                    className="w-full py-3 bg-[#E6002A] hover:bg-[#CC0025] text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all cursor-pointer shadow-[0_4px_20px_rgba(230,0,42,0.35)]"
                   >
                     Send Project Inquiry
                   </button>

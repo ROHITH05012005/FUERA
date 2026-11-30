@@ -30,23 +30,23 @@
 }
 
 .dark {
-  --background: #FAF9F6;
-  --foreground: #121214;
-  --card: #FFFFFF;
-  --card-foreground: #121214;
-  --popover: #FFFFFF;
-  --popover-foreground: #121214;
+  --background: #070709;
+  --foreground: #F4F4F6;
+  --card: #0D0D12;
+  --card-foreground: #F4F4F6;
+  --popover: #0D0D12;
+  --popover-foreground: #F4F4F6;
   --primary: #E6002A;
-  --primary-hover: #CC0025;
+  --primary-hover: #FF1A43;
   --primary-foreground: #FFFFFF;
-  --secondary: #F1EFEB;
-  --secondary-foreground: #121214;
-  --muted: #F1EFEB;
-  --muted-foreground: #6B6B73;
+  --secondary: #16161D;
+  --secondary-foreground: #F4F4F6;
+  --muted: #16161D;
+  --muted-foreground: #8E8E9A;
   --accent: #E6002A;
   --accent-foreground: #FFFFFF;
-  --border: rgba(18, 18, 20, 0.08);
-  --input: #FFFFFF;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: #121218;
   --ring: #E6002A;
 }
 

@@ -46,24 +46,24 @@ export default function OpeningSequence({ onComplete }: OpeningSequenceProps) {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.02 }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#FAF9F6] text-[#121214] overflow-hidden select-none"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#070709] text-[#F4F4F6] overflow-hidden select-none"
         >
           {/* Subtle architectural coordinates and corner markers */}
-          <div className="absolute top-6 left-6 text-[10px] font-mono tracking-[0.25em] text-[#121214]/40 uppercase flex items-center gap-2">
+          <div className="absolute top-6 left-6 text-[10px] font-mono tracking-[0.25em] text-white/40 uppercase flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-[#E6002A]" />
             FUERA // 01 TECH • 02 MARKETING
           </div>
 
-          <div className="absolute top-6 right-6 text-[10px] font-mono tracking-[0.25em] text-[#121214]/40 uppercase hidden sm:block">
+          <div className="absolute top-6 right-6 text-[10px] font-mono tracking-[0.25em] text-white/40 uppercase hidden sm:block">
             BANGALORE [HQ] • 12.9352° N, 77.6245° E
           </div>
 
-          <div className="absolute bottom-6 left-6 text-[10px] font-mono tracking-[0.2em] text-[#121214]/35 uppercase">
+          <div className="absolute bottom-6 left-6 text-[10px] font-mono tracking-[0.2em] text-white/35 uppercase">
             BRAND ARCHITECTURE 2026
           </div>
 
           {/* Minimalist Drawing Lines (controlled & sophisticated) */}
-          <svg className="absolute inset-0 w-full h-full pointer-events-none stroke-[#121214]/10" strokeWidth="1">
+          <svg className="absolute inset-0 w-full h-full pointer-events-none stroke-white/10" strokeWidth="1">
             {/* Center horizontal axis */}
             <motion.line
               x1="0"
@@ -133,7 +133,7 @@ export default function OpeningSequence({ onComplete }: OpeningSequenceProps) {
                 initial={{ y: "100%", opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.75, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                className="text-4xl sm:text-5xl font-black tracking-[0.28em] text-[#121214] uppercase pl-[0.28em]"
+                className="text-4xl sm:text-5xl font-black tracking-[0.28em] text-white uppercase pl-[0.28em]"
                 style={{ fontFamily: "'Poppins', sans-serif" }}
               >
                 FUERA
@@ -146,7 +146,7 @@ export default function OpeningSequence({ onComplete }: OpeningSequenceProps) {
                 initial={{ y: "100%", opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.65, delay: 0.9, ease: [0.16, 1, 0.3, 1] }}
-                className="flex items-center gap-3 text-xs sm:text-sm font-medium tracking-[0.2em] text-[#121214]/75 uppercase mt-1"
+                className="flex items-center gap-3 text-xs sm:text-sm font-medium tracking-[0.2em] text-white/80 uppercase mt-1"
               >
                 <span>Tech Solutions</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-[#E6002A]" />
@@ -157,14 +157,14 @@ export default function OpeningSequence({ onComplete }: OpeningSequenceProps) {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.5, delay: 1.2 }}
-                className="text-[11px] font-mono tracking-[0.35em] text-[#121214]/40 uppercase mt-3"
+                className="text-[11px] font-mono tracking-[0.35em] text-white/40 uppercase mt-3"
               >
                 TWO BRANCHES • ONE FUERA
               </motion.div>
             </div>
 
             {/* Micro loading progress line */}
-            <div className="w-48 h-[2px] bg-[#121214]/10 rounded-full mt-8 overflow-hidden">
+            <div className="w-48 h-[2px] bg-white/10 rounded-full mt-8 overflow-hidden">
               <motion.div
                 initial={{ width: "0%" }}
                 animate={{ width: "100%" }}
@@ -177,10 +177,10 @@ export default function OpeningSequence({ onComplete }: OpeningSequenceProps) {
           {/* Interactive Skip Button */}
           <button
             onClick={onComplete}
-            className="absolute bottom-6 right-6 text-[11px] font-mono tracking-[0.18em] text-[#121214]/50 hover:text-[#E6002A] uppercase transition-colors flex items-center gap-1.5 cursor-pointer"
+            className="absolute bottom-6 right-6 text-[11px] font-mono tracking-[0.18em] text-white/50 hover:text-[#E6002A] uppercase transition-colors flex items-center gap-1.5 cursor-pointer"
           >
             <span>Skip Intro</span>
-            <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#121214]/5 border border-[#121214]/10">ESC</span>
+            <span className="text-[9px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-white/70">ESC</span>
           </button>
         </motion.div>
       )}
