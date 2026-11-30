@@ -32,15 +32,14 @@ import {
   Eye,
   RotateCcw,
 } from "lucide-react";
-import fueraLogo from "@/imports/fuera-logo.png";
-import fueraEmblem from "@/imports/fuera-eagle-emblem.png";
+import fueraBrandLogo from "@/imports/fuera-brand-logo.png";
+import fueraTechLogo from "@/imports/fuera-tech-solutions-logo.png";
 import laptopImg from "@/imports/card-laptop.png";
 import megaphoneImg from "@/imports/card-megaphone.png";
 import founderImg from "@/imports/founder.png";
 import cofounderImg from "@/imports/cofounder.png";
 import manyaImg from "@/imports/manya.png";
 import floatingIslandImg from "@/imports/floating-island-dark.png";
-import fueraEagleArt from "@/imports/fuera-eagle-art.png";
 import OpeningSequence from "./components/OpeningSequence";
 import { useSEO } from "./hooks/useSEO";
 
@@ -338,20 +337,13 @@ export default function App() {
               e.preventDefault();
               scrollTo("top");
             }}
-            className="flex items-center gap-3 group cursor-pointer select-none"
+            className="flex items-center group cursor-pointer select-none"
           >
             <img
-              src={fueraLogo}
+              src={fueraBrandLogo}
               alt="FUERA"
-              className="w-8 h-8 sm:w-9 sm:h-9 object-contain transition-transform duration-300 group-hover:scale-105"
+              className="h-8 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_4px_14px_rgba(230,0,42,0.25)]"
             />
-            <span
-              className="font-black text-xl sm:text-2xl tracking-[0.18em] text-white flex items-center gap-1.5"
-              style={{ fontFamily: "'Poppins', sans-serif" }}
-            >
-              FUERA
-              <span className="w-1.5 h-1.5 rounded-full bg-[#E6002A]" />
-            </span>
           </a>
 
           {/* Minimal Luxury Navigation Links */}
@@ -433,7 +425,7 @@ export default function App() {
                 >
                   <span className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-[#E6002A]" />
-                    01 FUraTech Solutions (Interactive 3D)
+                    01 FUERA Tech Solutions (Interactive 3D)
                   </span>
                   <ArrowRight size={14} className="text-[#C90024]" />
                 </button>
@@ -512,11 +504,11 @@ export default function App() {
               {/* Glowing Red Underlight Halo */}
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-32 bg-[#E6002A]/25 blur-[80px] rounded-full pointer-events-none" />
               
-              {/* Eagle Graphic */}
+              {/* Official FUERA Brand Logo */}
               <img
-                src={fueraEagleArt}
-                alt="FUERA Iconic Eagle"
-                className="w-full max-w-sm sm:max-w-md object-contain drop-shadow-[0_12px_40px_rgba(230,0,42,0.35)] select-none pointer-events-none"
+                src={fueraBrandLogo}
+                alt="FUERA"
+                className="w-full max-w-md sm:max-w-lg object-contain drop-shadow-[0_14px_42px_rgba(230,0,42,0.35)] select-none pointer-events-none my-2 sm:my-4"
               />
 
               {/* Laser Pointer down to the silhouette figure */}
@@ -765,17 +757,21 @@ export default function App() {
             </p>
           </div>
 
-          {/* Interactive 3D FUraTech Solutions Experience Banner */}
+          {/* Interactive 3D FUERA Tech Solutions Experience Banner */}
           <div className="mb-14 p-7 sm:p-9 rounded-3xl bg-gradient-to-br from-[#14060a] via-[#111111] to-[#080808] text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl border border-[#C90024]/30 relative overflow-hidden group">
             <div className="relative z-10">
-              <div className="flex items-center gap-2 mb-3">
-                <span className="w-2 h-2 rounded-full bg-[#C90024]" />
-                <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#C90024]">
-                  DEDICATED FURATECH SOLUTIONS EXPERIENCE
+              <div className="flex flex-wrap items-center gap-3 mb-4">
+                <img
+                  src={fueraTechLogo}
+                  alt="FUERA Tech Solutions"
+                  className="h-10 sm:h-12 w-auto object-contain drop-shadow-[0_4px_16px_rgba(201,0,36,0.3)] select-none"
+                />
+                <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#C90024] px-3 py-1 rounded-full bg-[#C90024]/10 border border-[#C90024]/30">
+                  DEDICATED 3D EXPERIENCE
                 </span>
               </div>
               <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-white mb-2" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                Explore FUraTech Solutions — 3D Interactive Showcase
+                Explore FUERA Tech Solutions — 3D Interactive Showcase
               </h3>
               <p className="text-xs sm:text-sm text-white/75 max-w-xl leading-relaxed">
                 Step inside our scroll-driven WebGL engineering showcase featuring custom web applications, AI &amp; automation workflows, cloud architecture, and cybersecurity systems.
@@ -1324,18 +1320,15 @@ export default function App() {
             
             {/* Col 1 & 2: Brand & Address */}
             <div className="lg:col-span-2 space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-[#0D0D12] border border-white/10 p-1 flex items-center justify-center">
-                  <img src={fueraLogo} alt="FUERA" className="w-full h-full object-contain" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="font-black text-xl tracking-[0.18em] text-white" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                    FUERA
-                  </span>
-                  <span className="text-[9px] font-mono tracking-widest text-white/40 uppercase">
-                    TWO BRANCHES • ONE FUERA
-                  </span>
-                </div>
+              <div className="flex flex-col items-start gap-1.5">
+                <img
+                  src={fueraBrandLogo}
+                  alt="FUERA"
+                  className="h-9 sm:h-10 w-auto object-contain select-none"
+                />
+                <span className="text-[9px] font-mono tracking-widest text-white/40 uppercase">
+                  TWO BRANCHES • ONE FUERA
+                </span>
               </div>
 
               <p className="text-xs text-white/70 leading-relaxed max-w-sm">
@@ -1381,7 +1374,7 @@ export default function App() {
                     onClick={() => navigate("/tech-solutions")}
                     className="font-bold text-[#FF3355] hover:underline flex items-center gap-1 cursor-pointer text-left"
                   >
-                    <span>★ Interactive 3D FUraTech</span>
+                    <span>★ FUERA Tech Solutions 3D</span>
                     <ArrowRight size={11} />
                   </button>
                 </li>

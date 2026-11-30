@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import fueraEmblem from "@/imports/fuera-eagle-emblem.png";
+import fueraBrandLogo from "@/imports/fuera-brand-logo.png";
 
 interface OpeningSequenceProps {
   onComplete: () => void;
@@ -99,46 +99,35 @@ export default function OpeningSequence({ onComplete }: OpeningSequenceProps) {
 
           {/* Centerpiece Content Box */}
           <div className="relative z-10 flex flex-col items-center text-center px-6 max-w-xl">
-            {/* Emblem Reveal */}
-            <div className="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center mb-6">
+            {/* Official FUERA Brand Logo Reveal */}
+            <div className="relative flex items-center justify-center mb-6 px-6 py-4">
               {/* Subtle pulsing red halo */}
               <motion.div
                 initial={{ scale: 0.6, opacity: 0 }}
-                animate={{ scale: 1.25, opacity: [0, 0.25, 0.15] }}
+                animate={{ scale: 1.2, opacity: [0, 0.28, 0.16] }}
                 transition={{ duration: 1.4, repeat: Infinity, repeatType: "reverse" }}
-                className="absolute inset-0 rounded-full bg-[#E6002A]/20 blur-xl"
+                className="absolute inset-0 rounded-full bg-[#E6002A]/25 blur-2xl"
               />
 
               {/* Minimal geometric brackets framing logo */}
               <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
+                initial={{ opacity: 0, scale: 0.85 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5, delay: 0.3 }}
-                className="absolute -inset-2 border border-[#E6002A]/30 rounded-2xl"
+                className="absolute inset-0 border border-[#E6002A]/30 rounded-2xl"
               />
 
               <motion.img
-                src={fueraEmblem}
-                alt="FUERA Emblem"
-                initial={{ opacity: 0, scale: 0.8, y: 10 }}
+                src={fueraBrandLogo}
+                alt="FUERA"
+                initial={{ opacity: 0, scale: 0.86, y: 12 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                className="w-full h-full object-contain filter drop-shadow-sm"
+                transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+                className="relative z-10 w-64 sm:w-80 h-auto object-contain drop-shadow-[0_8px_28px_rgba(230,0,42,0.35)]"
               />
             </div>
 
-            {/* Typographic reveal: FUERA */}
-            <div className="overflow-hidden mb-2">
-              <motion.h1
-                initial={{ y: "100%", opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.75, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                className="text-4xl sm:text-5xl font-black tracking-[0.28em] text-white uppercase pl-[0.28em]"
-                style={{ fontFamily: "'Poppins', sans-serif" }}
-              >
-                FUERA
-              </motion.h1>
-            </div>
+            <h1 className="sr-only">FUERA</h1>
 
             {/* Department duality subtitle reveal */}
             <div className="overflow-hidden flex flex-col items-center">

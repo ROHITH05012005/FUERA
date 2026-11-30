@@ -81,19 +81,14 @@
 
     <!-- Centerpiece Content Box -->
     <div class="relative z-10 flex flex-col items-center text-center px-6 max-w-xl">
-      <!-- Emblem Reveal -->
-      <div class="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center mb-6">
+      <!-- Brand Logo Reveal -->
+      <div class="relative flex items-center justify-center mb-6 px-6 py-4">
         <div class="absolute inset-0 rounded-full bg-[#E6002A]/20 blur-xl animate-pulse"></div>
-        <div class="absolute -inset-2 border border-white/10 rounded-2xl"></div>
-        <img src="public/fuera-eagle-emblem.png" alt="FUERA Emblem" class="w-full h-full object-contain filter drop-shadow-sm" />
+        <div class="absolute inset-0 border border-[#E6002A]/30 rounded-2xl"></div>
+        <img src="public/fuera-brand-logo.png" alt="FUERA" class="relative z-10 w-64 sm:w-80 h-auto object-contain drop-shadow-[0_8px_28px_rgba(230,0,42,0.35)]" />
       </div>
 
-      <!-- Typographic reveal: FUERA -->
-      <div class="overflow-hidden mb-2">
-        <h1 class="text-4xl sm:text-5xl font-black tracking-[0.28em] text-white uppercase pl-[0.28em]" style="font-family: 'Poppins', sans-serif;">
-          FUERA
-        </h1>
-      </div>
+      <h1 class="sr-only">FUERA</h1>
 
       <!-- Department duality subtitle reveal -->
       <div class="overflow-hidden flex flex-col items-center">
@@ -125,12 +120,8 @@
     <!-- Main Navigation Bar -->
     <div class="max-w-7xl mx-auto px-6 sm:px-10 h-20 flex items-center justify-between gap-8">
       <!-- Logo Lockup -->
-      <a href="#top" class="flex items-center gap-3 group cursor-pointer select-none">
-        <img src="public/fuera-logo.png" alt="FUERA" class="w-8 h-8 sm:w-9 sm:h-9 object-contain transition-transform duration-300 group-hover:scale-105" />
-        <span class="font-black text-xl sm:text-2xl tracking-[0.18em] text-white flex items-center gap-1.5" style="font-family: 'Poppins', sans-serif;">
-          FUERA
-          <span class="w-1.5 h-1.5 rounded-full bg-[#E6002A]"></span>
-        </span>
+      <a href="#top" class="flex items-center group cursor-pointer select-none">
+        <img src="public/fuera-brand-logo.png" alt="FUERA" class="h-8 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_4px_14px_rgba(230,0,42,0.25)]" />
       </a>
 
       <!-- Minimal Luxury Navigation Links -->
@@ -210,8 +201,8 @@
           <!-- Glowing Red Underlight Halo -->
           <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-32 bg-[#E6002A]/25 blur-[80px] rounded-full pointer-events-none"></div>
           
-          <!-- Eagle Graphic -->
-          <img src="public/fuera-eagle-art.png" alt="FUERA Iconic Eagle" class="w-full max-w-sm sm:max-w-md object-contain drop-shadow-[0_12px_40px_rgba(230,0,42,0.35)] select-none pointer-events-none" />
+          <!-- Official FUERA Brand Logo -->
+          <img src="public/fuera-brand-logo.png" alt="FUERA" class="w-full max-w-md sm:max-w-lg object-contain drop-shadow-[0_14px_42px_rgba(230,0,42,0.35)] select-none pointer-events-none my-2 sm:my-4" />
 
           <!-- Laser Pointer down to the silhouette figure -->
           <div class="w-[1px] h-10 bg-gradient-to-b from-[#E6002A] to-transparent relative mt-2 flex items-center justify-center">
@@ -964,14 +955,9 @@
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/[0.08]">
         
         <div class="lg:col-span-2 space-y-4">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-[#0D0D12] border border-white/10 p-1 flex items-center justify-center">
-              <img src="public/fuera-logo.png" alt="FUERA" class="w-full h-full object-contain" />
-            </div>
-            <div class="flex flex-col">
-              <span class="font-black text-xl tracking-[0.18em] text-white" style="font-family: 'Poppins', sans-serif;">FUERA</span>
-              <span class="text-[9px] font-mono tracking-widest text-white/40 uppercase">TWO BRANCHES • ONE FUERA</span>
-            </div>
+          <div class="flex flex-col items-start gap-1.5">
+            <img src="public/fuera-brand-logo.png" alt="FUERA" class="h-9 sm:h-10 w-auto object-contain select-none" />
+            <span class="text-[9px] font-mono tracking-widest text-white/40 uppercase">TWO BRANCHES • ONE FUERA</span>
           </div>
 
           <p class="text-xs text-white/70 leading-relaxed max-w-sm">

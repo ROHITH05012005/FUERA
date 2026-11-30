@@ -63,6 +63,7 @@ import {
 import { FuratechParticles } from "./FuratechParticles";
 import { FuratechWebGLFallback } from "./FuratechWebGLFallback";
 import { FuratechMobileExperience } from "./FuratechMobileExperience";
+import fueraTechLogo from "@/imports/fuera-tech-solutions-logo.png";
 
 export interface FuratechDragonExperienceProps {
   onStartProject: (scope?: string) => void;
@@ -71,9 +72,10 @@ export interface FuratechDragonExperienceProps {
 
 type Frame = { p: number; intro: number; hint: number };
 
-const TITLE = "FURATECH";
+const TITLE = "FUERA";
 const SUBTITLE = "TECH SOLUTIONS";
-const STUDIO = "FUERA TECHNOLOGY";
+const STUDIO = "FUERA TECH SOLUTIONS";
+const COVER_KICKER = "DEPARTMENT 01";
 const YEAR = "2026";
 const SPECIMEN_WORD = "INNOVATE";
 
@@ -515,9 +517,10 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
   const outline = st.outline ? outlineId : undefined;
   const titleCap = fitCap(TITLE, st.weight, 0, COVER_TITLE.width, COVER_TITLE.cap);
   const titleW = (layoutWord(TITLE, st.weight).width * titleCap) / 100;
+  const subCap = fitCap(SUBTITLE, WEIGHTS.bold, 8, titleW, 46);
   const specCap = fitCap(SPECIMEN_WORD, WEIGHTS.regular, 36, 620, 102);
   const letters = TITLE.split("");
-  const studioW = (layoutWord(STUDIO, WEIGHTS.bold, 6).width * 15) / 100;
+  const brandW = (layoutWord("FUERA", WEIGHTS.bold, 6).width * 15) / 100;
   const reach = smooth(0.2, 0.6, localT(f.p, LAST));
 
   const selectedService =
@@ -532,23 +535,31 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
         background: bg,
         overflow: "clip",
       }}
-      aria-label="FUraTech Solutions interactive 3D engineering showcase"
+      aria-label="FUERA Tech Solutions interactive 3D engineering showcase"
     >
       {/* ── FLOATING TOP BRAND HUD BAR ── */}
       <div className="fixed top-0 inset-x-0 z-40 pointer-events-none px-6 py-4 flex items-center justify-between">
-        <button
-          onClick={onNavigateHome}
-          data-ui=""
-          className="pointer-events-auto inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#111111]/85 hover:bg-[#C90024] text-[#F5F5F5] text-xs font-mono uppercase tracking-wider backdrop-blur-xl border border-white/10 transition-all shadow-xl cursor-pointer group"
-        >
-          <span className="transition-transform group-hover:-translate-x-0.5">←</span>
-          <span>FUERA Home</span>
-        </button>
+        <div className="pointer-events-auto flex items-center gap-3">
+          <button
+            onClick={onNavigateHome}
+            data-ui=""
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#111111]/88 hover:bg-[#C90024] text-[#F5F5F5] text-xs font-mono uppercase tracking-wider backdrop-blur-xl border border-white/10 transition-all shadow-xl cursor-pointer group"
+          >
+            <span className="transition-transform group-hover:-translate-x-0.5">←</span>
+            <span>FUERA Home</span>
+          </button>
+
+          <img
+            src={fueraTechLogo}
+            alt="FUERA Tech Solutions"
+            className="hidden sm:block h-8 w-auto object-contain drop-shadow-[0_4px_16px_rgba(201,0,36,0.28)] select-none"
+          />
+        </div>
 
         <div className="pointer-events-auto flex items-center gap-3">
           <div className="hidden lg:flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#111111]/85 border border-white/10 backdrop-blur-xl text-[11px] font-mono tracking-[0.2em] text-[#A0A0A0] uppercase">
             <span className="w-1.5 h-1.5 rounded-full bg-[#C90024] animate-pulse" />
-            <span>FUraTech // Dept 01</span>
+            <span>Dept 01 // Tech Solutions</span>
           </div>
           <button
             onClick={() => onStartProject("Enterprise Web Engineering")}
@@ -754,7 +765,7 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
                 reveal={rev[0]}
               />
               <Word
-                text={STUDIO}
+                text={COVER_KICKER}
                 x={613}
                 y={423}
                 cap={18}
@@ -778,7 +789,7 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
                 text={SUBTITLE}
                 x={800 - titleW / 2}
                 y={736}
-                cap={52}
+                cap={subCap}
                 weight={WEIGHTS.bold}
                 tracking={8}
                 fill={INK_CRIMSON}
@@ -808,7 +819,7 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
             <g opacity={vis[1]}>
               <g opacity={rev[1]}>
                 <Word
-                  text={STUDIO}
+                  text={TITLE}
                   x={61}
                   y={88}
                   cap={15}
@@ -816,10 +827,10 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
                   tracking={6}
                   fill={INK_MUTED}
                 />
-                <rect x={61 + studioW + 12} y={70} width={2} height={20} fill={INK_CRIMSON} />
+                <rect x={61 + brandW + 12} y={70} width={2} height={20} fill={INK_CRIMSON} />
                 <Word
-                  text={TITLE}
-                  x={61 + studioW + 26}
+                  text={SUBTITLE}
+                  x={61 + brandW + 26}
                   y={88}
                   cap={15}
                   weight={WEIGHTS.bold}
@@ -900,7 +911,7 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
               />
               <g opacity={rev[2]}>
                 <Label
-                  text="03 // TECHNOLOGY SERVICES"
+                  text="03 // FUERA TECH SOLUTIONS"
                   x={800}
                   y={162}
                   cap={9}
@@ -1075,6 +1086,14 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
                 fill={INK_PRIMARY}
                 reveal={rev[5]}
               />
+              <Label
+                text={SUBTITLE}
+                x={88}
+                y={858}
+                cap={8}
+                fill={INK_CRIMSON}
+                opacity={rev[5]}
+              />
             </g>
           ) : null}
 
@@ -1186,7 +1205,7 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
                 opacity: vis[0] * smooth(0.25, 0.9, f.intro),
                 pointerEvents: vis[0] > 0.35 ? "auto" : "none",
                 left: 196,
-                top: 754,
+                top: 764,
                 width: 780,
               }}
               className="absolute"
@@ -1285,7 +1304,7 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
                   Scaling Modern Enterprises Through Technology, Automation &amp; Custom Software.
                 </h3>
                 <p className="text-[16px] text-[#A0A0A0] max-w-4xl mx-auto leading-relaxed">
-                  FUraTech replaces brittle workflows and static templates with modular software, AI orchestration, and cloud infrastructure built to accelerate revenue and resilience.
+                  FUERA Tech Solutions replaces brittle workflows and static templates with modular software, AI orchestration, and cloud infrastructure built to accelerate revenue and resilience.
                 </p>
               </div>
             </div>
@@ -1640,9 +1659,16 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
               className="absolute"
             >
               <div className="bg-[#111111]/92 backdrop-blur-2xl border border-[#C90024]/40 rounded-3xl p-8 space-y-5 shadow-[0_28px_80px_rgba(0,0,0,0.9)]">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#080808] border border-white/10 text-[12px] font-mono font-bold tracking-[0.2em] text-[#C90024] uppercase">
-                  <Layers size={14} />
-                  <span>07 // LET&apos;S BUILD THE FUTURE</span>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#080808] border border-white/10 text-[12px] font-mono font-bold tracking-[0.2em] text-[#C90024] uppercase">
+                    <Layers size={14} />
+                    <span>07 // LET&apos;S BUILD THE FUTURE</span>
+                  </div>
+                  <img
+                    src={fueraTechLogo}
+                    alt="FUERA Tech Solutions"
+                    className="h-7 w-auto object-contain opacity-95"
+                  />
                 </div>
 
                 <h2
@@ -1654,7 +1680,7 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
                 </h2>
 
                 <p className="text-[16px] text-[#A0A0A0] leading-relaxed">
-                  From high-speed platforms and custom web software to autonomous AI pipelines — partner with FUraTech Solutions in Bangalore to architect what comes next.
+                  From high-speed platforms and custom web software to autonomous AI pipelines — partner with FUERA Tech Solutions in Bangalore to architect what comes next.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -1670,12 +1696,12 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
                     className="px-6 py-3.5 rounded-full bg-[#080808] hover:bg-white hover:text-[#080808] text-[#F5F5F5] border border-white/20 text-[14px] font-semibold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer"
                   >
                     <Mail size={15} className="text-[#C90024]" />
-                    <span>Contact FUraTech</span>
+                    <span>Contact FUERA Tech</span>
                   </button>
                 </div>
 
                 <div className="pt-4 border-t border-white/10 flex items-center justify-between text-[13px] font-mono text-[#A0A0A0]">
-                  <span>FUERA — Future ERA</span>
+                  <span>FUERA TECH SOLUTIONS — Future ERA</span>
                   <span>Move cursor toward energy node →</span>
                 </div>
               </div>

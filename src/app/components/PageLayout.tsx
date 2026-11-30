@@ -5,8 +5,7 @@ import {
   Phone, Mail, MapPin, Instagram, Facebook, Linkedin, MessageCircle
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-import fueraLogo from "@/imports/image-4.png";
-import fueraWordmark from "@/imports/image-7.png";
+import fueraBrandLogo from "@/imports/fuera-brand-logo.png";
 import EnquiryModal from "./ui/EnquiryModal";
 
 const SERVICES_LIST = [
@@ -21,20 +20,14 @@ function FueraLogo() {
   const navigate = useNavigate();
   return (
     <div
-      className="cursor-pointer shrink-0 flex items-center gap-2.5 group select-none"
+      className="cursor-pointer shrink-0 flex items-center group select-none"
       onClick={() => navigate("/")}
     >
       <img
-        src={fueraLogo}
-        alt="FUERA Emblem"
-        className="h-10 sm:h-11 w-auto object-contain transition-transform group-hover:scale-105"
+        src={fueraBrandLogo}
+        alt="FUERA"
+        className="h-8 sm:h-10 w-auto object-contain transition-transform group-hover:scale-105 drop-shadow-[0_4px_14px_rgba(232,28,46,0.25)]"
       />
-      <div className="flex flex-col justify-center -space-y-0.5">
-        <span className="text-white font-black text-xl sm:text-2xl tracking-[0.16em] leading-tight">FUERA</span>
-        <span className="text-[9px] text-white/50 tracking-[0.18em] font-medium flex items-center gap-1">
-          <span className="text-[#e81c2e]">•</span> Build the Future <span className="text-[#e81c2e]">•</span>
-        </span>
-      </div>
     </div>
   );
 }

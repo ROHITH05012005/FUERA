@@ -43,6 +43,7 @@ import {
 } from "./furatechData";
 import { FuratechParticles } from "./FuratechParticles";
 import { FuratechWebGLFallback } from "./FuratechWebGLFallback";
+import fueraTechLogo from "@/imports/fuera-tech-solutions-logo.png";
 
 interface FuratechMobileExperienceProps {
   reducedMotion: boolean;
@@ -93,7 +94,7 @@ export const FuratechMobileExperience: React.FC<FuratechMobileExperienceProps> =
   }, []);
 
   const weight = styleSpec(styleMode).weight;
-  const boxes = React.useMemo(() => gripBoxes("FURATECH", weight), [weight]);
+  const boxes = React.useMemo(() => gripBoxes("FUERA", weight), [weight]);
   const cfgRef = React.useRef({ reducedMotion, rgb, boxes });
   cfgRef.current = { reducedMotion, rgb, boxes };
 
@@ -389,7 +390,7 @@ export const FuratechMobileExperience: React.FC<FuratechMobileExperienceProps> =
             <span>FUERA</span>
           </button>
           <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-[#F5F5F5] uppercase">
-            FUraTech <span className="text-[#C90024]">•</span> 0{activeChapter + 1}/07
+            FUERA TECH <span className="text-[#C90024]">•</span> 0{activeChapter + 1}/07
           </span>
           <button
             onClick={() => onStartProject("Enterprise Web Engineering")}
@@ -408,20 +409,17 @@ export const FuratechMobileExperience: React.FC<FuratechMobileExperienceProps> =
           <div className="space-y-4 mt-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#111111]/90 border border-[#C90024]/40 text-[10px] font-mono tracking-[0.22em] text-[#C90024] uppercase">
               <span className="w-1.5 h-1.5 rounded-full bg-[#C90024]" />
-              <span>FUERA TECHNOLOGY • 2026</span>
+              <span>DEPARTMENT 01 • 2026</span>
             </div>
 
-            <div>
-              <h1
-                className="text-4xl sm:text-5xl font-black tracking-tight text-[#F5F5F5] leading-[1.02]"
-                style={{ fontFamily: "'Poppins', sans-serif" }}
-              >
-                FUraTech
-                <span className="block text-[#C90024] text-2xl sm:text-3xl tracking-[0.14em] uppercase mt-1">
-                  TECH SOLUTIONS
-                </span>
-              </h1>
-              <p className="mt-3 text-sm sm:text-base italic text-[#F5F5F5]/90 font-medium">
+            <div className="space-y-3">
+              <img
+                src={fueraTechLogo}
+                alt="FUERA Tech Solutions"
+                className="w-64 sm:w-80 h-auto object-contain drop-shadow-[0_12px_32px_rgba(201,0,36,0.3)] select-none"
+              />
+              <h1 className="sr-only">FUERA Tech Solutions</h1>
+              <p className="mt-2 text-sm sm:text-base italic text-[#F5F5F5]/90 font-medium">
                 Engineering Tomorrow. Building Today.
               </p>
               <p className="mt-2 text-xs sm:text-sm text-[#A0A0A0] max-w-md leading-relaxed">
@@ -739,7 +737,7 @@ export const FuratechMobileExperience: React.FC<FuratechMobileExperienceProps> =
             </h2>
 
             <p className="text-xs sm:text-sm text-[#A0A0A0] leading-relaxed">
-              Partner with FUraTech Solutions — engineered in Bangalore for ambitious startups and enterprises worldwide.
+              Partner with FUERA Tech Solutions — engineered in Bangalore for ambitious startups and enterprises worldwide.
             </p>
 
             <div className="space-y-2.5 pt-2">
@@ -755,7 +753,7 @@ export const FuratechMobileExperience: React.FC<FuratechMobileExperienceProps> =
                 className="w-full py-3.5 px-5 rounded-full bg-[#080808] border border-white/15 text-[#F5F5F5] font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Mail size={14} className="text-[#C90024]" />
-                <span>Contact FUraTech</span>
+                <span>Contact FUERA Tech</span>
               </button>
             </div>
           </div>

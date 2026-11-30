@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Routes, Route } from "react-router";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router";
 import App from "./app/App.tsx";
 import ClientsPage from "./app/pages/ClientsPage.tsx";
 import CaseStudiesPage from "./app/pages/CaseStudiesPage.tsx";
@@ -29,7 +29,8 @@ createRoot(document.getElementById("root")!).render(
       <Route path="/about" element={<LeadershipPage />} />
       <Route path="/digital-marketing" element={<DigitalMarketingPage />} />
       <Route path="/tech-solutions" element={<TechSolutionsPage />} />
-      <Route path="/furatech" element={<TechSolutionsPage />} />
+      <Route path="/fuera-tech-solutions" element={<TechSolutionsPage />} />
+      <Route path="/furatech" element={<Navigate to="/tech-solutions" replace />} />
       <Route path="/privacy" element={<PrivacyPage />} />
       <Route path="/terms" element={<TermsPage />} />
       <Route path="/services/:serviceId" element={<ServicePage />} />

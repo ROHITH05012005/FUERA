@@ -10,9 +10,9 @@ export default function TechSolutionsPage() {
   const [selectedScope, setSelectedScope] = useState("Enterprise Web Engineering");
 
   useSEO({
-    title: "FUraTech Solutions — Build the Future of Your Business | FUERA Technology",
+    title: "FUERA Tech Solutions — Build the Future of Your Business | FUERA",
     description:
-      "FUraTech Solutions (FUERA — Future ERA): Custom website development, web applications, software engineering, AI & automation, cloud solutions, cybersecurity, and data analytics.",
+      "FUERA Tech Solutions (Department 01 — FUERA): Custom website development, web applications, software engineering, AI & automation, cloud solutions, cybersecurity, and data analytics.",
     path: "/tech-solutions",
   });
 

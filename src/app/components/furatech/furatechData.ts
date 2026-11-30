@@ -27,7 +27,7 @@ export const FURATECH_CHAPTERS: FuratechChapterMeta[] = [
     id: "brand-introduction",
     index: "01",
     navLabel: "Intro",
-    title: "FURATECH",
+    title: "FUERA TECH SOLUTIONS",
     kicker: "BRAND INTRODUCTION",
     restProgress: 0.02,
   },
