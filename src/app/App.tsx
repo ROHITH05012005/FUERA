@@ -334,39 +334,10 @@ export default function App() {
       {/* ── 1. ANIMATED OPENING SEQUENCE ── */}
       {showIntro && <OpeningSequence onComplete={handleIntroComplete} />}
 
-      {/* ── 2. EDITORIAL TOP TICKER & NAVIGATION ── */}
-      <header className="sticky top-0 z-40 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-[#121214]/8 transition-all">
-        {/* Subtle Brand Meta Bar */}
-        <div className="hidden lg:flex items-center justify-between px-8 py-1.5 text-[10px] font-mono tracking-[0.2em] text-[#121214]/50 border-b border-[#121214]/5 bg-[#F4F3EE]/60">
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1.5 font-bold text-[#E6002A]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#E6002A] animate-pulse" />
-              FUERA TWO-DEPARTMENT ARCHITECTURE
-            </span>
-            <span>•</span>
-            <span>BANGALORE HQ: KORAMANGALA 5TH BLOCK</span>
-          </div>
-          <div className="flex items-center gap-6">
-            <button
-              onClick={replayIntro}
-              className="hover:text-[#E6002A] flex items-center gap-1 cursor-pointer transition-colors"
-            >
-              <RotateCcw size={10} />
-              <span>REPLAY INTRO</span>
-            </button>
-            <span>•</span>
-            <a href="tel:+919449658382" className="hover:text-[#E6002A] transition-colors">
-              +91 94496 58382
-            </a>
-            <span>•</span>
-            <a href="mailto:fuera.solutions.23@gmail.com" className="hover:text-[#E6002A] transition-colors">
-              fuera.solutions.23@gmail.com
-            </a>
-          </div>
-        </div>
-
+      {/* ── 2. EDITORIAL LUXURY NAVIGATION ── */}
+      <header className="sticky top-0 z-50 bg-[#FAF9F6]/80 backdrop-blur-xl border-b border-[#121214]/6 transition-all">
         {/* Main Navbar */}
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-6">
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 h-20 flex items-center justify-between gap-8">
           {/* Logo Lockup */}
           <a
             href="#top"
@@ -374,94 +345,71 @@ export default function App() {
               e.preventDefault();
               scrollTo("top");
             }}
-            className="flex items-center gap-3.5 group cursor-pointer select-none"
+            className="flex items-center gap-3 group cursor-pointer select-none"
           >
-            <div className="w-10 h-10 rounded-xl bg-white border border-[#121214]/10 p-1 shadow-xs flex items-center justify-center transition-transform group-hover:scale-105">
-              <img src={fueraLogo} alt="FUERA Emblem" className="w-full h-full object-contain" />
-            </div>
-            <div className="flex flex-col">
-              <div className="flex items-center gap-1.5 leading-none">
-                <span className="font-black text-2xl tracking-[0.2em] text-[#121214]" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                  FUERA
-                </span>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#E6002A]" />
-              </div>
-              <span className="text-[9px] font-mono tracking-[0.22em] text-[#121214]/50 uppercase mt-0.5">
-                TECH SOLUTIONS & DIGITAL MARKETING
-              </span>
-            </div>
+            <img
+              src={fueraLogo}
+              alt="FUERA"
+              className="w-8 h-8 sm:w-9 sm:h-9 object-contain transition-transform duration-300 group-hover:scale-105"
+            />
+            <span
+              className="font-black text-xl sm:text-2xl tracking-[0.18em] text-[#121214] flex items-center gap-1.5"
+              style={{ fontFamily: "'Poppins', sans-serif" }}
+            >
+              FUERA
+              <span className="w-1.5 h-1.5 rounded-full bg-[#E6002A]" />
+            </span>
           </a>
 
-          {/* Department Quick Filter Tabs */}
-          <nav className="hidden md:flex items-center gap-1 bg-[#EFECE6] p-1 rounded-full border border-[#121214]/5 text-xs font-medium">
+          {/* Minimal Luxury Navigation Links */}
+          <nav className="hidden md:flex items-center gap-8 text-[13px] font-medium tracking-wide text-[#121214]/70">
             <button
-              onClick={() => {
-                setActiveDept("all");
-                scrollTo("departments-section");
-              }}
-              className={`px-4 py-1.5 rounded-full transition-all cursor-pointer ${
-                activeDept === "all"
-                  ? "bg-white text-[#121214] font-bold shadow-xs"
-                  : "text-[#121214]/60 hover:text-[#121214]"
-              }`}
+              onClick={() => scrollTo("departments-section")}
+              className="hover:text-[#E6002A] transition-colors cursor-pointer py-1"
             >
-              Unified Brand
+              About
             </button>
             <button
               onClick={() => {
                 setActiveDept("tech");
                 scrollTo("tech-solutions");
               }}
-              className={`px-4 py-1.5 rounded-full transition-all flex items-center gap-1.5 cursor-pointer ${
-                activeDept === "tech"
-                  ? "bg-[#121214] text-white font-bold shadow-xs"
-                  : "text-[#121214]/60 hover:text-[#121214]"
-              }`}
+              className="hover:text-[#E6002A] transition-colors cursor-pointer py-1 flex items-center gap-1.5"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#E6002A]" />
-              01 Tech Solutions
+              <span>Tech Solutions</span>
             </button>
             <button
-              onClick={() => {
-                navigate("/digital-marketing");
-              }}
-              className="px-4 py-1.5 rounded-full transition-all flex items-center gap-1.5 cursor-pointer text-[#121214]/70 hover:text-[#E6002A] hover:bg-[#121214]/5"
-              title="Open FUERA Digital Marketing Experience"
+              onClick={() => navigate("/digital-marketing")}
+              className="hover:text-[#E6002A] transition-colors cursor-pointer py-1 flex items-center gap-1.5"
             >
+              <span>Digital Marketing</span>
               <span className="w-1.5 h-1.5 rounded-full bg-[#E6002A]" />
-              02 Digital Marketing
-            </button>
-          </nav>
-
-          {/* Right Action Links */}
-          <div className="hidden lg:flex items-center gap-5 text-xs font-semibold">
-            <button
-              onClick={() => scrollTo("synergy-matrix")}
-              className="text-[#121214]/70 hover:text-[#E6002A] transition-colors cursor-pointer"
-            >
-              Synergy
             </button>
             <button
               onClick={() => scrollTo("case-studies")}
-              className="text-[#121214]/70 hover:text-[#E6002A] transition-colors cursor-pointer"
+              className="hover:text-[#E6002A] transition-colors cursor-pointer py-1"
             >
               Case Studies
             </button>
             <button
               onClick={() => scrollTo("leadership")}
-              className="text-[#121214]/70 hover:text-[#E6002A] transition-colors cursor-pointer"
+              className="hover:text-[#E6002A] transition-colors cursor-pointer py-1"
             >
               Leadership
             </button>
+          </nav>
+
+          {/* Right Action CTA Button */}
+          <div className="hidden sm:flex items-center gap-4">
             <button
               onClick={() => {
                 setSelectedDeptForEnquiry("Both Departments (Full Spectrum)");
                 setEnquiryModalOpen(true);
               }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#121214] hover:bg-[#E6002A] text-white text-xs font-bold tracking-wider uppercase transition-all shadow-xs cursor-pointer group"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#E6002A] hover:bg-[#CC0025] text-white text-xs font-semibold tracking-wider uppercase transition-all shadow-[0_4px_16px_rgba(230,0,42,0.28)] hover:shadow-[0_6px_24px_rgba(230,0,42,0.45)] hover:scale-[1.02] cursor-pointer group"
             >
-              <span>Consultation</span>
-              <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+              <span>Get in Touch</span>
+              <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
             </button>
           </div>
 
@@ -558,19 +506,15 @@ export default function App() {
 
         <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10 text-center flex flex-col items-center">
           
-          {/* Eyebrow Pill */}
+          {/* Editorial Minimal Eyebrow */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-[#121214]/10 shadow-xs mb-8"
+            className="flex items-center gap-2 text-xs font-mono font-semibold tracking-[0.25em] text-[#E6002A] uppercase mb-6"
           >
-            <span className="w-2 h-2 rounded-full bg-[#E6002A] animate-pulse" />
-            <span className="text-[11px] font-mono font-bold tracking-[0.25em] text-[#121214] uppercase">
-              TWO BRANCHES • ONE FUERA
-            </span>
-            <span className="text-[#121214]/30">•</span>
-            <span className="text-[11px] font-mono text-[#121214]/60">BANGALORE, INDIA</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#E6002A]" />
+            <span>Tech Solutions &amp; Digital Marketing</span>
           </motion.div>
 
           {/* Editorial Headline */}
