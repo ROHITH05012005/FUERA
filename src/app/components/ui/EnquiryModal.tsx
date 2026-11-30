@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { X, Check, ArrowRight } from "lucide-react";
 import { WEB3FORMS_ACCESS_KEY } from "../../helpers";
@@ -6,20 +6,27 @@ import { WEB3FORMS_ACCESS_KEY } from "../../helpers";
 interface EnquiryModalProps {
   open: boolean;
   onClose: () => void;
+  initialScope?: string;
 }
 
-export default function EnquiryModal({ open, onClose }: EnquiryModalProps) {
+export default function EnquiryModal({ open, onClose, initialScope }: EnquiryModalProps) {
   const [form, setForm] = useState({
     name: "",
     company: "",
     email: "",
     phone: "",
-    scope: "Enterprise Web Engineering",
+    scope: initialScope || "Enterprise Web Engineering",
     message: "",
     privacy: false
   });
   const [done, setDone] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (open && initialScope) {
+      setForm(v => ({ ...v, scope: initialScope }));
+    }
+  }, [open, initialScope]);
 
   const set = (k: string) => (e: any) =>
     setForm(v => ({
@@ -177,6 +184,13 @@ export default function EnquiryModal({ open, onClose }: EnquiryModalProps) {
                   className={`${inputCls} cursor-pointer`}
                 >
                   <option value="Enterprise Web Engineering" className="bg-[#0b0b10] text-white">Enterprise Web Engineering</option>
+                  <option value="Website Development" className="bg-[#0b0b10] text-white">Website Development</option>
+                  <option value="Web Applications" className="bg-[#0b0b10] text-white">Web Applications</option>
+                  <option value="Software Development" className="bg-[#0b0b10] text-white">Software Development</option>
+                  <option value="AI & Automation" className="bg-[#0b0b10] text-white">AI &amp; Automation</option>
+                  <option value="Cloud Solutions" className="bg-[#0b0b10] text-white">Cloud Solutions</option>
+                  <option value="Cybersecurity" className="bg-[#0b0b10] text-white">Cybersecurity</option>
+                  <option value="Data & Analytics" className="bg-[#0b0b10] text-white">Data &amp; Analytics</option>
                   <option value="AI & Intelligent Automation" className="bg-[#0b0b10] text-white">AI & Intelligent Automation</option>
                   <option value="Performance Growth Systems" className="bg-[#0b0b10] text-white">Performance Growth Systems</option>
                   <option value="Brand Identity & Experience Design" className="bg-[#0b0b10] text-white">Brand Identity & Experience Design</option>

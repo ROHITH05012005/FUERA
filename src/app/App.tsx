@@ -363,13 +363,11 @@ export default function App() {
               About
             </button>
             <button
-              onClick={() => {
-                setActiveDept("tech");
-                scrollTo("tech-solutions");
-              }}
+              onClick={() => navigate("/tech-solutions")}
               className="hover:text-[#E6002A] transition-colors cursor-pointer py-1 flex items-center gap-1.5"
             >
               <span>Tech Solutions</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C90024]" />
             </button>
             <button
               onClick={() => navigate("/digital-marketing")}
@@ -428,16 +426,16 @@ export default function App() {
                 <span className="text-[10px] font-mono tracking-widest text-white/40 uppercase">Departments</span>
                 <button
                   onClick={() => {
-                    setActiveDept("tech");
-                    scrollTo("tech-solutions");
+                    setMobileMenuOpen(false);
+                    navigate("/tech-solutions");
                   }}
-                  className="flex items-center justify-between p-3 rounded-xl bg-[#0D0D12] border border-white/10 text-left font-bold text-sm text-white"
+                  className="flex items-center justify-between p-3 rounded-xl bg-[#0D0D12] border border-white/10 text-left font-bold text-sm text-white hover:border-[#C90024]/40 transition-colors"
                 >
                   <span className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-[#E6002A]" />
-                    01 FUERA Tech Solutions
+                    01 FUraTech Solutions (Interactive 3D)
                   </span>
-                  <ArrowRight size={14} />
+                  <ArrowRight size={14} className="text-[#C90024]" />
                 </button>
                 <button
                   onClick={() => {
@@ -556,8 +554,7 @@ export default function App() {
               transition={{ duration: 0.7, delay: 0.3 }}
               whileHover={{ y: -6, scale: 1.01 }}
               onClick={() => {
-                setActiveDept("tech");
-                scrollTo("tech-solutions");
+                navigate("/tech-solutions");
               }}
               className="lg:col-span-4 group relative bg-[#0D0D12]/85 backdrop-blur-2xl border border-white/10 hover:border-[#E6002A]/50 rounded-3xl p-6 sm:p-7 shadow-2xl hover:shadow-[0_20px_60px_rgba(230,0,42,0.25)] transition-all duration-500 cursor-pointer flex flex-col justify-between min-h-[360px] overflow-hidden"
             >
@@ -766,6 +763,31 @@ export default function App() {
             <p className="text-sm text-white/70 max-w-md leading-relaxed">
               We architect digital platforms built for scale, lightning-fast execution, and seamless user experiences. No templates, no bloated codebases — only custom, production-grade systems.
             </p>
+          </div>
+
+          {/* Interactive 3D FUraTech Solutions Experience Banner */}
+          <div className="mb-14 p-7 sm:p-9 rounded-3xl bg-gradient-to-br from-[#14060a] via-[#111111] to-[#080808] text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl border border-[#C90024]/30 relative overflow-hidden group">
+            <div className="relative z-10">
+              <div className="flex items-center gap-2 mb-3">
+                <span className="w-2 h-2 rounded-full bg-[#C90024]" />
+                <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#C90024]">
+                  DEDICATED FURATECH SOLUTIONS EXPERIENCE
+                </span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-white mb-2" style={{ fontFamily: "'Poppins', sans-serif" }}>
+                Explore FUraTech Solutions — 3D Interactive Showcase
+              </h3>
+              <p className="text-xs sm:text-sm text-white/75 max-w-xl leading-relaxed">
+                Step inside our scroll-driven WebGL engineering showcase featuring custom web applications, AI &amp; automation workflows, cloud architecture, and cybersecurity systems.
+              </p>
+            </div>
+            <button
+              onClick={() => navigate("/tech-solutions")}
+              className="relative z-10 inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#C90024] hover:bg-[#a8001e] text-white text-xs font-bold tracking-wider uppercase shadow-[0_4px_20px_rgba(201,0,36,0.4)] transition-all hover:scale-105 shrink-0 cursor-pointer"
+            >
+              <span>Launch Tech Experience</span>
+              <ArrowRight size={14} />
+            </button>
           </div>
 
           {/* Tech Services Grid */}
@@ -1354,6 +1376,15 @@ export default function App() {
                 01 Tech Solutions
               </h4>
               <ul className="space-y-2 text-xs text-white/60">
+                <li>
+                  <button
+                    onClick={() => navigate("/tech-solutions")}
+                    className="font-bold text-[#FF3355] hover:underline flex items-center gap-1 cursor-pointer text-left"
+                  >
+                    <span>★ Interactive 3D FUraTech</span>
+                    <ArrowRight size={11} />
+                  </button>
+                </li>
                 <li><button onClick={() => scrollTo("tech-solutions")} className="hover:text-[#E6002A]">Website Development</button></li>
                 <li><button onClick={() => scrollTo("tech-solutions")} className="hover:text-[#E6002A]">Custom Web Software</button></li>
                 <li><button onClick={() => scrollTo("tech-solutions")} className="hover:text-[#E6002A]">E-Commerce Engines</button></li>
