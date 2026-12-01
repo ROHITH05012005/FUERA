@@ -83,13 +83,13 @@ export const FuratechMobileExperience: React.FC<FuratechMobileExperienceProps> =
 
   const tracks = React.useMemo(() => SCENES.map((s) => makeTrack(s)), []);
   const rgb = React.useMemo(() => {
-    const skin = parseHex("#343742") ?? DEFAULT_SKIN;
+    const skin = parseHex("#484d5e") ?? DEFAULT_SKIN;
     return {
       bg: parseHex("#080808") ?? [8, 8, 8],
       night: parseHex("#111111") ?? [17, 17, 17],
       alb: skin.map((v, k) => v / DEFAULT_SKIN[k]),
       eye: parseHex("#C90024") ?? [201, 0, 36],
-      rim: (parseHex("#C90024") ?? [201, 0, 36]).map((v) => v / 255),
+      rim: [0.92, 0.04, 0.18],
     };
   }, []);
 
@@ -285,7 +285,7 @@ export const FuratechMobileExperience: React.FC<FuratechMobileExperienceProps> =
             alb: c.rgb.alb,
             rim: c.rgb.rim,
             tech: 1,
-            key: chapterIdx === 4 ? 0.72 : 1,
+            key: chapterIdx === 4 ? 0.88 : 1,
             dust: scene.dust ?? 0.35,
             zoom: scene.scale ?? 1,
             scene: si,
@@ -359,21 +359,21 @@ export const FuratechMobileExperience: React.FC<FuratechMobileExperienceProps> =
         <canvas
           ref={glRef}
           aria-hidden="true"
-          className="absolute inset-0 block h-full w-full opacity-35"
+          className="absolute inset-0 block h-full w-full opacity-95"
         />
         <canvas
           ref={frontRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 block h-full w-full opacity-20"
+          className="pointer-events-none absolute inset-0 block h-full w-full opacity-95"
         />
-        {/* Depth gradient vignette so FUERA content always dominates clearly */}
+        {/* Depth gradient vignette to ensure crisp readability */}
         <div
           className="absolute inset-0"
           style={{
             background:
               activeChapter === 1
-                ? "linear-gradient(180deg, rgba(8,8,8,0.72) 0%, rgba(8,8,8,0.42) 40%, rgba(8,8,8,0.88) 80%, #080808 100%)"
-                : "linear-gradient(180deg, rgba(8,8,8,0.72) 0%, rgba(8,8,8,0.58) 45%, rgba(8,8,8,0.92) 85%, #080808 100%)",
+                ? "linear-gradient(180deg, rgba(8,8,8,0.45) 0%, rgba(8,8,8,0.04) 38%, rgba(8,8,8,0.72) 80%, #080808 100%)"
+                : "linear-gradient(180deg, rgba(8,8,8,0.42) 0%, rgba(8,8,8,0.16) 45%, rgba(8,8,8,0.8) 85%, #080808 100%)",
           }}
         />
       </div>
@@ -412,23 +412,18 @@ export const FuratechMobileExperience: React.FC<FuratechMobileExperienceProps> =
               <span>DEPARTMENT 01 • 2026</span>
             </div>
 
-            <div className="space-y-3 bg-[#0C0C11]/88 backdrop-blur-xl border border-white/12 rounded-3xl p-5 shadow-2xl">
+            <div className="space-y-3">
               <img
                 src={fueraTechLogo}
                 alt="FUERA Tech Solutions"
-                className="w-60 sm:w-72 h-auto object-contain drop-shadow-[0_12px_32px_rgba(201,0,36,0.3)] select-none"
+                className="w-64 sm:w-80 h-auto object-contain drop-shadow-[0_12px_32px_rgba(201,0,36,0.3)] select-none"
               />
-              <h1
-                className="text-2xl sm:text-3xl font-black tracking-tight text-[#F5F5F5] leading-tight"
-                style={{ fontFamily: "'Poppins', sans-serif" }}
-              >
-                Build the <span className="text-[#C90024]">Future</span> of Your Business.
-              </h1>
-              <p className="text-sm sm:text-base italic text-[#F5F5F5]/95 font-medium">
+              <h1 className="sr-only">FUERA Tech Solutions</h1>
+              <p className="mt-2 text-sm sm:text-base italic text-[#F5F5F5]/90 font-medium">
                 Engineering Tomorrow. Building Today.
               </p>
-              <p className="text-xs sm:text-sm text-[#B8B8C2] max-w-md leading-relaxed">
-                FUERA Tech Solutions architects high-speed websites, custom web software, AI automation pipelines, cloud infrastructure, and hardened enterprise security.
+              <p className="mt-2 text-xs sm:text-sm text-[#A0A0A0] max-w-md leading-relaxed">
+                Build the Future of Your Business with scalable software engineering, intelligent automation, and enterprise-grade cloud architecture.
               </p>
             </div>
           </div>
@@ -460,8 +455,8 @@ export const FuratechMobileExperience: React.FC<FuratechMobileExperienceProps> =
           data-chapter-idx="1"
           className="min-h-[82svh] px-5 py-10 flex flex-col justify-between"
         >
-          <div className="bg-[#0C0C11]/92 backdrop-blur-md border border-white/12 rounded-2xl p-5 space-y-3 shadow-2xl">
-            <span className="text-[10px] font-mono font-bold tracking-[0.25em] text-[#C90024] uppercase block">
+          <div>
+            <span className="text-[10px] font-mono font-bold tracking-[0.25em] text-[#C90024] uppercase block mb-2">
               02 // OUR VISION
             </span>
             <h2
@@ -470,21 +465,27 @@ export const FuratechMobileExperience: React.FC<FuratechMobileExperienceProps> =
             >
               Technology Engineered to Compound Business Growth.
             </h2>
-            <p className="text-xs sm:text-sm text-[#B8B8C2] leading-relaxed">
-              We partner with growth-stage founders and enterprise leaders to replace slow, fragmented systems with bespoke software, AI automation, and cloud-resilient platforms.
-            </p>
           </div>
 
-          {/* Vision Pillars */}
-          <div className="bg-[#111111]/92 backdrop-blur-md border border-white/10 rounded-2xl p-5 space-y-4">
-            <div className="grid grid-cols-1 gap-3.5">
+          {/* Open optical viewport frame revealing the WebGL scanning eye */}
+          <div className="my-6 h-52 sm:h-64 rounded-2xl border border-[#C90024]/30 relative flex items-end justify-center p-3">
+            <span className="px-2.5 py-0.5 rounded bg-[#080808]/80 text-[10px] font-mono tracking-widest text-[#A0A0A0] uppercase">
+              Optical Telemetry Viewport
+            </span>
+          </div>
+
+          <div className="bg-[#111111]/90 backdrop-blur-md border border-white/10 rounded-2xl p-5 space-y-4">
+            <p className="text-xs sm:text-sm text-[#A0A0A0] leading-relaxed">
+              We partner with growth-stage founders and enterprise leaders to replace slow, fragmented systems with bespoke software, AI automation, and cloud-resilient platforms.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-white/10">
               {VISION_PILLARS.map((pillar) => (
-                <div key={pillar.code} className="space-y-1 pb-3 border-b border-white/10 last:border-0 last:pb-0">
+                <div key={pillar.code} className="space-y-1">
                   <span className="text-[10px] font-mono text-[#C90024] font-bold uppercase tracking-widest">
                     {pillar.code}
                   </span>
-                  <div className="text-sm font-bold text-[#F5F5F5]">{pillar.title}</div>
-                  <p className="text-xs text-[#A0A0A0] leading-relaxed">{pillar.text}</p>
+                  <div className="text-xs font-bold text-[#F5F5F5]">{pillar.title}</div>
+                  <p className="text-[11px] text-[#A0A0A0] leading-relaxed">{pillar.text}</p>
                 </div>
               ))}
             </div>
