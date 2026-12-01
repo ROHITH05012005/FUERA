@@ -6,6 +6,7 @@
 // through four film looks, then a torn sheet of night pulls up the party albums.
 // One file: fonts are embedded subsets, pictures come from the deployed catalogue.
 import React, { useEffect, useRef, useState } from "react"
+import fueraBrandLogo from "@/imports/fuera-brand-logo.png"
 
 const BASE = "https://kedhar-components.pages.dev/shutter-roll-template/"
 const img = (k: string) => BASE + k + ".webp"
@@ -17,6 +18,8 @@ export type ShutterRollTemplateProps = {
   /** Show the winding counter before the page opens. */
   preloader?: boolean
   className?: string
+  /** Callback to launch the FUERA enquiry modal directly. */
+  onStartCampaign?: (scope?: string) => void
 }
 
 // Prints on the table: centre x/y in % of the stage, width in units of --u (1% of the larger side), tilt.
@@ -42,12 +45,52 @@ const PROPS = [
   { k: "can-2", x: 75.6, y: 36.6, w: 4.8, r: 18, d: 0.7 },
 ]
 
-// The four film looks the phone flips through.
+// The four FUERA Digital Marketing growth engines showcased through the interactive mobile viewport.
 const STOCKS = [
-  { a: "GOLDEN", b: "200", pic: "friends", alt: "Four friends laughing under a blue sky", note: "Warm cinematic lifestyle & brand storytelling.", bg: "radial-gradient(120% 90% at 18% 30%,#5b5c3c 0%,#45462d 45%,#2c2d1e 100%)", ink: "#ece8dc", nav: "dark", look: "sepia(.18) saturate(1.25) contrast(1.05) brightness(1.03)" },
-  { a: "CHROME", b: "400", pic: "snap-3", alt: "Two friends hugging on a sunny street", note: "Sleek, razor-sharp corporate visual identity.", bg: "radial-gradient(120% 90% at 30% 35%,#a29f9c 0%,#8b8886 50%,#6c6a69 100%)", ink: "#f3f1ec", nav: "dark", look: "saturate(.85) hue-rotate(-12deg) contrast(1.15) brightness(1.04)" },
-  { a: "INSTANT", b: "600", pic: "snap-8", alt: "Friends leaning out of a car window", note: "Raw behind-the-scenes authenticity & influencer trust.", bg: "radial-gradient(120% 90% at 40% 30%,#f4f3f0 0%,#e6e5e1 55%,#d3d2cd 100%)", ink: "#33342a", nav: "light", look: "saturate(.7) contrast(.86) brightness(1.12) sepia(.12)" },
-  { a: "SINGLE", b: "USE", pic: "party-1", alt: "Two friends in bucket hats shouting in a flash selfie", note: "High-voltage viral Reels & rapid-fire hook campaigns.", bg: "radial-gradient(120% 90% at 22% 30%,#707057 0%,#5f5e46 50%,#47463a 100%)", ink: "#ece8dc", nav: "dark", look: "saturate(1.35) contrast(1.22) brightness(.98)" },
+  {
+    a: "GOOGLE",
+    b: "SEO",
+    pic: "friends",
+    alt: "FUERA Google SEO & Local Search Growth",
+    note: "Top-3 Google positions, technical SEO & Koramangala/Pan-India local maps dominance (+200% organic traffic).",
+    bg: "radial-gradient(120% 90% at 22% 28%,#18191f 0%,#0f1014 48%,#08080a 100%)",
+    ink: "#f5f4ef",
+    nav: "dark",
+    look: "sepia(.1) saturate(1.1) contrast(1.06) brightness(.92)",
+  },
+  {
+    a: "META",
+    b: "ADS",
+    pic: "snap-3",
+    alt: "FUERA Performance Marketing & Paid Media",
+    note: "High-ROAS Meta & Google Ad funnels engineered for 40%+ lower Cost Per Lead and transparent attribution.",
+    bg: "radial-gradient(120% 90% at 30% 35%,#290c14 0%,#14080b 52%,#08080a 100%)",
+    ink: "#f5f4ef",
+    nav: "dark",
+    look: "saturate(.9) contrast(1.12) brightness(.94)",
+  },
+  {
+    a: "VIRAL",
+    b: "REELS",
+    pic: "snap-8",
+    alt: "FUERA Short-Form Video & Content Production",
+    note: "Studio-grade short-form Reels & founder storytelling driving 5× social engagement across Instagram & YouTube.",
+    bg: "radial-gradient(120% 90% at 40% 30%,#f4f3f0 0%,#e6e5e1 55%,#d3d2cd 100%)",
+    ink: "#16161a",
+    nav: "light",
+    look: "saturate(.85) contrast(.96) brightness(1.04)",
+  },
+  {
+    a: "BRAND",
+    b: "SYSTEM",
+    pic: "party-1",
+    alt: "FUERA Brand Identity & Growth Architecture",
+    note: "Cohesive brand books, landing pages & retargeting workflows engineered to deliver 3× qualified lead velocity.",
+    bg: "radial-gradient(120% 90% at 22% 30%,#241f1c 0%,#131110 50%,#08080a 100%)",
+    ink: "#f5f4ef",
+    nav: "dark",
+    look: "saturate(1.2) contrast(1.15) brightness(.9)",
+  },
 ]
 
 // 5 x 6 dot-matrix digits for the winding counter
@@ -146,7 +189,7 @@ function CameraScreen({ stock, photoRef }: { stock: number; photoRef?: React.Ref
   return (
     <div className="sr-screen">
       <div className="sr-bar">
-        <span className="sr-chip">&#9638; Roll 01</span>
+        <span className="sr-chip">&#9679; FUERA Studio</span>
         <span className="sr-icons"><i /><i /><i /></span>
       </div>
       <div className="sr-shot" ref={photoRef}>
@@ -157,9 +200,9 @@ function CameraScreen({ stock, photoRef }: { stock: number; photoRef?: React.Ref
         </div>
         <span key={"blink" + stock} className={stock > 0 ? "sr-blink sr-go" : "sr-blink"} />
         <span className="sr-shot-btn" />
-        <div className="sr-shot-chips"><span>&#9889; Auto</span><span>1&#215;</span><span>&#9719; 36</span></div>
+        <div className="sr-shot-chips"><span>SEO + Ads</span><span>3&#215; ROI</span><span>Live</span></div>
       </div>
-      <div className="sr-meta"><span>{s.a + " " + s.b}</span><span>Loaded</span></div>
+      <div className="sr-meta"><span>{s.a + " " + s.b}</span><span>Active</span></div>
       <div className="sr-controls">
         <span className="sr-thumb"><img key={stock} src={img(stock > 0 ? STOCKS[stock - 1].pic : "snap-5")} alt="" draggable={false} style={{ filter: stock > 0 ? STOCKS[stock - 1].look : undefined }} /></span>
         <span className="sr-shutter" />
@@ -169,7 +212,7 @@ function CameraScreen({ stock, photoRef }: { stock: number; photoRef?: React.Ref
   )
 }
 
-export default function ShutterRollTemplate({ height = "100svh", preloader = true, className = "" }: ShutterRollTemplateProps) {
+export default function ShutterRollTemplate({ height = "100svh", preloader = true, className = "", onStartCampaign }: ShutterRollTemplateProps) {
   const root = useRef(null as HTMLDivElement | null)
   const reel = useRef(null as HTMLDivElement | null)
   const stage = useRef(null as HTMLDivElement | null)
@@ -363,20 +406,41 @@ export default function ShutterRollTemplate({ height = "100svh", preloader = tru
         <div className="sr-loader" role="status" aria-label="Loading">
           <div className="sr-loader-in">
             <Matrix value={count} />
-            <p className="sr-loader-label">Loading the roll</p>
+            <p className="sr-loader-label">FUERA Digital Marketing</p>
           </div>
         </div>
       )}
 
       <header className="sr-nav">
-        <a className="sr-logo" href="/" aria-label="FUERA, return to home" style={{ background: "#E6002A", color: "#FFFFFF", fontWeight: 900, letterSpacing: "0.06em", borderRadius: "10px" }}>FUERA</a>
+        <a
+          className="sr-brand-link"
+          href="/"
+          aria-label="FUERA, return to home"
+        >
+          <img
+            src={fueraBrandLogo}
+            alt="FUERA"
+            style={{ height: "34px", width: "auto", objectFit: "contain", filter: "drop-shadow(0 4px 12px rgba(0,0,0,0.6))" }}
+          />
+        </a>
         <nav className="sr-links" aria-label="Sections">
           <a href="/">← FUERA Home</a>
-          <a href="#sr-films">Reel Looks</a>
-          <a href="#sr-albums">Viral Campaigns</a>
-          <a href="#sr-roll">Strategy</a>
+          <a href="#sr-films">Growth Engines</a>
+          <a href="#sr-albums">Verified Proof</a>
+          <a href="#sr-roll">Deploy Strategy</a>
         </nav>
-        <a className="sr-say" href={"mailto:" + EMAIL} style={{ background: "#E6002A", color: "#FFFFFF" }}>Start Campaign</a>
+        {onStartCampaign ? (
+          <button
+            type="button"
+            className="sr-say"
+            onClick={() => onStartCampaign("Department 02 — FUERA Digital Marketing")}
+            style={{ background: "#E6002A", color: "#FFFFFF" }}
+          >
+            Start Campaign
+          </button>
+        ) : (
+          <a className="sr-say" href={"mailto:" + EMAIL} style={{ background: "#E6002A", color: "#FFFFFF" }}>Start Campaign</a>
+        )}
       </header>
 
       {/* the pinned reel: table, dive, photo, phone, films */}
@@ -412,20 +476,38 @@ export default function ShutterRollTemplate({ height = "100svh", preloader = tru
           </div>
 
           <div ref={words} className="sr-hero-copy">
+            <span className="sr-hero-kicker">DEPARTMENT 02 // FUERA DIGITAL MARKETING</span>
             <h1 className="sr-headline" aria-label="Create. Captivate. Convert.">
               <span>CREATE. CAPTIVATE.</span>
               <span>CONVERT.</span>
             </h1>
           </div>
           <div ref={card} className="sr-card-wrap"><div className="sr-card">
-            <p>FUERA Digital Marketing creates cinematic short-form Reels, viral campaigns, and performance ad engines that command attention. We transform brand stories into high-converting audience growth.</p>
-            <a className="sr-btn" href={"mailto:" + EMAIL} style={{ background: "#E6002A", color: "#FFFFFF" }}>Launch a Campaign</a>
+            <div className="sr-card-eyebrow">VERIFIED PERFORMANCE &amp; CREATIVE STUDIO</div>
+            <p><b>FUERA Digital Marketing</b> engineers high-ROAS Meta &amp; Google Ads, Top-3 SEO dominance, brand identity systems, and short-form Reels that convert attention into predictable business revenue.</p>
+            <div className="sr-card-stats">
+              <div><strong>Top 3</strong><span>Google SEO</span></div>
+              <div><strong>40%+</strong><span>Lower CPL</span></div>
+              <div><strong>5&#215;</strong><span>Reels Engagement</span></div>
+            </div>
+            {onStartCampaign ? (
+              <button
+                type="button"
+                className="sr-btn"
+                onClick={() => onStartCampaign("Department 02 — FUERA Digital Marketing")}
+                style={{ background: "#E6002A", color: "#FFFFFF" }}
+              >
+                Launch a Campaign
+              </button>
+            ) : (
+              <a className="sr-btn" href={"mailto:" + EMAIL} style={{ background: "#E6002A", color: "#FFFFFF" }}>Launch a Campaign</a>
+            )}
           </div></div>
 
           <div ref={flash} className="sr-flash" />
           <div ref={bleed} className="sr-bleed"><img src={img("friends")} alt="" draggable={false} /></div>
 
-          {/* the phone and the film words */}
+          {/* the phone and the growth engine words */}
           <div className="sr-films" id="sr-films" data-on={stock >= 0 ? "1" : "0"}>
             {STOCKS.map((s, i) => (
               <div key={i} className={"sr-words" + (i === stock ? " sr-is" : i < stock ? " sr-gone" : "")} style={{ color: s.ink }} aria-hidden={i !== stock}>
@@ -436,21 +518,21 @@ export default function ShutterRollTemplate({ height = "100svh", preloader = tru
             {STOCKS.map((s, i) => (
               <p key={"n" + i} className={"sr-note" + (i === stock ? " sr-is" : "")} style={{ color: s.ink }}>{s.note}</p>
             ))}
-            <p className="sr-rule" style={{ color: cur.ink }}>FUERA's creative rule: capture raw emotion first, engineer high-converting distribution after. Cinematic speed, zero fluff.</p>
+            <p className="sr-rule" style={{ color: cur.ink }}>FUERA Growth Rule: engineer thumb-stopping creative first, then scale with data-backed ad attribution &amp; technical SEO.</p>
             <div ref={phone} className="sr-phone">
               <div className="sr-notch" />
               <CameraScreen stock={stock} photoRef={shot} />
             </div>
             <div className="sr-picker">
-              <button type="button" aria-label="Previous film" onClick={() => jump(-1)}>&#8249;</button>
-              <span><b>Film</b> {cur.a.charAt(0) + cur.a.slice(1).toLowerCase() + " " + cur.b.charAt(0) + cur.b.slice(1).toLowerCase()}</span>
-              <button type="button" aria-label="Next film" onClick={() => jump(1)}>&#8250;</button>
+              <button type="button" aria-label="Previous pillar" onClick={() => jump(-1)}>&#8249;</button>
+              <span><b>Engine</b> {cur.a + " " + cur.b}</span>
+              <button type="button" aria-label="Next pillar" onClick={() => jump(1)}>&#8250;</button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* the night: a torn sheet pulls up over the reel */}
+      {/* FUERA Case Proof & Campaign Deployment Sections */}
       <section ref={party} className="sr-night" id="sr-albums" style={{ marginTop: "calc(var(--h) * -1)" }}>
         <div className="sr-rim" style={{ clipPath: RIM }} />
         <div className="sr-torn" style={{ clipPath: TORN }} />
@@ -459,14 +541,25 @@ export default function ShutterRollTemplate({ height = "100svh", preloader = tru
 
         <div className="sr-block sr-one" style={{ minHeight: height }}>
           <div className="sr-copy">
-            <h2 className="sr-big" data-scrub="" aria-label="One reel. Massive reach.">
-              <span>ONE REEL.</span>
-              <span>MASSIVE REACH.</span>
+            <h2 className="sr-big" data-scrub="" aria-label="One campaign. Three-x revenue.">
+              <span>ONE CAMPAIGN.</span>
+              <span>3&#215; REVENUE.</span>
             </h2>
-            <p className="sr-para" data-reveal="">FUERA Digital Marketing engineers content ecosystems built for algorithmic discovery and social virality. From high-retention short-form video production to targeted Meta and Google performance funnels, we turn passive scrollers into passionate brand advocates.</p>
+            <p className="sr-para" data-reveal="">FUERA Digital Marketing turns attention into measurable pipeline — proven across ZuddhaHerbs (&#8377;50L+ D2C revenue impact), BuildRight Real Estate (&#8377;2Cr+ qualified leads at &#8722;40% CPL), and EduTech Solutions (3&#215; enrolments &amp; 2K &#8594; 11K organic growth).</p>
+            <div className="sr-proof-chips" data-reveal="">
+              <span>&#8377;50L+ D2C Revenue</span>
+              <span>&#8377;2Cr+ Qualified Leads</span>
+              <span>+200% Organic Traffic</span>
+            </div>
             <div className="sr-cta" data-reveal="">
-              <span>Built for D2C Brands, Real Estate &amp; Fast-Growing Ventures</span>
-              <a className="sr-btn sr-btn-sm" href={"mailto:" + EMAIL} style={{ background: "#E6002A", color: "#FFFFFF" }}>Get in Touch</a>
+              <span>Built for D2C, Real Estate, Healthcare &amp; B2B Brands</span>
+              {onStartCampaign ? (
+                <button type="button" className="sr-btn sr-btn-sm" onClick={() => onStartCampaign("Department 02 — FUERA Digital Marketing")} style={{ background: "#E6002A", color: "#FFFFFF" }}>
+                  Request Growth Strategy
+                </button>
+              ) : (
+                <a className="sr-btn sr-btn-sm" href={"mailto:" + EMAIL} style={{ background: "#E6002A", color: "#FFFFFF" }}>Request Growth Strategy</a>
+              )}
             </div>
           </div>
           <div className="sr-cluster">
@@ -475,19 +568,25 @@ export default function ShutterRollTemplate({ height = "100svh", preloader = tru
               <div className="sr-code-grid">
                 {CODE.map((c, i) => <i key={i} className={c.on ? "sr-c-on" : ""} style={{ transitionDelay: c.delay + "ms" }} />)}
               </div>
-              <span className="sr-stamp">ROLL 2611</span>
+              <span className="sr-stamp">FUERA 2026</span>
             </div>
             <div data-float="0.45" className="sr-pc sr-pc2" data-reveal=""><Print k="party-4" frame="sr-cream" /></div>
             <div data-float="0.3" className="sr-mini" data-reveal="">
               <div className="sr-album">
-                <img src={img("party-6")} alt="A crowd cheering under string lights" draggable={false} loading="lazy" />
+                <img src={img("party-6")} alt="FUERA Digital Campaign Production" draggable={false} loading="lazy" />
                 <div className="sr-album-body">
-                  <b>Roll 01</b>
-                  <small>36 shots &#183; 14 friends</small>
+                  <b>FUERA Growth</b>
+                  <small>SEO &#183; Meta Ads &#183; Reels</small>
                   <div className="sr-album-row">
                     <img src={img("party-2")} alt="" loading="lazy" /><img src={img("party-5")} alt="" loading="lazy" /><img src={img("party-3")} alt="" loading="lazy" />
                   </div>
-                  <span className="sr-album-btn">Open roll</span>
+                  <button
+                    type="button"
+                    className="sr-album-btn"
+                    onClick={() => onStartCampaign?.("Performance Marketing & Reels")}
+                  >
+                    Launch Sprint
+                  </button>
                 </div>
               </div>
             </div>
@@ -500,20 +599,26 @@ export default function ShutterRollTemplate({ height = "100svh", preloader = tru
               <span>DEPLOY YOUR</span>
               <span>CAMPAIGN</span>
             </h2>
-            <p className="sr-para" data-reveal="">Set your growth goals, target the exact audience profiles, and let FUERA execute high-velocity creative production and ad optimization with guaranteed turnaround.</p>
+            <p className="sr-para" data-reveal="">Set your revenue objectives, define your high-intent customer segments, and let FUERA execute end-to-end SEO, paid media, brand design, and short-form video growth.</p>
           </div>
           <div className="sr-form-phone" data-reveal="">
             <div className="sr-form">
-              <div className="sr-form-top"><span>&#8249;</span><small>Step 1 of 3</small><span /></div>
+              <div className="sr-form-top"><span>&#8249;</span><small>FUERA Growth Brief</small><span /></div>
               <div className="sr-progress"><i /></div>
-              <b>What's your campaign goal?</b>
-              <div className="sr-field">Viral Reels + Performance Ads</div>
-              <div className="sr-field sr-dim">Target: Bangalore &amp; Pan-India</div>
-              <div className="sr-row"><span>Timeline</span><em>7-Day Sprint</em><u>Verified</u></div>
-              <div className="sr-row"><span>Channel</span><em>Meta + YouTube + SEO</em><u>Active</u></div>
-              <small className="sr-label">Creative Roll</small>
+              <b>Select your growth objective</b>
+              <div className="sr-field">Google SEO + Meta Ads + Viral Reels</div>
+              <div className="sr-field sr-dim">Koramangala 5th Block, Bangalore HQ</div>
+              <div className="sr-row"><span>Execution</span><em>7-Day Launch Sprint</em><u>In-House</u></div>
+              <div className="sr-row"><span>Benchmark</span><em>420% Ad ROI &#183; +180% Reach</em><u>Verified</u></div>
+              <small className="sr-label">Creative Channels</small>
               <div className="sr-covers"><img src={img("party-5")} alt="" loading="lazy" /><img src={img("party-2")} alt="" loading="lazy" /><img src={img("party-6")} alt="" loading="lazy" /></div>
-              <span className="sr-next">Launch Brief</span>
+              <button
+                type="button"
+                className="sr-next"
+                onClick={() => onStartCampaign?.("Department 02 — FUERA Digital Marketing")}
+              >
+                Start Campaign Brief
+              </button>
             </div>
           </div>
           <div className="sr-stack" aria-hidden="true">
@@ -529,8 +634,8 @@ export default function ShutterRollTemplate({ height = "100svh", preloader = tru
           <a className="sr-mail" href={"mailto:" + EMAIL}>{EMAIL}</a>
           <div className="sr-foot-row">
             <span>FUERA Digital Marketing &#183; Department 02</span>
-            <span>Koramangala 5th Block, Bangalore</span>
-            <span>&#169; 2026 FUERA Tech Solutions Pvt. Ltd.</span>
+            <span>Koramangala 5th Block, Bangalore 560068</span>
+            <span>&#169; 2026 FUERA Tech Solutions</span>
           </div>
         </footer>
       </section>
@@ -550,13 +655,13 @@ const PHONE_W = "calc(var(--h) * .331)"
 
 const CSS =
   FONTS +
-  ".sr-root{--u:15px;--fold:0;--g:4.4%;--row:calc(var(--h) * .06);position:relative;width:100%;background:#2c2d1e;color:#f4f1e8;font-family:" + SANS + ";overflow-x:clip;-webkit-font-smoothing:antialiased}" +
+  ".sr-root{--u:15px;--fold:0;--g:4.4%;--row:calc(var(--h) * .06);position:relative;width:100%;background:#08080a;color:#f5f4ef;font-family:" + SANS + ";overflow-x:clip;-webkit-font-smoothing:antialiased}" +
   ".sr-root :where(a,button){color:inherit;text-decoration:none;font:inherit;background:none;border:0;padding:0;cursor:pointer}" +
   ".sr-root :where(h1,h2,p){margin:0;font-weight:inherit}" +
   ".sr-root img{max-width:none;display:block;user-select:none}" +
   // ---- winding counter
   ".sr-loader{position:fixed;inset:0;z-index:60;pointer-events:none}" +
-  ".sr-loader::before,.sr-loader::after{content:'';position:absolute;left:0;right:0;height:50.5%;background:linear-gradient(90deg,#5b5d3e 0%,#4a4b31 42%,#2e2e20 100%);transition:transform .42s cubic-bezier(.55,0,.75,.2)}" +
+  ".sr-loader::before,.sr-loader::after{content:'';position:absolute;left:0;right:0;height:50.5%;background:linear-gradient(90deg,#1a0a0e 0%,#0f0b0d 48%,#08080a 100%);transition:transform .42s cubic-bezier(.55,0,.75,.2)}" +
   ".sr-loader::before{top:0}.sr-loader::after{bottom:0}" +
   ".sr-root[data-phase=slit] .sr-loader::before{transform:translateY(-101%)}" +
   ".sr-root[data-phase=slit] .sr-loader::after{transform:translateY(101%)}" +
@@ -564,78 +669,86 @@ const CSS =
   ".sr-root[data-phase=fade] .sr-loader-in,.sr-root[data-phase=slit] .sr-loader-in{opacity:0;filter:blur(3px)}" +
   ".sr-matrix{display:flex;gap:calc(var(--u) * 2.3);max-width:92vw}" +
   ".sr-digit{display:grid;grid-template-columns:repeat(5,calc(var(--u) * 2.28));grid-auto-rows:calc(var(--u) * 2.08);place-items:center}" +
-  ".sr-dot{width:calc(var(--u) * 2.1);height:calc(var(--u) * 2.1);border-radius:50%;background:#6e4a1d;opacity:0;transform:scale(.7);transition:opacity .14s linear,background-color .14s linear,transform .14s linear}" +
-  ".sr-dot.sr-on{background:#f6a521;opacity:1;transform:none;box-shadow:inset 0 -2px 3px rgba(150,80,0,.35)}" +
-  ".sr-loader-label{font-family:" + DISPLAY + ";font-size:calc(var(--u) * 2.9);letter-spacing:.01em;text-transform:uppercase;color:#f1eee4;line-height:1}" +
+  ".sr-dot{width:calc(var(--u) * 2.1);height:calc(var(--u) * 2.1);border-radius:50%;background:#3a0c15;opacity:0;transform:scale(.7);transition:opacity .14s linear,background-color .14s linear,transform .14s linear}" +
+  ".sr-dot.sr-on{background:#E6002A;opacity:1;transform:none;box-shadow:inset 0 -2px 3px rgba(0,0,0,.35)}" +
+  ".sr-loader-label{font-family:" + DISPLAY + ";font-size:calc(var(--u) * 2.9);letter-spacing:.02em;text-transform:uppercase;color:#f5f4ef;line-height:1}" +
   // ---- nav
   ".sr-nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:12px;padding:calc(var(--u) * .9) var(--g) 0;pointer-events:none;transition:opacity .5s " + EASE + " .2s}" +
   ".sr-root:not([data-phase=open]) .sr-nav{opacity:0}" +
-  ".sr-nav a{pointer-events:auto}" +
-  ".sr-logo{width:clamp(40px,calc(var(--u) * 3.8),60px);height:clamp(40px,calc(var(--u) * 3.8),60px);border-radius:10px;background:#f5a623;color:#3a2608;display:grid;place-items:center;font-weight:700;font-size:clamp(9px,calc(var(--u) * .62),11px);letter-spacing:.02em;box-shadow:0 4px 14px rgba(0,0,0,.18);margin-right:auto}" +
-  ".sr-links{display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(36,38,22,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .5s}" +
+  ".sr-nav a,.sr-nav button{pointer-events:auto}" +
+  ".sr-brand-link{margin-right:auto;display:flex;align-items:center;padding:6px 12px;border-radius:12px;background:rgba(10,10,14,.68);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12)}" +
+  ".sr-links{display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(14,14,18,.78);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .5s}" +
   ".sr-links a{padding:9px clamp(12px,calc(var(--u) * 1.2),20px);border-radius:999px;font-weight:600;font-size:clamp(12px,calc(var(--u) * .92),15px);color:#f4f1e8;transition:background .25s}" +
-  ".sr-root[data-nav=light] .sr-links{background:rgba(70,70,62,.42)}" +
-  ".sr-say{padding:11px clamp(16px,calc(var(--u) * 1.7),28px);border-radius:999px;background:rgba(236,234,229,.88);color:#3b3c31;font-weight:600;font-size:clamp(12px,calc(var(--u) * .92),15px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);transition:background .25s,transform .25s " + EASE + "}" +
+  ".sr-root[data-nav=light] .sr-links{background:rgba(20,20,24,.78)}" +
+  ".sr-say{padding:11px clamp(16px,calc(var(--u) * 1.7),28px);border-radius:999px;background:#E6002A;color:#ffffff;font-weight:700;font-size:clamp(12px,calc(var(--u) * .92),15px);box-shadow:0 4px 18px rgba(230,0,42,.35);transition:background .25s,transform .25s " + EASE + "}" +
   // ---- pinned reel
   ".sr-reel{position:relative;z-index:1}" +
-  ".sr-stage{position:sticky;top:0;width:100%;overflow:hidden;background:#3c3e27}" +
+  ".sr-stage{position:sticky;top:0;width:100%;overflow:hidden;background:#08080a}" +
   ".sr-films-bg,.sr-film-bg{position:absolute;inset:0}" +
   ".sr-film-bg{opacity:0;transition:opacity .8s ease}" +
   ".sr-film-bg.sr-is{opacity:1}" +
   ".sr-table{position:absolute;inset:0;transform-origin:50% 50%}" +
+  ".sr-table::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 75% at 50% 45%,rgba(8,8,12,.45) 0%,rgba(8,8,12,.78) 100%)}" +
   ".sr-root[data-phase=open] .sr-table{animation:sr-settle 1.1s " + EASE + " both}" +
   "@keyframes sr-settle{from{transform:scale(1.14)}to{transform:none}}" +
   ".sr-layer{position:absolute;inset:0;transform-origin:0 0}" +
-  ".sr-felt{position:absolute;left:-3%;top:-3%;width:106%;height:106%;object-fit:cover;filter:brightness(1.1) saturate(.86) contrast(.92)}" +
+  ".sr-felt{position:absolute;left:-3%;top:-3%;width:106%;height:106%;object-fit:cover;filter:brightness(.36) saturate(.68) contrast(1.06)}" +
   ".sr-drop,.sr-prop{position:absolute;opacity:0;transform:translate(-50%,-50%) rotateX(24deg) rotate(var(--r));transform-style:preserve-3d}" +
   ".sr-layer{perspective:1100px}" +
-  ".sr-root[data-phase=open] .sr-drop,.sr-root[data-phase=open] .sr-prop{animation:sr-drop .75s cubic-bezier(.22,.9,.3,1.06) both;animation-delay:calc(var(--i) * 42ms + 60ms)}" +
-  "@keyframes sr-drop{from{opacity:0;transform:translate(-50%,-50%) translateY(-55%) rotateX(24deg) rotate(calc(var(--r) - 14deg)) scale(1.7)}35%{opacity:1}to{opacity:1;transform:translate(-50%,-50%) rotateX(24deg) rotate(var(--r))}}" +
+  ".sr-root[data-phase=open] .sr-drop,.sr-root[data-phase=open] .sr-prop{animation:sr-drop-soft .75s cubic-bezier(.22,.9,.3,1.06) both;animation-delay:calc(var(--i) * 42ms + 60ms)}" +
+  "@keyframes sr-drop-soft{from{opacity:0;transform:translate(-50%,-50%) translateY(-55%) rotateX(24deg) rotate(calc(var(--r) - 14deg)) scale(1.7)}35%{opacity:.48}to{opacity:.48;transform:translate(-50%,-50%) rotateX(24deg) rotate(var(--r))}}" +
   ".sr-target-slot{transform:translate(-50%,-50%);perspective:2400px}" +
   ".sr-root[data-phase=open] .sr-target-slot{animation-name:sr-drop-flat}" +
-  "@keyframes sr-drop-flat{from{opacity:0;transform:translate(-50%,-50%) translateY(-55%) scale(1.7)}35%{opacity:1}to{opacity:1;transform:translate(-50%,-50%)}}" +
+  "@keyframes sr-drop-flat{from{opacity:0;transform:translate(-50%,-50%) translateY(-55%) scale(1.7)}35%{opacity:.65}to{opacity:.65;transform:translate(-50%,-50%)}}" +
   ".sr-target{transform-origin:50% 50%}" +
-  ".sr-prop img{width:100%;height:auto;filter:drop-shadow(10px 16px 14px rgba(25,30,8,.5))}" +
-  ".sr-print-in{background:#f4f1ea;padding:6% 6% 19%;box-shadow:9px 14px 16px rgba(24,30,8,.42),0 0 0 1px rgba(0,0,0,.05)}" +
+  ".sr-prop img{width:100%;height:auto;filter:drop-shadow(10px 16px 14px rgba(0,0,0,.6))}" +
+  ".sr-print-in{background:#f4f1ea;padding:6% 6% 19%;box-shadow:9px 14px 16px rgba(0,0,0,.52),0 0 0 1px rgba(0,0,0,.08)}" +
   ".sr-print-in.sr-cream{background:#eee6d6}" +
-  ".sr-print-in img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#2b2b2b}" +
-  // hero words + card
-  ".sr-hero-copy{position:absolute;left:var(--g);bottom:6.6%;z-index:3;transform-origin:20% 100%;pointer-events:none}" +
-  ".sr-headline{font-family:" + DISPLAY + ";font-size:calc(var(--u) * 10.6);line-height:.92;color:#f6f4ec;letter-spacing:.005em;display:flex;flex-direction:column;transform:perspective(1000px) rotateX(26deg) rotate(-3.5deg) skewX(-8deg) scaleX(1.12);transform-origin:left bottom;text-shadow:0 1px 0 #d8d4c2,0 2px 0 #c3bfac,0 3px 0 #aeaa95,0 4px 0 #9a9681,0 10px 18px rgba(18,22,4,.5)}" +
-  ".sr-headline span:first-child{padding-left:.25em}" +
+  ".sr-print-in img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#1a1a1f}" +
+  // hero words + dominant FUERA card
+  ".sr-hero-copy{position:absolute;left:var(--g);bottom:7.5%;z-index:4;transform-origin:20% 100%;pointer-events:none;max-width:52vw}" +
+  ".sr-hero-kicker{display:inline-block;margin-bottom:calc(var(--u) * 1.1);padding:6px 14px;border-radius:999px;background:rgba(230,0,42,.18);border:1px solid rgba(230,0,42,.45);color:#FF4769;font-family:ui-monospace,Menlo,monospace;font-size:clamp(10px,calc(var(--u) * .72),12px);font-weight:700;letter-spacing:.22em;text-transform:uppercase}" +
+  ".sr-headline{font-family:" + DISPLAY + ";font-size:calc(var(--u) * 10.6);line-height:.92;color:#ffffff;letter-spacing:.005em;display:flex;flex-direction:column;transform:perspective(1000px) rotateX(22deg) rotate(-3deg) skewX(-6deg) scaleX(1.08);transform-origin:left bottom;text-shadow:0 2px 0 rgba(230,0,42,.45),0 10px 28px rgba(0,0,0,.75)}" +
+  ".sr-headline span:first-child{padding-left:.22em}" +
   ".sr-root[data-phase=open] .sr-headline{animation:sr-rise 1s " + EASE + " both .15s}" +
   "@keyframes sr-rise{from{opacity:.4;filter:blur(6px)}to{opacity:1;filter:none}}" +
-  ".sr-card-wrap{position:absolute;right:var(--g);bottom:6.6%;z-index:4;width:max(280px,26.4%)}" +
-  ".sr-card{padding:calc(var(--u) * 1.45) calc(var(--u) * 1.45) calc(var(--u) * 1.6);background:rgba(76,79,45,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:6px;color:#eeeadb;font-size:clamp(13px,calc(var(--u) * 1.06),17px);line-height:1.66}" +
-  ".sr-root[data-phase=open] .sr-card{animation:sr-up .8s " + EASE + " both .45s}" +
+  ".sr-card-wrap{position:absolute;right:var(--g);bottom:6.6%;z-index:5;width:max(350px,36%)}" +
+  ".sr-card{padding:calc(var(--u) * 1.6) calc(var(--u) * 1.6) calc(var(--u) * 1.75);background:rgba(12,12,16,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:20px;color:#f5f4ef;font-size:clamp(13.5px,calc(var(--u) * 1.04),16.5px);line-height:1.62;box-shadow:0 28px 70px rgba(0,0,0,.85)}" +
+  ".sr-card-eyebrow{font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:.2em;color:#E6002A;margin-bottom:8px;text-transform:uppercase}" +
+  ".sr-card p b{color:#ffffff;font-weight:700}" +
+  ".sr-card-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}" +
+  ".sr-card-stats div{display:flex;flex-direction:column;gap:2px}" +
+  ".sr-card-stats strong{font-size:17px;font-weight:900;color:#ffffff}" +
+  ".sr-card-stats span{font-size:11px;color:#a0a0aa;text-transform:uppercase;letter-spacing:.06em}" +
+  ".sr-root[data-phase=open] .sr-card{animation:sr-up .8s " + EASE + " both .35s}" +
   "@keyframes sr-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}" +
-  ".sr-card .sr-btn{min-width:74%}" +
-  ".sr-btn{display:inline-flex;align-items:center;justify-content:center;margin-top:calc(var(--u) * 1.4);padding:.95em 1.9em;border-radius:999px;background:#f4a52a;color:#3b2a0e;font-weight:600;font-size:clamp(13px,calc(var(--u) * .95),15px);box-shadow:inset 0 -3px 0 rgba(150,80,0,.25);transition:transform .25s " + EASE + ",background .25s}" +
+  ".sr-card .sr-btn{width:100%}" +
+  ".sr-btn{display:inline-flex;align-items:center;justify-content:center;margin-top:calc(var(--u) * 1.3);padding:.95em 1.9em;border-radius:999px;background:#E6002A;color:#ffffff;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(12px,calc(var(--u) * .88),14px);box-shadow:0 6px 24px rgba(230,0,42,.4);transition:transform .25s " + EASE + ",background .25s}" +
   ".sr-flash{position:absolute;inset:0;z-index:5;background:#fffaf0;opacity:0;pointer-events:none}" +
   ".sr-bleed{position:absolute;z-index:8;overflow:hidden;visibility:hidden;left:0;top:0}" +
-  ".sr-bleed img{width:100%;height:100%;object-fit:cover;transform-origin:50% 45%}" +
-  // phone + film words
+  ".sr-bleed img{width:100%;height:100%;object-fit:cover;transform-origin:50% 45%;filter:brightness(.88)}" +
+  // phone + growth engine words
   ".sr-films{position:absolute;inset:0;z-index:7;pointer-events:none}" +
   ".sr-films[data-on='1'] .sr-rule{transform:none}" +
   ".sr-films[data-on='1'] .sr-picker{opacity:1;transform:translate(-50%,0);pointer-events:auto}" +
   ".sr-words{position:absolute;inset:0}" +
-  ".sr-w{position:absolute;top:50%;font-family:" + DISPLAY + ";font-size:min(calc(var(--u) * 11.6),calc((50vw - " + PHONE_W + " / 2) / 4.7));line-height:1;letter-spacing:.005em;white-space:nowrap;text-shadow:0 8px 24px rgba(0,0,0,.18);opacity:0;filter:blur(16px);transition:opacity .6s ease,filter .75s " + EASE + ",transform .9s " + EASE + "}" +
+  ".sr-w{position:absolute;top:50%;font-family:" + DISPLAY + ";font-size:min(calc(var(--u) * 11.6),calc((50vw - " + PHONE_W + " / 2) / 4.7));line-height:1;letter-spacing:.005em;white-space:nowrap;text-shadow:0 8px 24px rgba(0,0,0,.22);opacity:0;filter:blur(16px);transition:opacity .6s ease,filter .75s " + EASE + ",transform .9s " + EASE + "}" +
   ".sr-w>span{display:inline-block}.sr-wl>span{transform-origin:100% 50%}.sr-wr>span{transform-origin:0 50%}" +
   ".sr-wl{right:calc(50% + " + PHONE_W + " / 2 + var(--u) * 3.4);transform:translate(-26vw,-56%)}" +
   ".sr-wr{left:calc(50% + " + PHONE_W + " / 2 + var(--u) * 3.4);transform:translate(26vw,-56%)}" +
   ".sr-words.sr-is .sr-w{opacity:1;filter:none;transform:translate(0,-56%);transition-delay:.22s}" +
   ".sr-words.sr-gone .sr-w{transition-duration:.3s,.45s,.7s}" +
   ".sr-words.sr-gone .sr-wl{transform:translate(-14vw,-56%)}.sr-words.sr-gone .sr-wr{transform:translate(14vw,-56%)}" +
-  ".sr-note,.sr-rule{position:absolute;font-size:clamp(13px,calc(var(--u) * 1.1),18px);line-height:1.55;opacity:0;transition:opacity .45s linear,transform .6s " + EASE + "}" +
-  ".sr-note{left:var(--g);bottom:calc(var(--row) + 12px);line-height:22px;transform:translateY(10px)}" +
-  ".sr-note.sr-is{opacity:.86;transform:none}" +
-  ".sr-rule{right:var(--g);bottom:calc(var(--row) + 12px);line-height:22px;max-width:27%;text-align:right;transform:translateY(10px)}" +
-  ".sr-root .sr-rule{opacity:0}.sr-films[data-on='1'] .sr-rule{opacity:.86}" +
-  ".sr-phone{position:absolute;left:50%;top:49.5%;height:" + PHONE_H + ";width:" + PHONE_W + ";transform:translate(-50%,-50%);border-radius:calc(var(--h) * .052);background:#0c0c0e;box-shadow:0 0 0 calc(var(--h) * .006) #e8e3d4,0 0 0 calc(var(--h) * .008) #b9b4a6,0 30px 60px rgba(0,0,0,.35);opacity:0;--shot:0}" +
+  ".sr-note,.sr-rule{position:absolute;font-size:clamp(13px,calc(var(--u) * 1.1),17px);line-height:1.55;opacity:0;transition:opacity .45s linear,transform .6s " + EASE + ";max-width:32ch;font-weight:500}" +
+  ".sr-note{left:var(--g);bottom:calc(var(--row) + 14px);transform:translateY(10px)}" +
+  ".sr-note.sr-is{opacity:.95;transform:none}" +
+  ".sr-rule{right:var(--g);bottom:calc(var(--row) + 14px);max-width:30%;text-align:right;transform:translateY(10px)}" +
+  ".sr-root .sr-rule{opacity:0}.sr-films[data-on='1'] .sr-rule{opacity:.95}" +
+  ".sr-phone{position:absolute;left:50%;top:49.5%;height:" + PHONE_H + ";width:" + PHONE_W + ";transform:translate(-50%,-50%);border-radius:calc(var(--h) * .052);background:#0c0c0e;box-shadow:0 0 0 calc(var(--h) * .006) #e8e3d4,0 0 0 calc(var(--h) * .008) #E6002A,0 30px 60px rgba(0,0,0,.45);opacity:0;--shot:0}" +
   ".sr-notch{position:absolute;left:50%;top:2.6%;width:30%;height:4.4%;transform:translateX(-50%);border-radius:999px;background:#000;z-index:2}" +
   ".sr-screen{position:absolute;inset:0;display:flex;flex-direction:column;padding:13% 6.5% 9%;font-size:calc(var(--h) * .0118);color:#e9e7e1}" +
   ".sr-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:5%}" +
-  ".sr-chip{padding:.35em .9em;border-radius:999px;border:1px solid rgba(255,255,255,.25);font-weight:600}" +
+  ".sr-chip{padding:.35em .9em;border-radius:999px;border:1px solid rgba(230,0,42,.55);color:#ffffff;font-weight:600}" +
   ".sr-icons{display:flex;gap:.6em}.sr-icons i{width:.9em;height:.9em;border-radius:3px;border:1.5px solid #ddd}" +
   ".sr-shot{position:relative;aspect-ratio:.86;border-radius:10px;overflow:hidden;background:#222}" +
   ".sr-frames{position:absolute;inset:0;opacity:var(--shot)}" +
@@ -644,91 +757,94 @@ const CSS =
   ".sr-blink{position:absolute;inset:0;background:#050505;opacity:0;pointer-events:none}" +
   ".sr-blink.sr-go{animation:sr-blink .42s ease-out}" +
   "@keyframes sr-blink{0%{opacity:0}18%{opacity:.92}100%{opacity:0}}" +
-  ".sr-shot-btn{position:absolute;right:5%;top:4%;width:9%;aspect-ratio:1;border-radius:50%;background:rgba(0,0,0,.4);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7);opacity:var(--shot)}" +
-  ".sr-shot-chips{position:absolute;left:0;right:0;bottom:5%;display:flex;justify-content:center;gap:.6em;opacity:var(--shot)}" +
-  ".sr-shot-chips span{padding:.3em .8em;border-radius:999px;background:rgba(0,0,0,.6);font-weight:600}" +
-  ".sr-meta{display:flex;justify-content:space-between;margin-top:4%;font-size:.75em;letter-spacing:.14em;color:#8d8b85;text-transform:uppercase}" +
+  ".sr-shot-btn{position:absolute;right:5%;top:4%;width:9%;aspect-ratio:1;border-radius:50%;background:rgba(230,0,42,.75);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8);opacity:var(--shot)}" +
+  ".sr-shot-chips{position:absolute;left:0;right:0;bottom:5%;display:flex;justify-content:center;gap:.5em;opacity:var(--shot)}" +
+  ".sr-shot-chips span{padding:.3em .75em;border-radius:999px;background:rgba(8,8,12,.78);border:1px solid rgba(255,255,255,.15);font-weight:600}" +
+  ".sr-meta{display:flex;justify-content:space-between;margin-top:4%;font-size:.75em;letter-spacing:.14em;color:#d0ced6;text-transform:uppercase}" +
   ".sr-controls{display:flex;justify-content:space-between;align-items:center;margin:auto 0;padding:0 3%}" +
   ".sr-thumb{width:16%;aspect-ratio:1;border-radius:7px;overflow:hidden;box-shadow:0 0 0 2px #fff}" +
   ".sr-thumb img{width:100%;height:100%;object-fit:cover}" +
-  ".sr-shutter{width:24%;aspect-ratio:1;border-radius:50%;background:#f2f1ee;box-shadow:0 0 0 3px #0c0c0e,0 0 0 5px #f2f1ee}" +
+  ".sr-shutter{width:24%;aspect-ratio:1;border-radius:50%;background:#E6002A;box-shadow:0 0 0 3px #0c0c0e,0 0 0 5px #f2f1ee}" +
   ".sr-flip{width:11%;aspect-ratio:1.2;border-radius:4px;border:2px solid #cfcdc7}" +
   ".sr-eject{position:absolute;left:0;top:0;z-index:5;opacity:0;pointer-events:none;will-change:transform}" +
   ".sr-pc1-slot{position:absolute;left:0;top:2%;width:28%;aspect-ratio:.83;pointer-events:none;z-index:3}" +
   ".sr-pc1-static{display:none;transform:rotate(-5deg)}" +
-  ".sr-picker{position:absolute;left:50%;bottom:var(--row);height:46px;box-sizing:border-box;transform:translate(-50%,10px);display:flex;align-items:center;gap:12px;padding:6px;border-radius:999px;background:rgba(255,255,255,.13);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:#f4f2ec;font-size:clamp(12px,calc(var(--u) * .9),15px);opacity:0;transition:opacity .5s linear,transform .6s " + EASE + "}" +
-  ".sr-root[data-nav=light] .sr-picker{background:rgba(70,70,60,.4)}" +
-  ".sr-picker b{font-weight:700;margin-right:.6em}.sr-picker span{color:rgba(244,242,236,.75);min-width:13em;text-align:center}" +
-  ".sr-picker button{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12);font-size:20px;line-height:1;display:grid;place-items:center;transition:background .2s}" +
-  // ---- the night
-  ".sr-night{position:relative;z-index:3;background:linear-gradient(180deg,#25170f 0%,#2f1d12 22%,#40271a 52%,#2a1a11 78%,#160f0b 100%);color:#f5efe4}" +
+  ".sr-picker{position:absolute;left:50%;bottom:var(--row);height:46px;box-sizing:border-box;transform:translate(-50%,10px);display:flex;align-items:center;gap:12px;padding:6px;border-radius:999px;background:rgba(12,12,16,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:#f4f2ec;font-size:clamp(12px,calc(var(--u) * .9),15px);opacity:0;transition:opacity .5s linear,transform .6s " + EASE + "}" +
+  ".sr-root[data-nav=light] .sr-picker{background:rgba(20,20,26,.88)}" +
+  ".sr-picker b{font-weight:700;color:#FF4769;margin-right:.6em}.sr-picker span{color:rgba(244,242,236,.9);min-width:13em;text-align:center}" +
+  ".sr-picker button{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);font-size:20px;line-height:1;display:grid;place-items:center;transition:background .2s}" +
+  // ---- night case study & campaign deployment sections (obsidian + crimson dominance)
+  ".sr-night{position:relative;z-index:3;background:linear-gradient(180deg,#0b090e 0%,#14090e 28%,#0f0b10 62%,#070709 100%);color:#f5f4ef}" +
   ".sr-torn,.sr-rim{position:absolute;left:0;right:0;top:calc(var(--u) * -3);height:calc(var(--u) * 3.2);pointer-events:none}" +
-  ".sr-torn{background:#25170f}" +
-  ".sr-rim{background:linear-gradient(90deg,#b5521a,#f2a63c 20%,#c3601f 38%,#f6b14a 55%,#b04e18 72%,#ee9a35 90%,#c2621f);filter:saturate(1.1)}" +
-  ".sr-lights{position:absolute;left:0;top:0;width:100%;height:calc(var(--h) * 1.15);object-fit:cover;opacity:.95;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent);pointer-events:none}" +
+  ".sr-torn{background:#0b090e}" +
+  ".sr-rim{background:linear-gradient(90deg,#700014,#E6002A 25%,#99001b 50%,#E6002A 75%,#700014);filter:saturate(1.05)}" +
+  ".sr-lights{position:absolute;left:0;top:0;width:100%;height:calc(var(--h) * 1.15);object-fit:cover;opacity:.22;-webkit-mask-image:linear-gradient(180deg,#000 50%,transparent);mask-image:linear-gradient(180deg,#000 50%,transparent);pointer-events:none}" +
   ".sr-block{position:relative;overflow:visible}" +
-  ".sr-one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:5vw;align-items:center;padding:calc(var(--u) * 7) var(--g)}" +
+  ".sr-one{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:5vw;align-items:center;padding:calc(var(--u) * 7) var(--g)}" +
   ".sr-copy{position:relative;z-index:2;min-width:0}" +
-  ".sr-big{font-family:" + DISPLAY + ";font-size:min(calc(var(--u) * 9.4),6.6vw);line-height:.9;color:#f7f3ea;display:flex;flex-direction:column;transform-origin:0 50%;text-shadow:0 0 22px rgba(255,214,160,.22),0 5px 0 rgba(0,0,0,.35)}" +
+  ".sr-big{font-family:" + DISPLAY + ";font-size:min(calc(var(--u) * 9.4),6.6vw);line-height:.9;color:#ffffff;display:flex;flex-direction:column;transform-origin:0 50%;text-shadow:0 0 28px rgba(230,0,42,.25),0 5px 0 rgba(0,0,0,.45)}" +
   "[data-reveal]{transition:opacity .9s " + EASE + ",filter .9s " + EASE + ",transform 1s " + EASE + "}" +
-    ".sr-para[data-reveal]{opacity:0;filter:blur(8px);transform:translateY(16px);transition-delay:.2s}" +
+  ".sr-para[data-reveal],.sr-proof-chips[data-reveal]{opacity:0;filter:blur(8px);transform:translateY(16px);transition-delay:.2s}" +
   ".sr-root .sr-in[data-reveal]{opacity:1;filter:none;transform:none}" +
-  ".sr-para{margin-top:calc(var(--u) * 1.8);max-width:36ch;font-size:clamp(15px,calc(var(--u) * 1.25),20px);line-height:1.55;color:#efe8dc}" +
+  ".sr-para{margin-top:calc(var(--u) * 1.8);max-width:44ch;font-size:clamp(15px,calc(var(--u) * 1.25),20px);line-height:1.58;color:#d6d4de}" +
+  ".sr-proof-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:calc(var(--u) * 1.4)}" +
+  ".sr-proof-chips span{padding:7px 14px;border-radius:999px;background:rgba(230,0,42,.15);border:1px solid rgba(230,0,42,.4);color:#FF4D6D;font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:700}" +
   ".sr-cluster{position:relative;width:100%;aspect-ratio:1.15}" +
-  ".sr-cta{display:inline-flex;align-items:center;gap:14px;margin-top:calc(var(--u) * 2.2);padding:6px 6px 6px 22px;border-radius:999px;background:rgba(40,30,22,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-weight:600;font-size:clamp(12px,calc(var(--u) * .95),15px)}" +
+  ".sr-cta{display:inline-flex;align-items:center;gap:14px;margin-top:calc(var(--u) * 2);padding:6px 6px 6px 22px;border-radius:999px;background:rgba(18,18,24,.9);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);font-weight:600;font-size:clamp(12px,calc(var(--u) * .95),15px)}" +
   ".sr-cta[data-reveal]{opacity:0;transform:translateY(16px);transition-delay:.35s}" +
   ".sr-cluster>[data-reveal]{position:absolute;opacity:0;filter:blur(8px);transform:translateY(70px) scale(1.12) rotate(var(--r,0deg))}" +
   ".sr-root .sr-cluster>.sr-in{opacity:1;filter:none;transform:rotate(var(--r,0deg))}" +
-  ".sr-pc2{left:2%;top:56%;width:27%;--r:3deg;z-index:3;transition-delay:.3s}" +
-  ".sr-code{left:12%;top:18%;width:48%;aspect-ratio:.93;--r:4deg;background:#f3f0e9;border-radius:clamp(10px,calc(var(--u) * 1.2),20px);padding:7%;box-shadow:0 30px 50px rgba(0,0,0,.45);z-index:2}" +
+  ".sr-pc2{left:2%;top:56%;width:27%;--r:3deg;z-index:3;transition-delay:.3s;opacity:.72}" +
+  ".sr-code{left:12%;top:18%;width:48%;aspect-ratio:.93;--r:4deg;background:#f3f0e9;border-radius:clamp(10px,calc(var(--u) * 1.2),20px);padding:7%;box-shadow:0 30px 50px rgba(0,0,0,.55);z-index:2}" +
   ".sr-code-grid{display:grid;grid-template-columns:repeat(11,1fr);width:100%;aspect-ratio:1}" +
-  ".sr-code-grid i{aspect-ratio:1;background:#24231f;opacity:0;transform:scale(.4);transition:opacity .2s linear,transform .3s " + EASE + "}" +
+  ".sr-code-grid i{aspect-ratio:1;background:#121216;opacity:0;transform:scale(.4);transition:opacity .2s linear,transform .3s " + EASE + "}" +
   ".sr-code.sr-in .sr-code-grid i{transform:none}.sr-code.sr-in .sr-code-grid i.sr-c-on{opacity:1}" +
-  ".sr-stamp{display:block;margin-top:6%;font-family:ui-monospace,Menlo,monospace;letter-spacing:.24em;color:#d86b2b;font-size:clamp(11px,calc(var(--u) * 1.4),22px);transform:rotate(-1.5deg);opacity:.85}" +
-  ".sr-mini{right:2%;top:10%;width:27%;aspect-ratio:.54;--r:4deg;border-radius:calc(var(--u) * 2);background:#0e0d0c;box-shadow:0 0 0 4px #d8d1c2,0 30px 50px rgba(0,0,0,.5);overflow:hidden;z-index:1;transition-delay:.45s}" +
+  ".sr-stamp{display:block;margin-top:6%;font-family:ui-monospace,Menlo,monospace;letter-spacing:.24em;color:#C90024;font-weight:700;font-size:clamp(11px,calc(var(--u) * 1.4),22px);transform:rotate(-1.5deg)}" +
+  ".sr-mini{right:2%;top:10%;width:27%;aspect-ratio:.54;--r:4deg;border-radius:calc(var(--u) * 2);background:#0c0c10;box-shadow:0 0 0 4px #E6002A,0 30px 50px rgba(0,0,0,.6);overflow:hidden;z-index:1;transition-delay:.45s}" +
   ".sr-album{display:flex;flex-direction:column;height:100%;font-size:calc(var(--u) * .78)}" +
-  ".sr-album>img{width:100%;height:46%;object-fit:cover}" +
+  ".sr-album>img{width:100%;height:46%;object-fit:cover;filter:brightness(.75)}" +
   ".sr-album-body{display:flex;flex-direction:column;gap:.45em;padding:8% 8% 10%;flex:1;min-height:0}" +
-  ".sr-album-body b{font-size:1.5em;font-weight:700}.sr-album-body small{color:#9b958b}" +
+  ".sr-album-body b{font-size:1.5em;font-weight:700}.sr-album-body small{color:#a8a6b0}" +
   ".sr-album-row{display:flex;gap:4%;margin-top:.4em}.sr-album-row img{width:30%;aspect-ratio:.8;object-fit:cover;border-radius:4px}" +
-  ".sr-album-btn{margin-top:auto;padding:.7em;border-radius:999px;background:#2a2723;text-align:center;font-weight:600}" +
+  ".sr-album-btn{margin-top:auto;padding:.7em;border-radius:999px;background:#E6002A;color:#ffffff;text-align:center;font-weight:700}" +
   ".sr-ghosts{position:absolute;inset:0;pointer-events:none}" +
-  ".sr-ghost{position:absolute;transform:rotate(var(--r));opacity:.32;filter:blur(1.5px)}" +
-  ".sr-ghost.sr-lit{opacity:1;filter:none;pointer-events:auto;transition:transform .35s " + EASE + "}" +
+  ".sr-ghost{position:absolute;transform:rotate(var(--r));opacity:.2;filter:blur(1.5px)}" +
+  ".sr-ghost.sr-lit{opacity:.28;filter:none;pointer-events:auto;transition:transform .35s " + EASE + "}" +
   ".sr-two{display:grid;grid-template-columns:minmax(0,1.15fr) auto minmax(0,.85fr);gap:4vw;align-items:center;padding:calc(var(--u) * 6) var(--g)}" +
   ".sr-stack{position:relative;height:calc(var(--h) * .72)}" +
-  ".sr-extrude{position:relative;z-index:3;line-height:1.08;color:#fbfaf6;text-shadow:0 -3px 0 #d6d2ca,0 -6px 0 #c0bcb3,0 -9px 0 #aaa69e,0 -12px 0 #95918a,0 -15px 0 #807c76,0 -18px 0 #6b6863,0 26px 38px rgba(0,0,0,.6)}" +
-  ".sr-form-phone{position:relative;width:min(calc(var(--h) * .42),30vw);aspect-ratio:.64;border-radius:calc(var(--h) * .05);background:#100e0c;box-shadow:0 0 0 5px #d8d1c2,0 40px 70px rgba(0,0,0,.55);transform:perspective(1200px) rotateX(8deg);z-index:2;overflow:hidden}" +
+  ".sr-extrude{position:relative;z-index:3;line-height:1.08;color:#ffffff;text-shadow:0 -3px 0 #8a0018,0 -6px 0 #590010,0 26px 38px rgba(0,0,0,.65)}" +
+  ".sr-form-phone{position:relative;width:min(calc(var(--h) * .42),30vw);aspect-ratio:.64;border-radius:calc(var(--h) * .05);background:#0c0c10;box-shadow:0 0 0 5px #E6002A,0 40px 70px rgba(0,0,0,.65);transform:perspective(1200px) rotateX(8deg);z-index:2;overflow:hidden}" +
   ".sr-form-phone[data-reveal]{opacity:0;transform:translateY(90px) perspective(1200px) rotateX(24deg);filter:blur(6px)}" +
   ".sr-root .sr-form-phone.sr-in{opacity:1;filter:none;transform:perspective(1200px) rotateX(8deg)}" +
-  ".sr-form{display:flex;flex-direction:column;gap:.9em;height:100%;box-sizing:border-box;padding:16% 9% 12%;font-size:calc(var(--h) * .0135);color:#ece7dd}" +
-  ".sr-form-top{display:flex;justify-content:space-between;align-items:center;color:#9a948a}.sr-form-top span:first-child{font-size:1.6em;color:#ece7dd}" +
-  ".sr-progress{height:3px;border-radius:3px;background:#2b2722}.sr-progress i{display:block;width:34%;height:100%;border-radius:3px;background:#f4a52a}" +
-  ".sr-form b{font-size:1.55em;font-weight:700;margin-top:.4em}.sr-label{color:#9a948a;margin-top:.4em}" +
-  ".sr-field{padding:.9em 1em;border-radius:8px;background:#1e1b18;box-shadow:inset 0 0 0 1px #34302a}.sr-field.sr-dim{color:#7d776d}" +
-  ".sr-row{display:flex;gap:.8em;align-items:center;font-size:.92em}.sr-row span{width:5.4em;color:#9a948a}.sr-row em{font-style:normal;flex:1}.sr-row u{text-decoration:none;font-weight:600}" +
-  ".sr-covers{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em}.sr-covers img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;opacity:.55}.sr-covers img:first-child{opacity:1;box-shadow:0 0 0 2px #f4a52a}" +
-  ".sr-next{margin-top:auto;padding:.9em;border-radius:999px;background:#f4a52a;color:#3b2a0e;text-align:center;font-weight:700}" +
+  ".sr-form{display:flex;flex-direction:column;gap:.9em;height:100%;box-sizing:border-box;padding:16% 9% 12%;font-size:calc(var(--h) * .0135);color:#f5f4ef}" +
+  ".sr-form-top{display:flex;justify-content:space-between;align-items:center;color:#9a98a4}.sr-form-top span:first-child{font-size:1.6em;color:#ffffff}" +
+  ".sr-progress{height:3px;border-radius:3px;background:#26262f}.sr-progress i{display:block;width:65%;height:100%;border-radius:3px;background:#E6002A}" +
+  ".sr-form b{font-size:1.55em;font-weight:700;margin-top:.4em}.sr-label{color:#9a98a4;margin-top:.4em}" +
+  ".sr-field{padding:.9em 1em;border-radius:8px;background:#16161d;box-shadow:inset 0 0 0 1px #2e2e3a}.sr-field.sr-dim{color:#a0a0ab}" +
+  ".sr-row{display:flex;gap:.8em;align-items:center;font-size:.92em}.sr-row span{width:5.4em;color:#9a98a4}.sr-row em{font-style:normal;flex:1}.sr-row u{text-decoration:none;font-weight:700;color:#FF4D6D}" +
+  ".sr-covers{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em}.sr-covers img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;opacity:.55}.sr-covers img:first-child{opacity:1;box-shadow:0 0 0 2px #E6002A}" +
+  ".sr-next{margin-top:auto;padding:.9em;border-radius:999px;background:#E6002A;color:#ffffff;text-align:center;font-weight:700}" +
   ".sr-btn-sm{margin:0;padding:.85em 1.6em}" +
   ".sr-foot{position:relative;padding:calc(var(--u) * 6) var(--g) calc(var(--u) * 3);display:flex;flex-direction:column;gap:calc(var(--u) * 1.4)}" +
-  ".sr-foot-big{font-family:" + DISPLAY + ";font-size:calc(var(--u) * 6.4);line-height:.95;text-transform:uppercase;max-width:12ch}" +
-  ".sr-mail{font-size:clamp(16px,calc(var(--u) * 1.9),30px);font-weight:600;color:#f4a52a;align-self:flex-start;border-bottom:2px solid rgba(244,165,42,.4);transition:border-color .25s}" +
-  ".sr-foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:calc(var(--u) * 4);padding-top:18px;border-top:1px solid rgba(255,255,255,.12);color:#a39a8d;font-size:13px}" +
+  ".sr-foot-big{font-family:" + DISPLAY + ";font-size:calc(var(--u) * 6.4);line-height:.95;text-transform:uppercase;max-width:14ch}" +
+  ".sr-mail{font-size:clamp(16px,calc(var(--u) * 1.9),30px);font-weight:600;color:#FF3355;align-self:flex-start;border-bottom:2px solid rgba(230,0,42,.5);transition:border-color .25s}" +
+  ".sr-foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:calc(var(--u) * 4);padding-top:18px;border-top:1px solid rgba(255,255,255,.12);color:#9f9da8;font-size:13px}" +
   // ---- hover, only with a real pointer
   "@media (hover:hover) and (pointer:fine){" +
   ".sr-links a:hover{background:rgba(255,255,255,.14)}" +
-  ".sr-say:hover{background:#fff;transform:translateY(-1px)}" +
-  ".sr-btn:hover{background:#ffb640;transform:translateY(-2px)}" +
+  ".sr-say:hover{background:#cc0025;transform:translateY(-1px)}" +
+  ".sr-btn:hover{background:#cc0025;transform:translateY(-2px)}" +
   ".sr-picker button:hover{background:rgba(255,255,255,.28)}" +
-  ".sr-ghost.sr-lit:hover{transform:rotate(0deg) scale(1.06)}" +
-  ".sr-mail:hover{border-color:#f4a52a}" +
+  ".sr-ghost.sr-lit:hover{opacity:.65;transform:rotate(0deg) scale(1.06)}" +
+  ".sr-mail:hover{border-color:#E6002A}" +
   "}" +
   // ---- phones
   "@media (max-width:767px){" +
   ".sr-links{display:none}" +
-  ".sr-hero-copy{left:var(--g);bottom:31%}" +
-  ".sr-headline{font-size:15vw}" +
+  ".sr-hero-copy{left:var(--g);bottom:46%;max-width:92vw}" +
+  ".sr-headline{font-size:14vw}" +
   ".sr-card-wrap{left:var(--g);right:var(--g);width:auto;bottom:3%}.sr-card{padding:16px}" +
+  ".sr-card-stats strong{font-size:14px}.sr-card-stats span{font-size:10px}" +
   ".sr-wl,.sr-wr{left:50%;right:auto;font-size:17vw}" +
   ".sr-wl{top:calc(49.5% - " + PHONE_H + " / 2 - 13vw);transform:translate(-50%,-140%)}" +
   ".sr-wr{top:calc(49.5% + " + PHONE_H + " / 2 + 13vw);transform:translate(-50%,40%)}" +

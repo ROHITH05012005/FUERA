@@ -1,3 +1,4 @@
+
 import * as React from "react";
 import { ArrowRight, ArrowUpRight, Mail, Layers } from "lucide-react";
 import { useNavigate } from "react-router";
@@ -305,9 +306,9 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
           ptr && !c.reduced && ptr[1] > 540 && ptr[0] > 600
             ? [Math.max(780, Math.min(1400, ptr[0])), Math.max(700, Math.min(880, ptr[1]))]
             : [
-                DROP_HOME[0] + Math.sin(time * 0.6) * 24,
-                DROP_HOME[1] + Math.cos(time * 0.8) * 10,
-              ];
+              DROP_HOME[0] + Math.sin(time * 0.6) * 24,
+              DROP_HOME[1] + Math.cos(time * 0.8) * 10,
+            ];
         blob = [
           lerp(blob[0], want[0], c.reduced ? 1 : 0.08),
           lerp(blob[1], want[1], c.reduced ? 1 : 0.08),
@@ -315,10 +316,10 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
         dropRef.current?.setAttribute(
           "transform",
           "translate(" +
-            (blob[0] - DROP_HOME[0]).toFixed(1) +
-            " " +
-            (blob[1] - DROP_HOME[1]).toFixed(1) +
-            ")"
+          (blob[0] - DROP_HOME[0]).toFixed(1) +
+          " " +
+          (blob[1] - DROP_HOME[1]).toFixed(1) +
+          ")"
         );
         blobRefs.current.forEach((el, k) => {
           if (!el) return;
@@ -348,7 +349,9 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
             : 0;
           glint = c.reduced ? 0.5 : lerp(glint, wantG, 0.1);
           lids = c.reduced ? 0 : lerp(lids, near, 0.1);
-          if (opacity !== 1) glc!.style.opacity = over!.style.opacity = String((opacity = 1));
+          glc!.style.opacity = "0.52";
+          over!.style.opacity = "0.22";
+          opacity = 0.52;
           dragon.drawEye({
             vw: size.w / scale,
             vh: size.h / scale,
@@ -356,7 +359,7 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
             alb: c.rgb.alb,
             rim: c.rgb.rim,
             tech: 1,
-            key: 0.95,
+            key: 0.68,
             dust: 0,
             reveal,
             shut: 1 - open * (1 - blink) * (1 - 0.4 * lids),
@@ -420,17 +423,23 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
               curl *=
                 1 -
                 0.6 *
-                  smooth(
-                    0.8,
-                    1.05,
-                    far / ((L.len[0] + L.len[1]) * R_BODY * (scene.scale ?? 1))
-                  );
+                smooth(
+                  0.8,
+                  1.05,
+                  far / ((L.len[0] + L.len[1]) * R_BODY * (scene.scale ?? 1))
+                );
             }
             legs[l] ??= {} as LegPose;
             poseLeg(P, L, l, scene, tr, a, settled, D, goal, curl, legs[l]);
           }
 
-          if (alpha !== opacity) glc!.style.opacity = over!.style.opacity = String((opacity = alpha));
+          const stageWeight = i === 0 ? 0.42 : 0.34;
+          const glOp = alpha * stageWeight;
+          if (glOp !== opacity) {
+            opacity = glOp;
+            glc!.style.opacity = String(glOp);
+            over!.style.opacity = String(alpha * 0.16);
+          }
           dragon.draw(P, {
             vw: size.w / scale,
             vh: size.h / scale,
@@ -438,14 +447,14 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
             alb: c.rgb.alb,
             rim: c.rgb.rim,
             tech: 1,
-            key: i === 4 ? 0.72 : 1,
-            dust: scene.dust ?? 0.35,
+            key: i === 4 ? 0.52 : 0.62,
+            dust: (scene.dust ?? 0.35) * 0.5,
             zoom: scene.scale ?? 1,
             scene: si,
             head: pose,
             blink,
             eye,
-            mouth: page.map((v, k) => lerp(v, eye[k], 0.25)),
+            mouth: page.map((v, k) => lerp(v, eye[k], 0.2)),
             legs,
           });
           drew = shown = true;
@@ -584,11 +593,10 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
             <button
               key={ch.id}
               onClick={() => jumpToChapter(idx)}
-              className={`px-3 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-[0.16em] transition-all cursor-pointer flex items-center gap-1.5 ${
-                active
+              className={`px-3 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-[0.16em] transition-all cursor-pointer flex items-center gap-1.5 ${active
                   ? "bg-[#C90024] text-[#F5F5F5] font-bold shadow-[0_0_16px_rgba(201,0,36,0.5)]"
                   : "text-[#A0A0A0] hover:text-[#F5F5F5] hover:bg-white/5"
-              }`}
+                }`}
             >
               <span className={active ? "text-white/90" : "text-[#C90024]"}>{ch.index}</span>
               <span className="hidden xl:inline">{ch.navLabel}</span>
@@ -742,6 +750,7 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
             maxWidth: "none",
             display: "block",
             pointerEvents: "none",
+            opacity: 0.22,
           }}
         >
           <defs>
@@ -1169,7 +1178,7 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
           ) : null}
         </svg>
 
-        {/* WebGL2 Front Gripping Claws Layer (Renders in front of Chapter 01/04 SVG Display Letters) */}
+        {/* WebGL2 Front Gripping Claws Layer (Muted atmospheric depth behind content) */}
         <canvas
           ref={frontRef}
           aria-hidden="true"
@@ -1181,6 +1190,17 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
             maxWidth: "none",
             display: "block",
             pointerEvents: "none",
+            opacity: 0.2,
+          }}
+        />
+
+        {/* Editorial Contrast Scrim so FUERA Content Always Dominates the Stage */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 84% 78% at 50% 50%, rgba(8,8,8,0.44) 0%, rgba(8,8,8,0.62) 65%, rgba(8,8,8,0.84) 100%)",
           }}
         />
 
@@ -1197,245 +1217,329 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
           }}
           className="pointer-events-none"
         >
-          {/* ── CHAPTER 01 HERO CONTENT OVERLAY ── */}
+          {/* ── CHAPTER 01 HERO CONTENT OVERLAY (Commanding Front-and-Center Stage) ── */}
           {vis[0] > 0.01 && (
             <div
               data-ui=""
               style={{
-                opacity: vis[0] * smooth(0.25, 0.9, f.intro),
+                opacity: vis[0] * smooth(0.18, 0.8, f.intro),
                 pointerEvents: vis[0] > 0.35 ? "auto" : "none",
-                left: 196,
-                top: 764,
-                width: 780,
+                left: 110,
+                top: 128,
+                width: 1380,
               }}
               className="absolute"
             >
-              <div className="bg-[#080808]/80 backdrop-blur-xl border border-white/10 rounded-2xl px-7 py-5 shadow-[0_24px_60px_rgba(0,0,0,0.85)] flex items-center justify-between gap-6">
-                <div className="space-y-1">
-                  <p className="text-[20px] italic font-medium text-[#F5F5F5]">
-                    Engineering Tomorrow. Building Today.
-                  </p>
-                  <p className="text-[15px] text-[#A0A0A0]">
-                    Build the Future of Your Business — Precision Software, AI &amp; Cloud Systems.
-                  </p>
-                </div>
+              <div className="bg-[#0B0B0F]/88 backdrop-blur-2xl border border-white/12 rounded-3xl p-10 shadow-[0_32px_90px_rgba(0,0,0,0.9)] grid grid-cols-12 gap-10 items-center">
+                <div className="col-span-7 space-y-6">
+                  <div className="flex items-center gap-4">
+                    <img
+                      src={fueraTechLogo}
+                      alt="FUERA Tech Solutions"
+                      className="h-16 w-auto object-contain drop-shadow-[0_6px_22px_rgba(201,0,36,0.35)]"
+                    />
+                    <span className="px-3.5 py-1.5 rounded-full bg-[#C90024]/15 border border-[#C90024]/40 text-[#FF3355] text-[12px] font-mono font-bold tracking-[0.2em] uppercase">
+                      Dept 01 // FUERA — Future ERA
+                    </span>
+                  </div>
 
-                <div className="flex items-center gap-3 shrink-0">
-                  <button
-                    onClick={() => jumpToChapter(2)}
-                    className="px-5 py-3 rounded-full bg-[#C90024] hover:bg-[#a8001e] text-[#F5F5F5] text-[14px] font-bold tracking-wide uppercase transition-all shadow-[0_4px_24px_rgba(201,0,36,0.45)] hover:scale-[1.03] flex items-center gap-2 cursor-pointer"
-                  >
-                    <span>Explore Our Solutions</span>
-                    <ArrowRight size={16} />
-                  </button>
-                  <button
-                    onClick={() => onStartProject("Enterprise Web Engineering")}
-                    className="px-5 py-3 rounded-full bg-[#111111] hover:bg-white hover:text-[#080808] text-[#F5F5F5] border border-white/20 text-[14px] font-semibold tracking-wide uppercase transition-all cursor-pointer"
-                  >
-                    <span>Let&apos;s Build Something</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* ── CHAPTER 02 VISION OVERLAY (Frames central unobstructed WebGL Eye) ── */}
-          {vis[1] > 0.01 && (
-            <div
-              style={{
-                opacity: vis[1] * rev[1],
-                pointerEvents: vis[1] > 0.35 ? "auto" : "none",
-              }}
-              className="absolute inset-0"
-            >
-              {/* Left Pillar */}
-              <div
-                data-ui=""
-                style={{ left: 58, top: 320, width: 356 }}
-                className="absolute bg-[#111111]/88 backdrop-blur-xl border border-white/10 rounded-2xl p-6 space-y-2 shadow-2xl"
-              >
-                <span className="text-[13px] font-mono font-bold tracking-[0.2em] text-[#C90024] uppercase block">
-                  {VISION_PILLARS[0].code}
-                </span>
-                <h3
-                  className="text-[22px] font-bold text-[#F5F5F5]"
-                  style={{ fontFamily: "'Poppins', sans-serif" }}
-                >
-                  {VISION_PILLARS[0].title}
-                </h3>
-                <p className="text-[15px] text-[#A0A0A0] leading-relaxed">
-                  {VISION_PILLARS[0].text}
-                </p>
-              </div>
-
-              {/* Right Pillar */}
-              <div
-                data-ui=""
-                style={{ right: 58, top: 320, width: 356 }}
-                className="absolute bg-[#111111]/88 backdrop-blur-xl border border-white/10 rounded-2xl p-6 space-y-2 shadow-2xl"
-              >
-                <span className="text-[13px] font-mono font-bold tracking-[0.2em] text-[#C90024] uppercase block">
-                  {VISION_PILLARS[1].code}
-                </span>
-                <h3
-                  className="text-[22px] font-bold text-[#F5F5F5]"
-                  style={{ fontFamily: "'Poppins', sans-serif" }}
-                >
-                  {VISION_PILLARS[1].title}
-                </h3>
-                <p className="text-[15px] text-[#A0A0A0] leading-relaxed">
-                  {VISION_PILLARS[1].text}
-                </p>
-              </div>
-
-              {/* Bottom Vision Statement below the WebGL Optical Slit */}
-              <div
-                data-ui=""
-                style={{ left: 260, top: 760, width: 1080 }}
-                className="absolute bg-[#111111]/88 backdrop-blur-xl border border-white/10 rounded-2xl px-8 py-6 text-center shadow-2xl"
-              >
-                <span className="text-[13px] font-mono font-bold tracking-[0.25em] text-[#C90024] uppercase block mb-1.5">
-                  ARCHITECTURAL VISION
-                </span>
-                <h3
-                  className="text-[26px] font-black text-[#F5F5F5] mb-1.5"
-                  style={{ fontFamily: "'Poppins', sans-serif" }}
-                >
-                  Scaling Modern Enterprises Through Technology, Automation &amp; Custom Software.
-                </h3>
-                <p className="text-[16px] text-[#A0A0A0] max-w-4xl mx-auto leading-relaxed">
-                  FUERA Tech Solutions replaces brittle workflows and static templates with modular software, AI orchestration, and cloud infrastructure built to accelerate revenue and resilience.
-                </p>
-              </div>
-            </div>
-          )}
-
-          {/* ── CHAPTER 03 TECHNOLOGY SERVICES OVERLAY (Flanks Central WebGL Dragon) ── */}
-          {vis[2] > 0.01 && (
-            <div
-              style={{
-                opacity: vis[2] * rev[2],
-                pointerEvents: vis[2] > 0.35 ? "auto" : "none",
-              }}
-              className="absolute inset-0"
-            >
-              {/* Left 3 Services */}
-              <div
-                data-ui=""
-                style={{ left: 56, top: 215, width: 410 }}
-                className="absolute space-y-4"
-              >
-                {FURATECH_SERVICES.slice(0, 3).map((srv) => {
-                  const Icon = srv.icon;
-                  const active = srv.id === selectedServiceId;
-                  return (
-                    <div
-                      key={srv.id}
-                      onPointerEnter={() => setSelectedServiceId(srv.id)}
-                      onClick={() => setSelectedServiceId(srv.id)}
-                      className={`rounded-2xl p-5 border transition-all cursor-pointer backdrop-blur-xl ${
-                        active
-                          ? "bg-[#111111]/95 border-[#C90024]/70 shadow-[0_12px_32px_rgba(201,0,36,0.22)]"
-                          : "bg-[#111111]/82 border-white/10 hover:border-white/25"
-                      }`}
+                  <div className="space-y-3">
+                    <h1
+                      className="text-[58px] font-black text-[#F5F5F5] leading-[1.03] tracking-tight"
+                      style={{ fontFamily: "'Poppins', sans-serif" }}
                     >
-                      <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-[#080808] border border-white/10 flex items-center justify-center text-[#C90024]">
-                            <Icon size={18} />
-                          </div>
-                          <div>
-                            <span className="text-[12px] font-mono text-[#A0A0A0] block">
-                              {srv.code} // {srv.stack}
-                            </span>
-                            <h3 className="text-[19px] font-bold text-[#F5F5F5]">{srv.title}</h3>
-                          </div>
-                        </div>
-                      </div>
-                      <p className="text-[14px] text-[#A0A0A0] leading-relaxed">{srv.summary}</p>
-                    </div>
-                  );
-                })}
-              </div>
+                      Build the <span className="text-[#C90024]">Future</span> of Your Business.
+                    </h1>
+                    <p className="text-[24px] italic font-medium text-[#F5F5F5]/95">
+                      Engineering Tomorrow. Building Today.
+                    </p>
+                    <p className="text-[17px] text-[#B8B8C2] leading-relaxed max-w-2xl">
+                      FUERA Tech Solutions architects high-performance websites, custom web applications, AI automation pipelines, resilient cloud infrastructure, and hardened enterprise security systems built to compound business growth.
+                    </p>
+                  </div>
 
-              {/* Right 4 Services */}
-              <div
-                data-ui=""
-                style={{ right: 56, top: 205, width: 455 }}
-                className="absolute space-y-3"
-              >
-                {FURATECH_SERVICES.slice(3, 7).map((srv) => {
-                  const Icon = srv.icon;
-                  const active = srv.id === selectedServiceId;
-                  return (
-                    <div
-                      key={srv.id}
-                      onPointerEnter={() => setSelectedServiceId(srv.id)}
-                      onClick={() => setSelectedServiceId(srv.id)}
-                      className={`rounded-2xl p-4 border transition-all cursor-pointer backdrop-blur-xl ${
-                        active
-                          ? "bg-[#111111]/95 border-[#C90024]/70 shadow-[0_12px_32px_rgba(201,0,36,0.22)]"
-                          : "bg-[#111111]/82 border-white/10 hover:border-white/25"
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-2 mb-1">
-                        <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-lg bg-[#080808] border border-white/10 flex items-center justify-center text-[#C90024]">
-                            <Icon size={17} />
-                          </div>
-                          <div>
-                            <span className="text-[11px] font-mono text-[#A0A0A0]">
-                              {srv.code} // {srv.stack}
-                            </span>
-                            <h3 className="text-[18px] font-bold text-[#F5F5F5]">{srv.title}</h3>
-                          </div>
-                        </div>
-                      </div>
-                      <p className="text-[13.5px] text-[#A0A0A0] leading-snug">{srv.summary}</p>
-                    </div>
-                  );
-                })}
-
-                {/* Active Service Action Bar */}
-                <div className="bg-[#080808]/90 border border-[#C90024]/40 rounded-2xl px-5 py-3.5 flex items-center justify-between">
-                  <span className="text-[14px] font-mono text-[#F5F5F5]">
-                    {selectedService.title}
-                  </span>
-                  <div className="flex items-center gap-3">
-                    {selectedService.slug && (
-                      <button
-                        onClick={() => onNavigateService(selectedService.slug!)}
-                        className="text-[13px] font-mono text-[#A0A0A0] hover:text-[#F5F5F5] cursor-pointer"
-                      >
-                        Specs →
-                      </button>
-                    )}
+                  <div className="flex flex-wrap items-center gap-4 pt-2">
                     <button
-                      onClick={() => onStartProject(selectedService.title)}
-                      className="px-4 py-1.5 rounded-full bg-[#C90024] text-[#F5F5F5] text-[13px] font-bold uppercase tracking-wider cursor-pointer"
+                      onClick={() => jumpToChapter(2)}
+                      className="px-7 py-4 rounded-full bg-[#C90024] hover:bg-[#a8001e] text-[#F5F5F5] text-[15px] font-bold tracking-wider uppercase transition-all shadow-[0_8px_28px_rgba(201,0,36,0.45)] hover:scale-[1.03] flex items-center gap-2.5 cursor-pointer"
                     >
-                      Request Scope
+                      <span>Explore Our Solutions</span>
+                      <ArrowRight size={17} />
+                    </button>
+                    <button
+                      onClick={() => onStartProject("Enterprise Web Engineering")}
+                      className="px-7 py-4 rounded-full bg-[#15151C] hover:bg-white hover:text-[#080808] text-[#F5F5F5] border border-white/20 text-[15px] font-semibold tracking-wider uppercase transition-all cursor-pointer"
+                    >
+                      <span>Let&apos;s Build Something</span>
                     </button>
                   </div>
                 </div>
+
+                {/* Right Column: Immediate Engineering Pillars & Metrics */}
+                <div className="col-span-5 grid grid-cols-2 gap-4">
+                  <div className="bg-[#121218]/95 border border-white/10 rounded-2xl p-5 space-y-1.5">
+                    <span className="text-[11px] font-mono font-bold text-[#C90024] tracking-widest uppercase">01 // WEB & APPS</span>
+                    <div className="text-[26px] font-black text-[#F5F5F5]">&lt;1.2s LCP</div>
+                    <p className="text-[13px] text-[#A0A0A0] leading-snug">Sub-second React, Next.js &amp; SaaS platforms engineered cleanly.</p>
+                  </div>
+                  <div className="bg-[#121218]/95 border border-white/10 rounded-2xl p-5 space-y-1.5">
+                    <span className="text-[11px] font-mono font-bold text-[#C90024] tracking-widest uppercase">02 // AI & AUTO</span>
+                    <div className="text-[26px] font-black text-[#F5F5F5]">3× Velocity</div>
+                    <p className="text-[13px] text-[#A0A0A0] leading-snug">Autonomous agent pipelines &amp; LLM workflow integration.</p>
+                  </div>
+                  <div className="bg-[#121218]/95 border border-white/10 rounded-2xl p-5 space-y-1.5">
+                    <span className="text-[11px] font-mono font-bold text-[#C90024] tracking-widest uppercase">03 // CLOUD SLA</span>
+                    <div className="text-[26px] font-black text-[#F5F5F5]">99.9% Uptime</div>
+                    <p className="text-[13px] text-[#A0A0A0] leading-snug">Global edge routing, auto-scaling &amp; zero-downtime CI/CD.</p>
+                  </div>
+                  <div className="bg-[#121218]/95 border border-white/10 rounded-2xl p-5 space-y-1.5">
+                    <span className="text-[11px] font-mono font-bold text-[#C90024] tracking-widest uppercase">04 // EXECUTION</span>
+                    <div className="text-[26px] font-black text-[#F5F5F5]">100% In-House</div>
+                    <p className="text-[13px] text-[#A0A0A0] leading-snug">Koramangala HQ engineering with zero outsourcing.</p>
+                  </div>
+                  <button
+                    onClick={() => jumpToChapter(1)}
+                    className="col-span-2 bg-[#16161F] hover:bg-[#C90024]/15 border border-[#C90024]/35 rounded-2xl px-5 py-3.5 flex items-center justify-between text-[13px] font-mono font-bold text-[#F5F5F5] uppercase tracking-wider cursor-pointer transition-colors"
+                  >
+                    <span>Explore Vision, 7 Services &amp; Solutions</span>
+                    <ArrowRight size={15} className="text-[#C90024]" />
+                  </button>
+                </div>
               </div>
             </div>
           )}
 
-          {/* ── CHAPTER 04 CAPABILITIES OVERLAY (Aligned under T E C H monoliths) ── */}
+          {/* ── CHAPTER 02 VISION OVERLAY (Centered Dominant Editorial Stage) ── */}
+          {vis[1] > 0.01 && (
+            <div
+              data-ui=""
+              style={{
+                opacity: vis[1] * rev[1],
+                pointerEvents: vis[1] > 0.35 ? "auto" : "none",
+                left: 110,
+                top: 138,
+                width: 1380,
+              }}
+              className="absolute space-y-6"
+            >
+              {/* Primary Vision Header */}
+              <div className="bg-[#0B0B0F]/86 backdrop-blur-2xl border border-white/12 rounded-3xl p-9 shadow-2xl">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-[13px] font-mono font-bold tracking-[0.25em] text-[#C90024] uppercase">
+                    02 // OUR VISION &amp; ENGINEERING THESIS
+                  </span>
+                  <span className="text-[12px] font-mono text-[#A0A0A0] uppercase tracking-widest">
+                    FUERA TECH SOLUTIONS
+                  </span>
+                </div>
+                <h2
+                  className="text-[44px] font-black text-[#F5F5F5] leading-[1.08] mb-3"
+                  style={{ fontFamily: "'Poppins', sans-serif" }}
+                >
+                  Scaling Modern Enterprises Through Technology, Automation &amp; Custom Software.
+                </h2>
+                <p className="text-[18px] text-[#B8B8C2] max-w-4xl leading-relaxed">
+                  FUERA Tech Solutions replaces brittle manual workflows and static templates with modular software, AI orchestration, and cloud infrastructure built to multiply operational velocity and long-term resilience.
+                </p>
+              </div>
+
+              {/* 3 Prominent Vision Pillars */}
+              <div className="grid grid-cols-3 gap-6">
+                {VISION_PILLARS.map((pillar, idx) => (
+                  <div
+                    key={pillar.code}
+                    className="bg-[#0E0E14]/90 backdrop-blur-2xl border border-white/12 hover:border-[#C90024]/50 rounded-3xl p-7 space-y-3 shadow-2xl transition-all"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-[13px] font-mono font-bold tracking-[0.2em] text-[#C90024] uppercase">
+                        0{idx + 1} // {pillar.code}
+                      </span>
+                    </div>
+                    <h3
+                      className="text-[24px] font-bold text-[#F5F5F5] leading-snug"
+                      style={{ fontFamily: "'Poppins', sans-serif" }}
+                    >
+                      {pillar.title}
+                    </h3>
+                    <p className="text-[15.5px] text-[#A8A8B3] leading-relaxed">{pillar.text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* ── CHAPTER 03 TECHNOLOGY SERVICES OVERLAY (7-Service Centered Bento Grid) ── */}
+          {vis[2] > 0.01 && (
+            <div
+              data-ui=""
+              style={{
+                opacity: vis[2] * rev[2],
+                pointerEvents: vis[2] > 0.35 ? "auto" : "none",
+                left: 88,
+                top: 112,
+                width: 1424,
+              }}
+              className="absolute space-y-4"
+            >
+              {/* Section Header + Active Service Control */}
+              <div className="bg-[#0B0B0F]/90 backdrop-blur-2xl border border-white/12 rounded-2xl px-7 py-4 flex items-center justify-between gap-6 shadow-2xl">
+                <div>
+                  <span className="text-[12px] font-mono font-bold tracking-[0.25em] text-[#C90024] uppercase block">
+                    03 // TECHNOLOGY SERVICES
+                  </span>
+                  <h2
+                    className="text-[32px] font-black text-[#F5F5F5] leading-tight"
+                    style={{ fontFamily: "'Poppins', sans-serif" }}
+                  >
+                    Seven Core Engineering Disciplines.
+                  </h2>
+                </div>
+                <div className="flex items-center gap-3 shrink-0 bg-[#14141B] border border-white/10 rounded-full px-4 py-2">
+                  <span className="text-[13px] font-mono text-[#F5F5F5]">
+                    Selected: <b className="text-[#C90024]">{selectedService.title}</b>
+                  </span>
+                  {selectedService.slug && (
+                    <button
+                      onClick={() => onNavigateService(selectedService.slug!)}
+                      className="text-[12px] font-mono text-[#A0A0A0] hover:text-[#F5F5F5] cursor-pointer px-2"
+                    >
+                      Specs →
+                    </button>
+                  )}
+                  <button
+                    onClick={() => onStartProject(selectedService.title)}
+                    className="px-4 py-1.5 rounded-full bg-[#C90024] hover:bg-[#a8001e] text-[#F5F5F5] text-[12px] font-bold uppercase tracking-wider cursor-pointer"
+                  >
+                    Request Scope
+                  </button>
+                </div>
+              </div>
+
+              {/* Row 1: 4 Services */}
+              <div className="grid grid-cols-4 gap-4">
+                {FURATECH_SERVICES.slice(0, 4).map((srv) => {
+                  const Icon = srv.icon;
+                  const active = srv.id === selectedServiceId;
+                  return (
+                    <div
+                      key={srv.id}
+                      onPointerEnter={() => setSelectedServiceId(srv.id)}
+                      onClick={() => setSelectedServiceId(srv.id)}
+                      className={`rounded-2xl p-5 border transition-all cursor-pointer backdrop-blur-2xl flex flex-col justify-between min-h-[270px] ${active
+                          ? "bg-[#13131A]/95 border-[#C90024] shadow-[0_14px_36px_rgba(201,0,36,0.28)]"
+                          : "bg-[#0D0D13]/90 border-white/10 hover:border-white/25"
+                        }`}
+                    >
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between">
+                          <div className="w-11 h-11 rounded-xl bg-[#080808] border border-white/10 flex items-center justify-center text-[#C90024]">
+                            <Icon size={20} />
+                          </div>
+                          <span className="text-[11px] font-mono font-bold text-[#A0A0A0]">{srv.code}</span>
+                        </div>
+                        <span className="text-[11px] font-mono text-[#C90024] block tracking-wider uppercase">
+                          {srv.stack}
+                        </span>
+                        <h3 className="text-[20px] font-bold text-[#F5F5F5] leading-snug">{srv.title}</h3>
+                        <p className="text-[14px] text-[#A8A8B3] leading-relaxed">{srv.summary}</p>
+                      </div>
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onStartProject(srv.title);
+                        }}
+                        className="mt-4 pt-3 border-t border-white/10 w-full flex items-center justify-between text-[12px] font-mono font-bold text-[#F5F5F5] hover:text-[#C90024] cursor-pointer"
+                      >
+                        <span>Scope Project</span>
+                        <ArrowRight size={13} className="text-[#C90024]" />
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Row 2: 3 Services */}
+              <div className="grid grid-cols-3 gap-4">
+                {FURATECH_SERVICES.slice(4, 7).map((srv) => {
+                  const Icon = srv.icon;
+                  const active = srv.id === selectedServiceId;
+                  return (
+                    <div
+                      key={srv.id}
+                      onPointerEnter={() => setSelectedServiceId(srv.id)}
+                      onClick={() => setSelectedServiceId(srv.id)}
+                      className={`rounded-2xl p-5 border transition-all cursor-pointer backdrop-blur-2xl flex flex-col justify-between min-h-[250px] ${active
+                          ? "bg-[#13131A]/95 border-[#C90024] shadow-[0_14px_36px_rgba(201,0,36,0.28)]"
+                          : "bg-[#0D0D13]/90 border-white/10 hover:border-white/25"
+                        }`}
+                    >
+                      <div className="space-y-2.5">
+                        <div className="flex items-center justify-between">
+                          <div className="w-11 h-11 rounded-xl bg-[#080808] border border-white/10 flex items-center justify-center text-[#C90024]">
+                            <Icon size={20} />
+                          </div>
+                          <span className="text-[11px] font-mono text-[#C90024] font-bold uppercase tracking-wider">
+                            {srv.code} // {srv.stack}
+                          </span>
+                        </div>
+                        <h3 className="text-[20px] font-bold text-[#F5F5F5]">{srv.title}</h3>
+                        <p className="text-[14px] text-[#A8A8B3] leading-relaxed">{srv.summary}</p>
+                      </div>
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onStartProject(srv.title);
+                        }}
+                        className="mt-4 pt-3 border-t border-white/10 w-full flex items-center justify-between text-[12px] font-mono font-bold text-[#F5F5F5] hover:text-[#C90024] cursor-pointer"
+                      >
+                        <span>Scope Project</span>
+                        <ArrowRight size={13} className="text-[#C90024]" />
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* ── CHAPTER 04 CAPABILITIES OVERLAY (Dominant 4-Tier Architecture Showcase) ── */}
           {vis[3] > 0.01 && (
             <div
+              data-ui=""
               style={{
                 opacity: vis[3] * rev[3],
                 pointerEvents: vis[3] > 0.35 ? "auto" : "none",
+                left: 110,
+                top: 145,
+                width: 1380,
               }}
-              className="absolute inset-0"
+              className="absolute space-y-6"
             >
-              <div
-                data-ui=""
-                style={{ left: 210, top: 542, width: 1180 }}
-                className="absolute grid grid-cols-4 gap-5"
-              >
+              <div className="bg-[#0B0B0F]/90 backdrop-blur-2xl border border-white/12 rounded-3xl p-8 flex items-center justify-between gap-8 shadow-2xl">
+                <div className="space-y-2 max-w-3xl">
+                  <span className="text-[13px] font-mono font-bold tracking-[0.25em] text-[#C90024] uppercase block">
+                    04 // OUR CAPABILITIES
+                  </span>
+                  <h2
+                    className="text-[42px] font-black text-[#F5F5F5] leading-tight"
+                    style={{ fontFamily: "'Poppins', sans-serif" }}
+                  >
+                    Full-Stack Engineering Depth Across Every Layer.
+                  </h2>
+                  <p className="text-[17px] text-[#B8B8C2] leading-relaxed">
+                    From millisecond frontend interfaces to fault-tolerant backend microservices, autonomous AI orchestration, and hardened cloud infrastructure.
+                  </p>
+                </div>
+                <button
+                  onClick={() => onStartProject("Full-Stack Architecture Review")}
+                  className="px-6 py-4 rounded-full bg-[#C90024] hover:bg-[#a8001e] text-[#F5F5F5] text-[14px] font-bold uppercase tracking-wider shrink-0 flex items-center gap-2 shadow-[0_6px_24px_rgba(201,0,36,0.45)] cursor-pointer"
+                >
+                  <span>Discuss Architecture</span>
+                  <ArrowRight size={15} />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-4 gap-5">
                 {FURATECH_CAPABILITIES.map((cap, k) => {
                   const active = hoverCap === k;
                   return (
@@ -1443,27 +1547,37 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
                       key={cap.title}
                       onPointerEnter={() => setHoverCap(k)}
                       onPointerLeave={() => setHoverCap(-1)}
-                      className={`rounded-2xl p-5 border transition-all backdrop-blur-xl cursor-pointer ${
-                        active
-                          ? "bg-[#111111]/95 border-[#C90024] -translate-y-1.5 shadow-[0_14px_35px_rgba(201,0,36,0.28)]"
-                          : "bg-[#111111]/86 border-white/10"
-                      }`}
+                      className={`rounded-3xl p-7 border transition-all backdrop-blur-2xl cursor-pointer flex flex-col justify-between min-h-[340px] ${active
+                          ? "bg-[#13131A]/96 border-[#C90024] -translate-y-1.5 shadow-[0_18px_42px_rgba(201,0,36,0.3)]"
+                          : "bg-[#0E0E14]/90 border-white/12"
+                        }`}
                     >
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-[12px] font-mono font-bold text-[#C90024]">
-                          {cap.glyph} // TIER 0{k + 1}
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <span
+                            className="text-[40px] font-black leading-none text-[#C90024]"
+                            style={{ fontFamily: "'Poppins', sans-serif" }}
+                          >
+                            {cap.glyph}
+                          </span>
+                          <span className="text-[12px] font-mono px-3 py-1 rounded-full bg-[#080808] border border-white/15 text-[#F5F5F5]">
+                            {cap.metric}
+                          </span>
+                        </div>
+                        <span className="text-[12px] font-mono font-bold text-[#A0A0A0] block uppercase tracking-wider">
+                          {cap.code}
                         </span>
-                        <span className="text-[12px] font-mono px-2.5 py-0.5 rounded-full bg-[#080808] border border-white/10 text-[#F5F5F5]">
-                          {cap.metric}
-                        </span>
+                        <h3
+                          className="text-[24px] font-bold text-[#F5F5F5]"
+                          style={{ fontFamily: "'Poppins', sans-serif" }}
+                        >
+                          {cap.title}
+                        </h3>
+                        <p className="text-[15.5px] text-[#A8A8B3] leading-relaxed">{cap.spec}</p>
                       </div>
-                      <h3
-                        className="text-[19px] font-bold text-[#F5F5F5] mb-1.5"
-                        style={{ fontFamily: "'Poppins', sans-serif" }}
-                      >
-                        {cap.title}
-                      </h3>
-                      <p className="text-[14px] text-[#A0A0A0] leading-relaxed">{cap.spec}</p>
+                      <div className="pt-4 border-t border-white/10 text-[12px] font-mono text-[#C90024] uppercase tracking-wider">
+                        TIER 0{k + 1} // PRODUCTION STANDARD
+                      </div>
                     </div>
                   );
                 })}
@@ -1471,150 +1585,129 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
             </div>
           )}
 
-          {/* ── CHAPTER 05 OUR SOLUTIONS OVERLAY (Symmetrical Left & Right + Typographic Mode Selector) ── */}
+          {/* ── CHAPTER 05 OUR SOLUTIONS OVERLAY (Centered 2×2 Enterprise Grid + Display Style Control) ── */}
           {vis[4] > 0.01 && (
             <div
+              data-ui=""
               style={{
                 opacity: vis[4] * rev[4],
                 pointerEvents: vis[4] > 0.35 ? "auto" : "none",
+                left: 100,
+                top: 118,
+                width: 1400,
               }}
-              className="absolute inset-0"
+              className="absolute space-y-5"
             >
-              {/* Left 2 Solution Cards */}
-              <div
-                data-ui=""
-                style={{ left: 56, top: 215, width: 470 }}
-                className="absolute space-y-5"
-              >
-                {FURATECH_SOLUTIONS.slice(0, 2).map((sol) => {
-                  const Icon = sol.icon;
-                  return (
-                    <div
-                      key={sol.id}
-                      className="bg-[#080808]/90 backdrop-blur-xl border border-white/10 hover:border-[#C90024]/50 rounded-2xl p-6 space-y-3 transition-all shadow-2xl"
-                    >
-                      <div className="flex items-center gap-2 text-[#C90024] text-[13px] font-mono font-bold tracking-widest">
-                        <Icon size={16} />
-                        <span>{sol.tag}</span>
-                      </div>
-                      <h3
-                        className="text-[22px] font-bold text-[#F5F5F5]"
-                        style={{ fontFamily: "'Poppins', sans-serif" }}
-                      >
-                        {sol.title}
-                      </h3>
-                      <p className="text-[15px] text-[#A0A0A0] leading-relaxed">{sol.outcome}</p>
-                      <div className="flex flex-wrap gap-2 pt-1">
-                        {sol.points.map((pt) => (
-                          <span
-                            key={pt}
-                            className="text-[12px] font-mono px-3 py-1 rounded-full bg-[#111111] border border-white/10 text-[#F5F5F5]/85"
-                          >
-                            {pt}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Right 2 Solution Cards */}
-              <div
-                data-ui=""
-                style={{ right: 56, top: 215, width: 470 }}
-                className="absolute space-y-5"
-              >
-                {FURATECH_SOLUTIONS.slice(2, 4).map((sol) => {
-                  const Icon = sol.icon;
-                  return (
-                    <div
-                      key={sol.id}
-                      className="bg-[#080808]/90 backdrop-blur-xl border border-white/10 hover:border-[#C90024]/50 rounded-2xl p-6 space-y-3 transition-all shadow-2xl"
-                    >
-                      <div className="flex items-center gap-2 text-[#C90024] text-[13px] font-mono font-bold tracking-widest">
-                        <Icon size={16} />
-                        <span>{sol.tag}</span>
-                      </div>
-                      <h3
-                        className="text-[22px] font-bold text-[#F5F5F5]"
-                        style={{ fontFamily: "'Poppins', sans-serif" }}
-                      >
-                        {sol.title}
-                      </h3>
-                      <p className="text-[15px] text-[#A0A0A0] leading-relaxed">{sol.outcome}</p>
-                      <div className="flex flex-wrap gap-2 pt-1">
-                        {sol.points.map((pt) => (
-                          <span
-                            key={pt}
-                            className="text-[12px] font-mono px-3 py-1 rounded-full bg-[#111111] border border-white/10 text-[#F5F5F5]/85"
-                          >
-                            {pt}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Interactive Display Weight & Render Style Switcher at Bottom Center */}
-              <div
-                data-ui=""
-                style={{ left: 480, top: 830, width: 640 }}
-                className="absolute flex flex-col items-center gap-2"
-              >
-                <span className="text-[12px] font-mono tracking-[0.25em] text-[#A0A0A0] uppercase">
-                  Display System Mode
-                </span>
-                <div className="flex items-center gap-2 bg-[#080808]/92 border border-white/15 rounded-full p-1.5">
-                  {STYLES.map((stOpt) => (
-                    <button
-                      key={stOpt}
-                      onClick={() => onChangeStyle(stOpt)}
-                      className={`px-4 py-1.5 rounded-full text-[13px] font-mono uppercase tracking-wider transition-all cursor-pointer ${
-                        style === stOpt
-                          ? "bg-[#C90024] text-[#F5F5F5] font-bold"
-                          : "text-[#A0A0A0] hover:text-[#F5F5F5]"
-                      }`}
-                    >
-                      {stOpt.replace("-", " ")}
-                    </button>
-                  ))}
+              {/* Header + Display Style Switcher */}
+              <div className="bg-[#0B0B0F]/92 backdrop-blur-2xl border border-white/12 rounded-2xl px-7 py-5 flex items-center justify-between gap-6 shadow-2xl">
+                <div>
+                  <span className="text-[12px] font-mono font-bold tracking-[0.25em] text-[#C90024] uppercase block">
+                    05 // OUR SOLUTIONS
+                  </span>
+                  <h2
+                    className="text-[34px] font-black text-[#F5F5F5] leading-tight"
+                    style={{ fontFamily: "'Poppins', sans-serif" }}
+                  >
+                    Tailored Platforms for Startups, Growing Businesses &amp; Enterprises.
+                  </h2>
                 </div>
+                <div className="flex flex-col items-end gap-1.5 shrink-0">
+                  <span className="text-[11px] font-mono tracking-[0.2em] text-[#A0A0A0] uppercase">
+                    Display Type Mode
+                  </span>
+                  <div className="flex items-center gap-1.5 bg-[#080808] border border-white/15 rounded-full p-1">
+                    {STYLES.map((stOpt) => (
+                      <button
+                        key={stOpt}
+                        onClick={() => onChangeStyle(stOpt)}
+                        className={`px-3.5 py-1.5 rounded-full text-[12px] font-mono uppercase tracking-wider transition-all cursor-pointer ${style === stOpt
+                            ? "bg-[#C90024] text-[#F5F5F5] font-bold"
+                            : "text-[#A0A0A0] hover:text-[#F5F5F5]"
+                          }`}
+                      >
+                        {stOpt.replace("-", " ")}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* 2×2 Grid */}
+              <div className="grid grid-cols-2 gap-5">
+                {FURATECH_SOLUTIONS.map((sol) => {
+                  const Icon = sol.icon;
+                  return (
+                    <div
+                      key={sol.id}
+                      className="bg-[#0C0C11]/92 backdrop-blur-2xl border border-white/12 hover:border-[#C90024]/55 rounded-3xl p-7 flex flex-col justify-between space-y-4 transition-all shadow-2xl"
+                    >
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-2.5 text-[#C90024] text-[13px] font-mono font-bold tracking-widest">
+                            <Icon size={18} />
+                            <span>{sol.tag}</span>
+                          </div>
+                          <button
+                            onClick={() => onStartProject(sol.title)}
+                            className="text-[12px] font-mono font-bold text-[#F5F5F5] hover:text-[#C90024] cursor-pointer"
+                          >
+                            Launch Scope →
+                          </button>
+                        </div>
+                        <h3
+                          className="text-[26px] font-bold text-[#F5F5F5]"
+                          style={{ fontFamily: "'Poppins', sans-serif" }}
+                        >
+                          {sol.title}
+                        </h3>
+                        <p className="text-[15.5px] text-[#B0B0BB] leading-relaxed">{sol.outcome}</p>
+                      </div>
+                      <div className="flex flex-wrap gap-2 pt-3 border-t border-white/10">
+                        {sol.points.map((pt) => (
+                          <span
+                            key={pt}
+                            className="text-[12.5px] font-mono px-3.5 py-1.5 rounded-full bg-[#14141B] border border-white/10 text-[#F5F5F5]/90"
+                          >
+                            {pt}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           )}
 
-          {/* ── CHAPTER 06 INNOVATION OVERLAY (Right Half beside Lunging Cyber-Entity) ── */}
+          {/* ── CHAPTER 06 INNOVATION OVERLAY (Centered Innovation Architecture Showcase) ── */}
           {vis[5] > 0.01 && (
             <div
               data-ui=""
               style={{
                 opacity: vis[5] * rev[5],
                 pointerEvents: vis[5] > 0.35 ? "auto" : "none",
-                left: 785,
-                top: 470,
-                width: 745,
+                left: 110,
+                top: 145,
+                width: 1380,
               }}
-              className="absolute space-y-4"
+              className="absolute space-y-6"
             >
-              <div className="bg-[#111111]/88 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
-                <span className="text-[13px] font-mono font-bold tracking-[0.22em] text-[#C90024] uppercase block mb-1.5">
-                  INTELLIGENCE → AUTOMATION → SCALE
+              <div className="bg-[#0B0B0F]/90 backdrop-blur-2xl border border-white/12 rounded-3xl p-9 shadow-2xl">
+                <span className="text-[13px] font-mono font-bold tracking-[0.22em] text-[#C90024] uppercase block mb-2">
+                  06 // INNOVATION — INTELLIGENCE → AUTOMATION → SCALE
                 </span>
-                <h3
-                  className="text-[24px] font-black text-[#F5F5F5] mb-1.5"
+                <h2
+                  className="text-[44px] font-black text-[#F5F5F5] leading-tight mb-2.5"
                   style={{ fontFamily: "'Poppins', sans-serif" }}
                 >
                   Where Intelligent Systems Drive Autonomous Operations.
-                </h3>
-                <p className="text-[15px] text-[#A0A0A0] leading-relaxed">
-                  True innovation links real-time intelligence with automated execution on composable software foundations that never become obsolete.
+                </h2>
+                <p className="text-[18px] text-[#B8B8C2] max-w-4xl leading-relaxed">
+                  True innovation connects real-time analytics with autonomous software workflows on composable architectures engineered never to become obsolete.
                 </p>
               </div>
 
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-3 gap-6">
                 {INNOVATION_SYSTEM.map((node, idx) => {
                   const active = idx === hoverInnovation;
                   return (
@@ -1622,22 +1715,26 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
                       key={node.step}
                       onPointerEnter={() => setHoverInnovation(idx)}
                       onClick={() => setHoverInnovation(idx)}
-                      className={`rounded-2xl p-5 border transition-all cursor-pointer backdrop-blur-xl ${
-                        active
-                          ? "bg-[#111111]/96 border-[#C90024] shadow-[0_12px_30px_rgba(201,0,36,0.22)]"
-                          : "bg-[#111111]/85 border-white/10"
-                      }`}
+                      className={`rounded-3xl p-7 border transition-all cursor-pointer backdrop-blur-2xl space-y-3 min-h-[260px] flex flex-col justify-between ${active
+                          ? "bg-[#13131A]/96 border-[#C90024] shadow-[0_16px_40px_rgba(201,0,36,0.28)]"
+                          : "bg-[#0E0E14]/90 border-white/12 hover:border-white/25"
+                        }`}
                     >
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-[16px] font-mono font-bold text-[#C90024]">
-                          {node.step}
-                        </span>
-                        <span className="text-[11px] font-mono text-[#A0A0A0] tracking-wider">
-                          {node.role}
-                        </span>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[22px] font-mono font-bold text-[#C90024]">
+                            {node.step}
+                          </span>
+                          <span className="text-[12px] font-mono px-3 py-1 rounded-full bg-[#080808] border border-white/10 text-[#A0A0A0] tracking-wider">
+                            {node.role}
+                          </span>
+                        </div>
+                        <h3 className="text-[24px] font-bold text-[#F5F5F5]">{node.title}</h3>
+                        <p className="text-[15.5px] text-[#A8A8B3] leading-relaxed">{node.detail}</p>
                       </div>
-                      <h4 className="text-[17px] font-bold text-[#F5F5F5] mb-1.5">{node.title}</h4>
-                      <p className="text-[13.5px] text-[#A0A0A0] leading-relaxed">{node.detail}</p>
+                      <span className="text-[12px] font-mono text-[#C90024] uppercase tracking-widest">
+                        SPECIMEN AXIS // INNOVATE
+                      </span>
                     </div>
                   );
                 })}
@@ -1645,64 +1742,74 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
             </div>
           )}
 
-          {/* ── CHAPTER 07 LET'S BUILD THE FUTURE OVERLAY (Left Sanctuary beside Interactive Energy Core) ── */}
+          {/* ── CHAPTER 07 LET'S BUILD THE FUTURE OVERLAY (Centered Final Closing Monument) ── */}
           {vis[6] > 0.01 && (
             <div
               data-ui=""
               style={{
                 opacity: vis[6] * rev[6],
                 pointerEvents: vis[6] > 0.35 ? "auto" : "none",
-                left: 140,
-                top: 350,
-                width: 640,
+                left: 220,
+                top: 175,
+                width: 1160,
               }}
               className="absolute"
             >
-              <div className="bg-[#111111]/92 backdrop-blur-2xl border border-[#C90024]/40 rounded-3xl p-8 space-y-5 shadow-[0_28px_80px_rgba(0,0,0,0.9)]">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#080808] border border-white/10 text-[12px] font-mono font-bold tracking-[0.2em] text-[#C90024] uppercase">
+              <div className="bg-[#0D0D12]/94 backdrop-blur-2xl border border-[#C90024]/45 rounded-3xl p-11 space-y-7 shadow-[0_32px_100px_rgba(0,0,0,0.92)]">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#080808] border border-white/15 text-[12px] font-mono font-bold tracking-[0.2em] text-[#C90024] uppercase">
                     <Layers size={14} />
                     <span>07 // LET&apos;S BUILD THE FUTURE</span>
                   </div>
                   <img
                     src={fueraTechLogo}
                     alt="FUERA Tech Solutions"
-                    className="h-7 w-auto object-contain opacity-95"
+                    className="h-12 w-auto object-contain drop-shadow-[0_6px_18px_rgba(201,0,36,0.3)]"
                   />
                 </div>
 
                 <h2
-                  className="text-[36px] font-black text-[#F5F5F5] leading-[1.12]"
+                  className="text-[48px] font-black text-[#F5F5F5] leading-[1.08]"
                   style={{ fontFamily: "'Poppins', sans-serif" }}
                 >
                   Your Vision. Our Technology.{" "}
                   <span className="text-[#C90024]">Limitless Possibilities.</span>
                 </h2>
 
-                <p className="text-[16px] text-[#A0A0A0] leading-relaxed">
-                  From high-speed platforms and custom web software to autonomous AI pipelines — partner with FUERA Tech Solutions in Bangalore to architect what comes next.
+                <p className="text-[18px] text-[#B8B8C2] max-w-4xl leading-relaxed">
+                  From high-speed websites and bespoke enterprise software to autonomous AI pipelines and cloud resilience — partner with FUERA Tech Solutions in Bangalore to architect what comes next.
                 </p>
 
-                <div className="flex flex-wrap items-center gap-3 pt-2">
+                <div className="grid grid-cols-3 gap-4 py-2">
+                  <div className="bg-[#14141B] border border-white/10 rounded-2xl p-4">
+                    <span className="text-[11px] font-mono text-[#C90024] font-bold uppercase block">HEADQUARTERS</span>
+                    <span className="text-[15px] font-semibold text-[#F5F5F5]">Koramangala 5th Block, Bangalore</span>
+                  </div>
+                  <div className="bg-[#14141B] border border-white/10 rounded-2xl p-4">
+                    <span className="text-[11px] font-mono text-[#C90024] font-bold uppercase block">RESPONSE SLA</span>
+                    <span className="text-[15px] font-semibold text-[#F5F5F5]">24-Hour Architecture Proposal</span>
+                  </div>
+                  <div className="bg-[#14141B] border border-white/10 rounded-2xl p-4">
+                    <span className="text-[11px] font-mono text-[#C90024] font-bold uppercase block">DIRECT CONTACT</span>
+                    <span className="text-[15px] font-semibold text-[#F5F5F5]">fuera.solutions.23@gmail.com</span>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-4 pt-1">
                   <button
                     onClick={() => onStartProject("Custom Enterprise Transformation")}
-                    className="px-6 py-3.5 rounded-full bg-[#C90024] hover:bg-[#a8001e] text-[#F5F5F5] text-[14px] font-bold uppercase tracking-wider flex items-center gap-2 shadow-[0_6px_26px_rgba(201,0,36,0.45)] hover:scale-[1.03] transition-all cursor-pointer"
+                    className="px-8 py-4 rounded-full bg-[#C90024] hover:bg-[#a8001e] text-[#F5F5F5] text-[15px] font-bold uppercase tracking-wider flex items-center gap-2.5 shadow-[0_8px_28px_rgba(201,0,36,0.45)] hover:scale-[1.03] transition-all cursor-pointer"
                   >
                     <span>Start a Project</span>
-                    <ArrowRight size={16} />
+                    <ArrowRight size={17} />
                   </button>
                   <button
                     onClick={onContact}
-                    className="px-6 py-3.5 rounded-full bg-[#080808] hover:bg-white hover:text-[#080808] text-[#F5F5F5] border border-white/20 text-[14px] font-semibold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer"
+                    className="px-8 py-4 rounded-full bg-[#15151C] hover:bg-white hover:text-[#080808] text-[#F5F5F5] border border-white/20 text-[15px] font-semibold uppercase tracking-wider flex items-center gap-2.5 transition-all cursor-pointer"
                   >
-                    <Mail size={15} className="text-[#C90024]" />
-                    <span>Contact FUERA Tech</span>
+                    <Mail size={16} className="text-[#C90024]" />
+                    <span>Contact FUERA Tech Solutions</span>
                   </button>
-                </div>
-
-                <div className="pt-4 border-t border-white/10 flex items-center justify-between text-[13px] font-mono text-[#A0A0A0]">
-                  <span>FUERA TECH SOLUTIONS — Future ERA</span>
-                  <span>Move cursor toward energy node →</span>
                 </div>
               </div>
             </div>

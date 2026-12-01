@@ -192,6 +192,14 @@ export default function EnquiryModal({ open, onClose, initialScope }: EnquiryMod
                   <option value="Cybersecurity" className="bg-[#0b0b10] text-white">Cybersecurity</option>
                   <option value="Data & Analytics" className="bg-[#0b0b10] text-white">Data &amp; Analytics</option>
                   <option value="AI & Intelligent Automation" className="bg-[#0b0b10] text-white">AI & Intelligent Automation</option>
+                  <option value="Full-Stack Architecture Review" className="bg-[#0b0b10] text-white">Full-Stack Architecture Review</option>
+                  <option value="Rapid Product Launch Systems" className="bg-[#0b0b10] text-white">Rapid Product Launch Systems</option>
+                  <option value="Digital Presence & Automation" className="bg-[#0b0b10] text-white">Digital Presence &amp; Automation</option>
+                  <option value="Modernization & Scale Architecture" className="bg-[#0b0b10] text-white">Modernization &amp; Scale Architecture</option>
+                  <option value="Unified Experience Engineering" className="bg-[#0b0b10] text-white">Unified Experience Engineering</option>
+                  <option value="Department 02 — FUERA Digital Marketing" className="bg-[#0b0b10] text-white">Department 02 — FUERA Digital Marketing</option>
+                  <option value="Performance Marketing & Reels" className="bg-[#0b0b10] text-white">Performance Marketing &amp; Reels</option>
+                  <option value="Google SEO & Local Maps" className="bg-[#0b0b10] text-white">Google SEO &amp; Local Maps</option>
                   <option value="Performance Growth Systems" className="bg-[#0b0b10] text-white">Performance Growth Systems</option>
                   <option value="Brand Identity & Experience Design" className="bg-[#0b0b10] text-white">Brand Identity & Experience Design</option>
                   <option value="Custom Enterprise Transformation" className="bg-[#0b0b10] text-white">Custom Enterprise Transformation</option>

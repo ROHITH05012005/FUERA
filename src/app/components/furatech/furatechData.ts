@@ -274,4 +274,9 @@ export const VISION_PILLARS = [
     title: "Built to Multiply Growth",
     text: "Infrastructure, automation, and user experience working as one cohesive growth engine.",
   },
+  {
+    code: "RESILIENCE",
+    title: "Architected to Scale",
+    text: "Cloud-native auto-scaling, zero-trust API security, and observability designed for long-term reliability.",
+  },
 ];
