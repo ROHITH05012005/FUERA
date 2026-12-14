@@ -187,17 +187,39 @@ export default function EnquiryModal({ open, onClose, initialScope }: EnquiryMod
                   <option value="Both Departments (Full Spectrum Integration)" className="bg-[#0b0b10] text-white">Both Departments (Full Spectrum Integration)</option>
                   <option value="Department 01 — FUERA Tech Solutions" className="bg-[#0b0b10] text-white">Department 01 — FUERA Tech Solutions</option>
                   <option value="Department 02 — FUERA Digital Marketing" className="bg-[#0b0b10] text-white">Department 02 — FUERA Digital Marketing</option>
-                  <option value="Website Development" className="bg-[#0b0b10] text-white">Website Development</option>
-                  <option value="Web Applications" className="bg-[#0b0b10] text-white">Web Applications</option>
-                  <option value="Software Development" className="bg-[#0b0b10] text-white">Software Development</option>
-                  <option value="AI & Automation" className="bg-[#0b0b10] text-white">AI &amp; Automation</option>
-                  <option value="Cloud Solutions" className="bg-[#0b0b10] text-white">Cloud Solutions</option>
-                  <option value="Cybersecurity" className="bg-[#0b0b10] text-white">Cybersecurity</option>
-                  <option value="Data & Analytics" className="bg-[#0b0b10] text-white">Data &amp; Analytics</option>
-                  <option value="AI & Intelligent Automation" className="bg-[#0b0b10] text-white">AI & Intelligent Automation</option>
-                  <option value="Performance Growth Systems" className="bg-[#0b0b10] text-white">Performance Growth Systems</option>
-                  <option value="Brand Identity & Experience Design" className="bg-[#0b0b10] text-white">Brand Identity & Experience Design</option>
-                  <option value="Custom Enterprise Transformation" className="bg-[#0b0b10] text-white">Custom Enterprise Transformation</option>
+                  <optgroup label="01 // FUERA Tech Solutions" className="bg-[#0b0b10] text-[#A0A0A0]">
+                    <option value="AI & Intelligent Automation" className="bg-[#0b0b10] text-white">01. AI &amp; Intelligent Automation</option>
+                    <option value="ERP & CRM Solutions" className="bg-[#0b0b10] text-white">02. ERP &amp; CRM Solutions</option>
+                    <option value="Software & Application Development" className="bg-[#0b0b10] text-white">03. Software &amp; Application Development</option>
+                    <option value="Cloud & IT Solutions" className="bg-[#0b0b10] text-white">04. Cloud &amp; IT Solutions</option>
+                    <option value="Cybersecurity & IT Support" className="bg-[#0b0b10] text-white">05. Cybersecurity &amp; IT Support</option>
+                    <option value="Business Intelligence & Analytics" className="bg-[#0b0b10] text-white">06. Business Intelligence &amp; Analytics</option>
+                    <option value="Engineering & Industrial Solutions" className="bg-[#0b0b10] text-white">07. Engineering &amp; Industrial Solutions</option>
+                    <option value="Pinterest & Platform Solutions" className="bg-[#0b0b10] text-white">08. Pinterest &amp; Platform Solutions</option>
+                    <option value="Internship & Professional Training" className="bg-[#0b0b10] text-white">09. Internship &amp; Professional Training</option>
+                  </optgroup>
+                  <optgroup label="02 // FUERA Digital Marketing" className="bg-[#0b0b10] text-[#A0A0A0]">
+                    <option value="Website & E-commerce Development" className="bg-[#0b0b10] text-white">01. Website &amp; E-commerce Development</option>
+                    <option value="SEO & Search Marketing" className="bg-[#0b0b10] text-white">02. SEO &amp; Search Marketing</option>
+                    <option value="Google Business Profile Management" className="bg-[#0b0b10] text-white">03. Google Business Profile Management</option>
+                    <option value="Social Media Management" className="bg-[#0b0b10] text-white">04. Social Media Management</option>
+                    <option value="Content Creation & Video Production" className="bg-[#0b0b10] text-white">05. Content Creation &amp; Video Production</option>
+                    <option value="Performance Marketing & Paid Advertising" className="bg-[#0b0b10] text-white">06. Performance Marketing &amp; Paid Advertising</option>
+                    <option value="Influencer & Creator Marketing" className="bg-[#0b0b10] text-white">07. Influencer &amp; Creator Marketing</option>
+                    <option value="Branding & Corporate Identity" className="bg-[#0b0b10] text-white">08. Branding &amp; Corporate Identity</option>
+                    <option value="WhatsApp & Email Marketing" className="bg-[#0b0b10] text-white">09. WhatsApp &amp; Email Marketing</option>
+                    <option value="E-commerce Marketing" className="bg-[#0b0b10] text-white">10. E-commerce Marketing</option>
+                    <option value="Field & Offline Marketing" className="bg-[#0b0b10] text-white">11. Field &amp; Offline Marketing</option>
+                    <option value="Event & Exhibition Marketing" className="bg-[#0b0b10] text-white">12. Event &amp; Exhibition Marketing</option>
+                    <option value="Lead Generation & Business Development" className="bg-[#0b0b10] text-white">13. Lead Generation &amp; Business Development</option>
+                    <option value="Online Reputation Management" className="bg-[#0b0b10] text-white">14. Online Reputation Management</option>
+                  </optgroup>
+                  <optgroup label="General & Enterprise Scopes" className="bg-[#0b0b10] text-[#A0A0A0]">
+                    <option value="Website Development" className="bg-[#0b0b10] text-white">Website Development</option>
+                    <option value="Performance Growth Systems" className="bg-[#0b0b10] text-white">Performance Growth Systems</option>
+                    <option value="Brand Identity & Experience Design" className="bg-[#0b0b10] text-white">Brand Identity &amp; Experience Design</option>
+                    <option value="Custom Enterprise Transformation" className="bg-[#0b0b10] text-white">Custom Enterprise Transformation</option>
+                  </optgroup>
                 </select>
               </div>
 

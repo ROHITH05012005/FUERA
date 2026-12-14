@@ -184,11 +184,11 @@ export const FueraBentoShowcase: React.FC<FueraBentoShowcaseProps> = ({
             onClick={() => onScrollToSection("departments-services")}
           >
             <div className="bento-big">
-              Web &amp;
+              AI, ERP
               <br />
-              Apps
+              &amp; Apps
             </div>
-            <small>React · Next.js</small>
+            <small>Software · Cloud · BI</small>
           </div>
 
           {/* Tile D: 02 Digital Marketing Studio */}
@@ -245,7 +245,7 @@ export const FueraBentoShowcase: React.FC<FueraBentoShowcaseProps> = ({
               <div className="bento-d1" />
               <div className="bento-d2" />
             </div>
-            <small>9 Tech &amp; Growth Services · Bangalore HQ</small>
+            <small>9 Tech · 14 Growth Divisions</small>
           </div>
 
           {/* Tile M (Centerpiece 3×2): Interactive 3D-Tilt FUERA Showcase Duo */}
@@ -380,7 +380,7 @@ export const FueraBentoShowcase: React.FC<FueraBentoShowcaseProps> = ({
               <i className="b-tb" />
               <i className="b-p" />
             </div>
-            <small>SEO · Meta Ads · Web Apps</small>
+            <small>SEO · Ads · Reels · ORM</small>
           </div>
 
           {/* Tile T: Verified RetailX Return */}
@@ -453,7 +453,7 @@ export const FueraBentoShowcase: React.FC<FueraBentoShowcaseProps> = ({
           </span>
           <h2>Technology &amp; Marketing Engineered Under One Roof.</h2>
           <p className="bento-show-sub">
-            FUERA Tech Solutions builds custom React/Next.js software and sub-second platforms, while FUERA Digital Marketing scales demand via Google SEO, Meta Ads, Branding, and Reels.
+            FUERA Tech Solutions (9 engineering divisions) and FUERA Digital Marketing (14 full-funnel divisions: SEO, GBP, social, video, paid ads, influencers, branding, WhatsApp/email, e-commerce, field/events, leads &amp; ORM).
           </p>
 
           <div ref={rigRef} className="bento-rig">

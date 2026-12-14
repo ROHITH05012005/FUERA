@@ -10,8 +10,9 @@ export default function ContactPage() {
   const navigate = useNavigate();
   useSEO({
     title: "Contact Us | FUERA",
-    description: "Get in touch with FUERA. Request a custom quote for website development, SEO, ads, branding, and content creation services.",
-    path: "/contact"
+    description:
+      "Get in touch with FUERA Tech Solutions (AI, ERP/CRM, apps, cloud, cybersecurity, Power BI, IoT, training) and FUERA Digital Marketing (websites, SEO, GBP, social, Reels, ads, influencers, branding, WhatsApp/email, field, events, leads & ORM).",
+    path: "/contact",
   });
 
   const [formData, setFormData] = useState({
@@ -27,14 +28,29 @@ export default function ContactPage() {
   const [submitting, setSubmitting] = useState(false);
 
   const servicesList = [
-    "Website Development",
-    "Google SEO",
-    "Meta Ads",
-    "Google Ads",
-    "Social Media SMM",
-    "Branding",
-    "Review Scanner",
-    "Content Creation",
+    "AI & Intelligent Automation",
+    "ERP & CRM Solutions",
+    "Software & Application Development",
+    "Cloud & IT Solutions",
+    "Cybersecurity & IT Support",
+    "Business Intelligence & Analytics",
+    "Engineering & Industrial Solutions",
+    "Pinterest & Platform Solutions",
+    "Internship & Professional Training",
+    "Website & E-commerce Development",
+    "SEO & Search Marketing",
+    "Google Business Profile Management",
+    "Social Media Management",
+    "Content Creation & Video Production",
+    "Performance Marketing & Paid Advertising",
+    "Influencer & Creator Marketing",
+    "Branding & Corporate Identity",
+    "WhatsApp & Email Marketing",
+    "E-commerce Marketing",
+    "Field & Offline Marketing",
+    "Event & Exhibition Marketing",
+    "Lead Generation & Business Development",
+    "Online Reputation Management",
   ];
 
   const handleServiceToggle = (service: string) => {

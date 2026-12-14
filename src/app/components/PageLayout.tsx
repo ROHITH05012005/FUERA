@@ -8,13 +8,31 @@ import { motion, AnimatePresence } from "motion/react";
 import fueraBrandLogo from "@/imports/fuera-brand-logo.png";
 import EnquiryModal from "./ui/EnquiryModal";
 
-const SERVICES_LIST = [
-  "Website Development", "Social Media Marketing", "Performance Marketing",
-  "Meta Ads", "Google Ads", "Google SEO",
-  "Branding", "Review Scanner", "Content Creation"
+const SERVICE_LINKS = [
+  { label: "01. AI & Intelligent Automation", path: "/services/ai-intelligent-automation" },
+  { label: "02. ERP & CRM Solutions", path: "/services/erp-crm-solutions" },
+  { label: "03. Software & App Development", path: "/services/software-application-development" },
+  { label: "04. Cloud & IT Solutions", path: "/services/cloud-it-solutions" },
+  { label: "05. Cybersecurity & IT Support", path: "/services/cybersecurity-it-support" },
+  { label: "06. BI & Power BI Analytics", path: "/services/business-intelligence-analytics" },
+  { label: "07. Engineering & Industrial IoT", path: "/services/engineering-industrial-solutions" },
+  { label: "08. Pinterest & Platform Solutions", path: "/services/pinterest-platform-solutions" },
+  { label: "09. Internships & Training", path: "/services/internship-professional-training" },
+  { label: "01. Website & E-commerce Dev", path: "/services/website-ecommerce-development" },
+  { label: "02. SEO & Search Marketing", path: "/services/seo-search-marketing" },
+  { label: "03. Google Business Profile", path: "/services/google-business-profile" },
+  { label: "04. Social Media Management", path: "/services/social-media-management" },
+  { label: "05. Content & Video Production", path: "/services/content-creation-video-production" },
+  { label: "06. Performance & Paid Ads", path: "/services/performance-marketing-paid-ads" },
+  { label: "07. Influencer & Creator Mktg", path: "/services/influencer-creator-marketing" },
+  { label: "08. Branding & Identity", path: "/services/branding-corporate-identity" },
+  { label: "09. WhatsApp & Email Mktg", path: "/services/whatsapp-email-marketing" },
+  { label: "10. E-commerce Marketing", path: "/services/ecommerce-marketing" },
+  { label: "11. Field & Offline Mktg", path: "/services/field-offline-marketing" },
+  { label: "12. Event & Exhibition Mktg", path: "/services/event-exhibition-marketing" },
+  { label: "13. Lead Gen & Biz Dev", path: "/services/lead-generation-business-development" },
+  { label: "14. Online Reputation (ORM)", path: "/services/online-reputation-management" },
 ];
-
-const slugify = (name: string) => name.toLowerCase().replace(/\s+/g, "-");
 
 function FueraLogo() {
   const navigate = useNavigate();
@@ -138,12 +156,18 @@ export default function PageLayout({ children }: { children: React.ReactNode }) 
                       <motion.div
                         initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }}
                         transition={{ duration: 0.15 }}
-                        className="absolute top-full left-0 mt-3 w-60 bg-[#0c0c10] border border-white/10 shadow-2xl rounded-xl z-50 py-2 overflow-hidden">
-                        {SERVICES_LIST.map(c => (
-                          <button key={c} onClick={() => { setServicesOpen(false); navigate(`/services/${slugify(c)}`); }}
-                            className="w-full text-left px-4 py-2.5 text-xs text-white/70 hover:bg-[#e81c2e]/10 hover:text-white transition-colors flex items-center justify-between">
-                            <span>{c}</span>
-                            <ArrowRight size={12} className="text-[#e81c2e]" />
+                        className="absolute top-full left-0 mt-3 w-72 max-h-[70vh] overflow-y-auto bg-[#0c0c10] border border-white/10 shadow-2xl rounded-xl z-50 py-2">
+                        {SERVICE_LINKS.map((item) => (
+                          <button
+                            key={item.path}
+                            onClick={() => {
+                              setServicesOpen(false);
+                              navigate(item.path);
+                            }}
+                            className="w-full text-left px-4 py-2 text-xs text-white/75 hover:bg-[#e81c2e]/10 hover:text-white transition-colors flex items-center justify-between cursor-pointer"
+                          >
+                            <span>{item.label}</span>
+                            <ArrowRight size={12} className="text-[#e81c2e] shrink-0" />
                           </button>
                         ))}
                       </motion.div>

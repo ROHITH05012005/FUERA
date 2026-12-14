@@ -28,6 +28,7 @@ import {
   FUERA_CONTACT,
   TECH_SERVICES,
   MARKETING_SERVICES,
+  TECH_SPECIALTY_LINKS,
   MARKETING_SPECIALTY_LINKS,
   ALL_CASE_STUDIES,
   LEADERSHIP,
@@ -57,7 +58,7 @@ export default function App() {
   useSEO({
     title: "FUERA | Tech Solutions & Digital Marketing — Bangalore",
     description:
-      "FUERA operates across two specialized departments: FUERA Tech Solutions (custom web applications, software, high-speed platforms) and FUERA Digital Marketing (Google SEO, Meta Ads, branding, creative growth).",
+      "FUERA operates across two specialized departments: FUERA Tech Solutions (9 technology divisions) and FUERA Digital Marketing (14 full-funnel growth, SEO, ads, video, branding, e-commerce, field & ORM divisions).",
     path: "/",
   });
 
@@ -147,12 +148,78 @@ export default function App() {
     return () => window.removeEventListener("scroll", schedule);
   }, []);
 
-  const visibleServices =
-    activeDept === "all"
-      ? [...TECH_SERVICES, ...MARKETING_SERVICES]
-      : activeDept === "tech"
-        ? TECH_SERVICES
-        : MARKETING_SERVICES;
+  const serviceGridCard = (srv: (typeof TECH_SERVICES)[number] | (typeof MARKETING_SERVICES)[number]) => {
+    const Icon = srv.icon;
+    return (
+      <div
+        key={srv.id}
+        className="bento-tile items-start text-left p-6 justify-between gap-4"
+      >
+        <div className="w-full space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <div
+                className="w-10 h-10 rounded-xl flex items-center justify-center text-[#e6002a]"
+                style={{ background: "var(--soft)" }}
+              >
+                <Icon size={19} />
+              </div>
+              {"code" in srv && (
+                <span className="text-[11px] font-mono font-bold text-[#e6002a]">
+                  {srv.code}
+                </span>
+              )}
+            </div>
+            <span
+              className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full"
+              style={{ background: "var(--soft)", color: "var(--ink)" }}
+            >
+              {srv.metric}
+            </span>
+          </div>
+
+          <h3 className="text-base font-bold leading-snug" style={{ fontFamily: "'Poppins', sans-serif" }}>
+            {srv.title}
+          </h3>
+          <p className="text-xs leading-relaxed" style={{ color: "var(--mute)" }}>
+            {srv.desc}
+          </p>
+          <ul className="space-y-1.5 pt-1">
+            {srv.features.map((feat) => (
+              <li key={feat} className="text-[11px] flex items-start gap-1.5">
+                <Check size={12} className="text-[#e6002a] shrink-0 mt-0.5" />
+                <span>{feat}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div
+          className="w-full pt-3 border-t flex items-center justify-between gap-2"
+          style={{ borderColor: "var(--border)" }}
+        >
+          <button
+            type="button"
+            onClick={() => openEnquiry(srv.scope)}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#e6002a] hover:opacity-80 cursor-pointer"
+          >
+            <span>Request Scope</span>
+            <ArrowRight size={13} />
+          </button>
+          {"slug" in srv && srv.slug && (
+            <button
+              type="button"
+              onClick={() => navigate(srv.slug!)}
+              className="text-[10px] font-mono font-semibold hover:text-[#e6002a] cursor-pointer"
+              style={{ color: "var(--mute)" }}
+            >
+              Details →
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  };
 
   return (
     <div
@@ -343,7 +410,7 @@ export default function App() {
             Build the <span className="text-[#e6002a]">Future</span> of Your Business.
           </h1>
           <p className="text-sm sm:text-base max-w-2xl mx-auto" style={{ color: "var(--mute)" }}>
-            FUERA Tech Solutions &amp; FUERA Digital Marketing — engineering sub-second software systems and full-funnel Google SEO, Meta Ads, and creative growth from Koramangala, Bengaluru.
+            FUERA Tech Solutions (9 engineering divisions) &amp; FUERA Digital Marketing (14 full-funnel growth, SEO, video, paid ads, branding, e-commerce, event &amp; ORM divisions) — Bangalore HQ.
           </p>
         </div>
       </section>
@@ -380,9 +447,9 @@ export default function App() {
               style={{ background: "var(--soft)", border: "1px solid var(--border)" }}
             >
               {[
-                { key: "all", label: "All (8)" },
-                { key: "tech", label: "01 Tech" },
-                { key: "marketing", label: "02 Marketing" },
+                { key: "all", label: "All (23)" },
+                { key: "tech", label: "01 Tech (9)" },
+                { key: "marketing", label: "02 Marketing (14)" },
               ].map((tab) => {
                 const active = activeDept === tab.key;
                 return (
@@ -410,13 +477,13 @@ export default function App() {
               <div className="space-y-3">
                 <img src={fueraTechLogo} alt="FUERA Tech Solutions" className="h-9 sm:h-11 w-auto object-contain" />
                 <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#e6002a] block">
-                  DEPARTMENT 01 // WEBGL &amp; SOFTWARE
+                  DEPARTMENT 01 // 9 TECHNOLOGY DIVISIONS
                 </span>
                 <h3 className="text-xl sm:text-2xl font-black" style={{ fontFamily: "'Poppins', sans-serif" }}>
                   Interactive 3D Dragon Tech Showcase
                 </h3>
                 <p className="text-xs sm:text-sm text-white/75 leading-relaxed">
-                  Explore our 7-chapter WebGL engineering experience featuring custom web software, AI automation, cloud systems, and security architecture.
+                  AI &amp; WhatsApp automation, custom ERP/CRM, Android &amp; web software, cloud &amp; cybersecurity, Power BI analytics, industrial IoT, Pinterest systems, and technical training.
                 </p>
               </div>
               <button
@@ -427,6 +494,18 @@ export default function App() {
                 <span>Open 01 Tech Experience</span>
                 <ArrowRight size={14} />
               </button>
+              <div className="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">
+                {TECH_SPECIALTY_LINKS.map((item) => (
+                  <button
+                    key={item.to}
+                    type="button"
+                    onClick={() => navigate(item.to)}
+                    className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white/10 hover:bg-[#e6002a] text-white/85 hover:text-white transition-colors cursor-pointer"
+                  >
+                    {item.label} →
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div
@@ -436,13 +515,13 @@ export default function App() {
               <div className="space-y-3">
                 <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[10px] font-mono font-bold uppercase tracking-widest text-white">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#e6002a]" />
-                  DEPARTMENT 02 // FUERA DIGITAL MARKETING
+                  DEPARTMENT 02 // 14 DIGITAL MARKETING DIVISIONS
                 </span>
                 <h3 className="text-xl sm:text-2xl font-black pt-1" style={{ fontFamily: "'Poppins', sans-serif" }}>
                   Shutter Roll &amp; Creative Growth Studio
                 </h3>
                 <p className="text-xs sm:text-sm text-white/75 leading-relaxed">
-                  Step inside our interactive analog film roll showcase covering Top-3 Google SEO, high-ROAS Meta Ads, branding systems, and viral Reels.
+                  Website &amp; E-commerce builds, SEO &amp; Search, Google Business Profile, Social Media, Reels &amp; Video Production, Meta &amp; Google Ads, Influencers, Branding, WhatsApp &amp; Email, Field/Event Marketing, Lead Gen &amp; ORM.
                 </p>
               </div>
               <button
@@ -468,75 +547,39 @@ export default function App() {
             </div>
           </div>
 
-          {/* Services Bento Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            {visibleServices.map((srv) => {
-              const Icon = srv.icon;
-              return (
-                <div
-                  key={srv.id}
-                  data-r=""
-                  className="bento-tile items-start text-left p-6 justify-between gap-4"
-                >
-                  <div className="w-full space-y-3">
-                    <div className="flex items-center justify-between">
-                      <div
-                        className="w-10 h-10 rounded-xl flex items-center justify-center text-[#e6002a]"
-                        style={{ background: "var(--soft)" }}
-                      >
-                        <Icon size={19} />
-                      </div>
-                      <span
-                        className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full"
-                        style={{ background: "var(--soft)", color: "var(--ink)" }}
-                      >
-                        {srv.metric}
-                      </span>
-                    </div>
+          {/* Department 01 — Tech Solutions Bento Grid (9 Divisions in 3x3 Symmetry) */}
+          {(activeDept === "all" || activeDept === "tech") && (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between px-1">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-[#e6002a]">
+                  01 // FUERA TECH SOLUTIONS — 9 DIVISIONS
+                </span>
+                <span className="text-[11px] font-mono" style={{ color: "var(--mute)" }}>
+                  AI · ERP · Software · Cloud · Security · BI · IoT
+                </span>
+              </div>
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                {TECH_SERVICES.map(serviceGridCard)}
+              </div>
+            </div>
+          )}
 
-                    <h3 className="text-base font-bold leading-snug" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                      {srv.title}
-                    </h3>
-                    <p className="text-xs leading-relaxed" style={{ color: "var(--mute)" }}>
-                      {srv.desc}
-                    </p>
-                    <ul className="space-y-1.5 pt-1">
-                      {srv.features.slice(0, 3).map((feat) => (
-                        <li key={feat} className="text-[11px] flex items-start gap-1.5">
-                          <Check size={12} className="text-[#e6002a] shrink-0 mt-0.5" />
-                          <span>{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div
-                    className="w-full pt-3 border-t flex items-center justify-between gap-2"
-                    style={{ borderColor: "var(--border)" }}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => openEnquiry(srv.scope)}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#e6002a] hover:opacity-80 cursor-pointer"
-                    >
-                      <span>Request Scope</span>
-                      <ArrowRight size={13} />
-                    </button>
-                    {"slug" in srv && srv.slug && (
-                      <button
-                        type="button"
-                        onClick={() => navigate(srv.slug!)}
-                        className="text-[10px] font-mono font-semibold hover:text-[#e6002a] cursor-pointer"
-                        style={{ color: "var(--mute)" }}
-                      >
-                        Details →
-                      </button>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          {/* Department 02 — Digital Marketing Bento Grid (14 Divisions) */}
+          {(activeDept === "all" || activeDept === "marketing") && (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between px-1">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-[#e6002a]">
+                  02 // FUERA DIGITAL MARKETING — 14 DIVISIONS
+                </span>
+                <span className="text-[11px] font-mono" style={{ color: "var(--mute)" }}>
+                  Web &amp; Store · SEO · GBP · Social · Video · Ads · Influencers · Branding · Field · ORM
+                </span>
+              </div>
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                {MARKETING_SERVICES.map(serviceGridCard)}
+              </div>
+            </div>
+          )}
 
           {/* Synergy Matrix 3-Column Row */}
           <div id="synergy-matrix" className="grid md:grid-cols-3 gap-3.5 pt-2">

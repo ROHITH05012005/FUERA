@@ -12,7 +12,7 @@ export default function TechSolutionsPage() {
   useSEO({
     title: "FUERA Tech Solutions — Build the Future of Your Business | FUERA",
     description:
-      "FUERA Tech Solutions (Department 01 — FUERA): Custom website development, web applications, software engineering, AI & automation, cloud solutions, cybersecurity, and data analytics.",
+      "FUERA Tech Solutions (Department 01 — FUERA): AI & Intelligent Automation, ERP & CRM Solutions, Software & Android App Development, Cloud & IT, Cybersecurity & AMC, Business Intelligence (Power BI), Engineering & IoT, Pinterest Platform Solutions, and Technical Internships.",
     path: "/tech-solutions",
   });
 

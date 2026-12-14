@@ -6,7 +6,9 @@
 // through four film looks, then a torn sheet of night pulls up the party albums.
 // One file: fonts are embedded subsets, pictures come from the deployed catalogue.
 import React, { useEffect, useRef, useState } from "react"
+import { ArrowRight, Check } from "lucide-react"
 import fueraBrandLogo from "@/imports/fuera-brand-logo.png"
+import { MARKETING_SERVICES } from "../../data/fueraHomeData"
 
 const BASE = "https://kedhar-components.pages.dev/shutter-roll-template/"
 const img = (k: string) => BASE + k + ".webp"
@@ -20,6 +22,8 @@ export type ShutterRollTemplateProps = {
   className?: string
   /** Opens FUERA project enquiry modal cleanly from CTAs. */
   onStartCampaign?: (scope?: string) => void
+  /** Navigates to a full FUERA service detail page. */
+  onOpenService?: (path: string) => void
 }
 
 // Prints on the table: centre x/y in % of the stage, width in units of --u (1% of the larger side), tilt.
@@ -172,7 +176,7 @@ function CameraScreen({ stock, photoRef }: { stock: number; photoRef?: React.Ref
   )
 }
 
-export default function ShutterRollTemplate({ height = "100svh", preloader = true, className = "", onStartCampaign }: ShutterRollTemplateProps) {
+export default function ShutterRollTemplate({ height = "100svh", preloader = true, className = "", onStartCampaign, onOpenService }: ShutterRollTemplateProps) {
   const root = useRef(null as HTMLDivElement | null)
   const reel = useRef(null as HTMLDivElement | null)
   const stage = useRef(null as HTMLDivElement | null)
@@ -379,6 +383,7 @@ export default function ShutterRollTemplate({ height = "100svh", preloader = tru
           <a href="/">← FUERA Home</a>
           <a href="#sr-films">Growth Engines</a>
           <a href="#sr-albums">Verified Proof</a>
+          <a href="#sr-catalog">All 14 Services</a>
           <a href="#sr-roll">Deploy Strategy</a>
         </nav>
         {onStartCampaign ? (
@@ -434,7 +439,7 @@ export default function ShutterRollTemplate({ height = "100svh", preloader = tru
             </h1>
           </div>
           <div ref={card} className="sr-card-wrap"><div className="sr-card">
-            <p>FUERA Digital Marketing engineers high-ROAS Meta &amp; Google Ads, Top-3 SEO rankings, Review Scanner workflows, and short-form Reels that convert attention into predictable growth.</p>
+            <p>FUERA Digital Marketing operates across 14 full-funnel divisions: Websites &amp; E-commerce, SEO, Google Business Profile, Social Media, Reels &amp; Video, Meta/Google Ads, Influencers, Branding, WhatsApp/Email, Field/Events, Lead Gen &amp; ORM.</p>
             {onStartCampaign ? (
               <button type="button" className="sr-btn" onClick={() => onStartCampaign("Department 02 — FUERA Digital Marketing")} style={{ background: "#E6002A", color: "#FFFFFF" }}>Launch a Campaign</button>
             ) : (
@@ -559,6 +564,79 @@ export default function ShutterRollTemplate({ height = "100svh", preloader = tru
             <div data-float="0.8" className="sr-ghost sr-lit" style={{ left: "58%", top: "58%", width: "32%", ["--r" as string]: "-7deg" } as React.CSSProperties}><Print k="snap-4" frame="sr-cream" /></div>
           </div>
         </div>
+
+        <section className="sr-cat" id="sr-catalog" aria-label="FUERA Digital Marketing 14 Complete Divisions">
+          <div className="sr-cat-head">
+            <div>
+              <span className="sr-cat-kicker">DEPARTMENT 02 // COMPLETE SERVICE ARCHITECTURE</span>
+              <h2 className="sr-cat-title">14 Digital Marketing Divisions</h2>
+              <p className="sr-cat-sub">
+                From conversion websites, Shopify/WooCommerce stores, SEO, Google Business Profile &amp; Reels production to Meta/Google Ads, influencer campaigns, WhatsApp automation, field/exhibition activations &amp; ORM.
+              </p>
+            </div>
+            {onStartCampaign ? (
+              <button
+                type="button"
+                className="sr-cat-cta"
+                onClick={() => onStartCampaign("Department 02 — FUERA Digital Marketing")}
+              >
+                <span>Request Custom Marketing Plan</span>
+                <ArrowRight size={15} />
+              </button>
+            ) : (
+              <a className="sr-cat-cta" href={"mailto:" + EMAIL}>
+                <span>Request Custom Marketing Plan</span>
+                <ArrowRight size={15} />
+              </a>
+            )}
+          </div>
+
+          <div className="sr-cat-grid">
+            {MARKETING_SERVICES.map((srv) => {
+              const Icon = srv.icon
+              return (
+                <article key={srv.id} className="sr-cat-card">
+                  <div className="sr-cat-top">
+                    <div className="sr-cat-id">
+                      <span className="sr-cat-ico"><Icon size={17} /></span>
+                      <span className="sr-cat-code">{srv.code}</span>
+                    </div>
+                    <span className="sr-cat-badge">{srv.metric}</span>
+                  </div>
+                  <h3 className="sr-cat-name">{srv.title}</h3>
+                  <p className="sr-cat-desc">{srv.desc}</p>
+                  <ul className="sr-cat-list">
+                    {srv.features.map((feat) => (
+                      <li key={feat}>
+                        <Check size={12} className="sr-cat-chk" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="sr-cat-foot">
+                    <button
+                      type="button"
+                      className="sr-cat-brief"
+                      onClick={() => onStartCampaign?.(srv.scope)}
+                    >
+                      <span>Request Scope</span>
+                      <ArrowRight size={13} />
+                    </button>
+                    {onOpenService && (
+                      <button
+                        type="button"
+                        className="sr-cat-link"
+                        onClick={() => onOpenService(srv.slug)}
+                      >
+                        Full Specs →
+                      </button>
+                    )}
+                  </div>
+                </article>
+              )
+            })}
+          </div>
+        </section>
 
         <footer className="sr-foot">
           <p className="sr-foot-big">Ready to make your brand impossible to ignore?</p>
@@ -788,4 +866,32 @@ const CSS =
   "@media (prefers-reduced-motion:reduce){" +
   ".sr-root .sr-drop,.sr-root .sr-prop,.sr-root .sr-table,.sr-root .sr-headline,.sr-root .sr-card{animation:none!important;opacity:1}" +
   ".sr-root .sr-w,.sr-root .sr-film-bg,.sr-root [data-reveal],.sr-root .sr-code-grid i,.sr-root .sr-note{transition:none!important;filter:none!important}" +
-  "}"
+  "}" +
+  // ---- 14-division full catalog inside night band
+  ".sr-cat{position:relative;z-index:4;padding:calc(var(--u) * 5) var(--g) calc(var(--u) * 2);border-top:1px solid rgba(255,255,255,.1)}" +
+  ".sr-cat-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:calc(var(--u) * 2.8)}" +
+  ".sr-cat-kicker{display:block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:.22em;color:#f4a52a;margin-bottom:8px;text-transform:uppercase}" +
+  ".sr-cat-title{font-family:" + DISPLAY + ";font-size:clamp(34px,calc(var(--u) * 4.4),68px);line-height:.96;color:#fbfaf6;text-transform:uppercase;margin:0}" +
+  ".sr-cat-sub{margin-top:10px;max-width:66ch;font-size:clamp(13px,calc(var(--u) * 1.02),16px);line-height:1.55;color:#cfc7b9}" +
+  ".sr-cat-cta{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;background:#E6002A;color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 8px 24px rgba(230,0,42,.38);transition:transform .2s " + EASE + ",background .2s}" +
+  ".sr-cat-cta:hover{background:#c90024;transform:translateY(-1px)}" +
+  ".sr-cat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}" +
+  ".sr-cat-card{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:22px;border-radius:18px;background:rgba(18,13,10,.78);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px);transition:border-color .25s,transform .25s " + EASE + "}" +
+  ".sr-cat-card:hover{border-color:rgba(244,165,42,.55);transform:translateY(-2px)}" +
+  ".sr-cat-top{display:flex;align-items:center;justify-content:space-between;gap:8px}" +
+  ".sr-cat-id{display:flex;align-items:center;gap:8px}" +
+  ".sr-cat-ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(244,165,42,.14);color:#f4a52a}" +
+  ".sr-cat-code{font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:700;color:#f4a52a}" +
+  ".sr-cat-badge{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:#ebe4d7}" +
+  ".sr-cat-name{margin:6px 0 0;font-size:18px;font-weight:700;line-height:1.25;color:#fbfaf6}" +
+  ".sr-cat-desc{margin:6px 0 0;font-size:12.5px;line-height:1.5;color:#bfb6a7}" +
+  ".sr-cat-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}" +
+  ".sr-cat-list li{display:flex;align-items:flex-start;gap:7px;font-size:12px;line-height:1.35;color:#efe8dc}" +
+  ".sr-cat-chk{color:#f4a52a;flex-shrink:0;margin-top:2px}" +
+  ".sr-cat-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;margin-top:auto;border-top:1px solid rgba(255,255,255,.09)}" +
+  ".sr-cat-brief{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#f4a52a}" +
+  ".sr-cat-brief:hover{color:#ffd073}" +
+  ".sr-cat-link{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#cfc7b9}" +
+  ".sr-cat-link:hover{color:#fff}" +
+  "@media (max-width:1024px){.sr-cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}" +
+  "@media (max-width:640px){.sr-cat-grid{grid-template-columns:minmax(0,1fr)}}"

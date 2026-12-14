@@ -1,18 +1,19 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { ArrowLeft } from "lucide-react";
 import ShutterRollTemplate from "../components/ui/shutter-roll-template";
 import EnquiryModal from "../components/ui/EnquiryModal";
 import { useSEO } from "../hooks/useSEO";
 
 export default function DigitalMarketingPage() {
+  const navigate = useNavigate();
   const [modalOpen, setModalOpen] = useState(false);
   const [scope, setScope] = useState("Department 02 — FUERA Digital Marketing");
 
   useSEO({
-    title: "FUERA Digital Marketing — Google SEO, Meta Ads, Branding & Reels",
+    title: "FUERA Digital Marketing — 14 Growth Divisions | FUERA",
     description:
-      "Department 02 of FUERA: Google SEO, high-ROAS Meta & Google Ads, branding systems, Review Scanner workflows, and short-form Reels in Bangalore.",
+      "Department 02 of FUERA: Website & E-commerce, SEO & Search, Google Business Profile, Social Media, Reels & Video Production, Meta/Google/YouTube Ads, Influencer Marketing, Branding, WhatsApp/Email, E-commerce Growth, Field & Event Marketing, Lead Generation & ORM.",
     path: "/digital-marketing",
   });
 
@@ -43,6 +44,7 @@ export default function DigitalMarketingPage() {
         height="100vh"
         preloader={true}
         onStartCampaign={handleStartCampaign}
+        onOpenService={(path) => navigate(path)}
       />
 
       <EnquiryModal

@@ -423,7 +423,7 @@ export const FuratechMobileExperience: React.FC<FuratechMobileExperienceProps> =
                 Engineering Tomorrow. Building Today.
               </p>
               <p className="mt-2 text-xs sm:text-sm text-[#A0A0A0] max-w-md leading-relaxed">
-                Build the Future of Your Business with scalable software engineering, intelligent automation, and enterprise-grade cloud architecture.
+                Build the Future of Your Business with AI automation, custom ERP &amp; CRM, Android &amp; web software, cloud &amp; cybersecurity, Power BI analytics, and industrial IoT.
               </p>
             </div>
           </div>
@@ -506,7 +506,7 @@ export const FuratechMobileExperience: React.FC<FuratechMobileExperienceProps> =
               className="text-2xl sm:text-3xl font-black text-[#F5F5F5]"
               style={{ fontFamily: "'Poppins', sans-serif" }}
             >
-              Seven Core Engineering Disciplines.
+              Nine Core Technology Divisions.
             </h2>
           </div>
 
@@ -518,11 +518,10 @@ export const FuratechMobileExperience: React.FC<FuratechMobileExperienceProps> =
                 <div
                   key={srv.id}
                   onClick={() => setSelectedServiceId(srv.id)}
-                  className={`rounded-2xl p-4 border transition-all backdrop-blur-md cursor-pointer ${
-                    isSelected
-                      ? "bg-[#111111]/95 border-[#C90024]/60 shadow-[0_10px_30px_rgba(201,0,36,0.18)]"
-                      : "bg-[#111111]/85 border-white/10"
-                  }`}
+                  className={`rounded-2xl p-4 border transition-all backdrop-blur-md cursor-pointer ${isSelected
+                    ? "bg-[#111111]/95 border-[#C90024]/60 shadow-[0_10px_30px_rgba(201,0,36,0.18)]"
+                    : "bg-[#111111]/85 border-white/10"
+                    }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
@@ -538,6 +537,16 @@ export const FuratechMobileExperience: React.FC<FuratechMobileExperienceProps> =
                     </div>
                   </div>
                   <p className="mt-2.5 text-xs text-[#A0A0A0] leading-relaxed">{srv.summary}</p>
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
+                    {srv.items.map((item) => (
+                      <span
+                        key={item}
+                        className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#080808]/90 border border-white/10 text-[#F5F5F5]/85"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
                   {isSelected && (
                     <div className="mt-3 pt-3 border-t border-white/10 flex items-center justify-between">
                       <button
@@ -634,11 +643,10 @@ export const FuratechMobileExperience: React.FC<FuratechMobileExperienceProps> =
                 <button
                   key={st}
                   onClick={() => onChangeStyle(st)}
-                  className={`px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider border transition-colors cursor-pointer ${
-                    styleMode === st
-                      ? "bg-[#C90024] border-[#C90024] text-white"
-                      : "bg-[#080808]/90 border-white/15 text-[#A0A0A0]"
-                  }`}
+                  className={`px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider border transition-colors cursor-pointer ${styleMode === st
+                    ? "bg-[#C90024] border-[#C90024] text-white"
+                    : "bg-[#080808]/90 border-white/15 text-[#A0A0A0]"
+                    }`}
                 >
                   {st.replace("-", " ")}
                 </button>

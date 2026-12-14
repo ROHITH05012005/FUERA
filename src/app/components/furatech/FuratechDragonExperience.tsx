@@ -586,8 +586,8 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
               key={ch.id}
               onClick={() => jumpToChapter(idx)}
               className={`px-3 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-[0.16em] transition-all cursor-pointer flex items-center gap-1.5 ${active
-                  ? "bg-[#C90024] text-[#F5F5F5] font-bold shadow-[0_0_16px_rgba(201,0,36,0.5)]"
-                  : "text-[#A0A0A0] hover:text-[#F5F5F5] hover:bg-white/5"
+                ? "bg-[#C90024] text-[#F5F5F5] font-bold shadow-[0_0_16px_rgba(201,0,36,0.5)]"
+                : "text-[#A0A0A0] hover:text-[#F5F5F5] hover:bg-white/5"
                 }`}
             >
               <span className={active ? "text-white/90" : "text-[#C90024]"}>{ch.index}</span>
@@ -1215,8 +1215,8 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
                   <p className="text-[20px] italic font-medium text-[#F5F5F5]">
                     Engineering Tomorrow. Building Today.
                   </p>
-                  <p className="text-[15px] text-[#A0A0A0]">
-                    Build the Future of Your Business — Precision Software, AI &amp; Cloud Systems.
+                  <p className="text-[14.5px] text-[#A0A0A0]">
+                    Build the Future of Your Business — AI Automation, ERP &amp; CRM, Custom Apps, Cloud, BI &amp; IoT.
                   </p>
                 </div>
 
@@ -1319,13 +1319,13 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
               }}
               className="absolute inset-0"
             >
-              {/* Left 3 Services */}
+              {/* Left 5 Technology Divisions (01–05) */}
               <div
                 data-ui=""
-                style={{ left: 56, top: 215, width: 410 }}
-                className="absolute space-y-4"
+                style={{ left: 44, top: 185, width: 425 }}
+                className="absolute space-y-2.5"
               >
-                {FURATECH_SERVICES.slice(0, 3).map((srv) => {
+                {FURATECH_SERVICES.slice(0, 5).map((srv) => {
                   const Icon = srv.icon;
                   const active = srv.id === selectedServiceId;
                   return (
@@ -1333,37 +1333,40 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
                       key={srv.id}
                       onPointerEnter={() => setSelectedServiceId(srv.id)}
                       onClick={() => setSelectedServiceId(srv.id)}
-                      className={`rounded-2xl p-5 border transition-all cursor-pointer backdrop-blur-xl ${active
-                          ? "bg-[#111111]/95 border-[#C90024]/70 shadow-[0_12px_32px_rgba(201,0,36,0.22)]"
-                          : "bg-[#111111]/82 border-white/10 hover:border-white/25"
+                      className={`rounded-2xl p-3.5 border transition-all cursor-pointer backdrop-blur-xl ${active
+                        ? "bg-[#111111]/95 border-[#C90024]/70 shadow-[0_12px_32px_rgba(201,0,36,0.22)]"
+                        : "bg-[#111111]/82 border-white/10 hover:border-white/25"
                         }`}
                     >
-                      <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-[#080808] border border-white/10 flex items-center justify-center text-[#C90024]">
-                            <Icon size={18} />
+                      <div className="flex items-center justify-between gap-2 mb-1">
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-8 h-8 rounded-lg bg-[#080808] border border-white/10 flex items-center justify-center text-[#C90024] shrink-0">
+                            <Icon size={15} />
                           </div>
                           <div>
-                            <span className="text-[12px] font-mono text-[#A0A0A0] block">
+                            <span className="text-[10.5px] font-mono text-[#A0A0A0] block leading-tight">
                               {srv.code} // {srv.stack}
                             </span>
-                            <h3 className="text-[19px] font-bold text-[#F5F5F5]">{srv.title}</h3>
+                            <h3 className="text-[15.5px] font-bold text-[#F5F5F5] leading-snug">{srv.title}</h3>
                           </div>
                         </div>
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#080808] border border-white/10 text-[#C90024] shrink-0">
+                          {srv.items.length}
+                        </span>
                       </div>
-                      <p className="text-[14px] text-[#A0A0A0] leading-relaxed">{srv.summary}</p>
+                      <p className="text-[12px] text-[#A0A0A0] leading-snug line-clamp-2">{srv.summary}</p>
                     </div>
                   );
                 })}
               </div>
 
-              {/* Right 4 Services */}
+              {/* Right 4 Technology Divisions (06–09) + Full Sub-Service Inspector */}
               <div
                 data-ui=""
-                style={{ right: 56, top: 205, width: 455 }}
-                className="absolute space-y-3"
+                style={{ right: 44, top: 185, width: 455 }}
+                className="absolute space-y-2.5"
               >
-                {FURATECH_SERVICES.slice(3, 7).map((srv) => {
+                {FURATECH_SERVICES.slice(5, 9).map((srv) => {
                   const Icon = srv.icon;
                   const active = srv.id === selectedServiceId;
                   return (
@@ -1371,49 +1374,62 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
                       key={srv.id}
                       onPointerEnter={() => setSelectedServiceId(srv.id)}
                       onClick={() => setSelectedServiceId(srv.id)}
-                      className={`rounded-2xl p-4 border transition-all cursor-pointer backdrop-blur-xl ${active
-                          ? "bg-[#111111]/95 border-[#C90024]/70 shadow-[0_12px_32px_rgba(201,0,36,0.22)]"
-                          : "bg-[#111111]/82 border-white/10 hover:border-white/25"
+                      className={`rounded-2xl p-3.5 border transition-all cursor-pointer backdrop-blur-xl ${active
+                        ? "bg-[#111111]/95 border-[#C90024]/70 shadow-[0_12px_32px_rgba(201,0,36,0.22)]"
+                        : "bg-[#111111]/82 border-white/10 hover:border-white/25"
                         }`}
                     >
                       <div className="flex items-center justify-between gap-2 mb-1">
-                        <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-lg bg-[#080808] border border-white/10 flex items-center justify-center text-[#C90024]">
-                            <Icon size={17} />
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-8 h-8 rounded-lg bg-[#080808] border border-white/10 flex items-center justify-center text-[#C90024] shrink-0">
+                            <Icon size={15} />
                           </div>
                           <div>
-                            <span className="text-[11px] font-mono text-[#A0A0A0]">
+                            <span className="text-[10.5px] font-mono text-[#A0A0A0] block leading-tight">
                               {srv.code} // {srv.stack}
                             </span>
-                            <h3 className="text-[18px] font-bold text-[#F5F5F5]">{srv.title}</h3>
+                            <h3 className="text-[15.5px] font-bold text-[#F5F5F5] leading-snug">{srv.title}</h3>
                           </div>
                         </div>
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#080808] border border-white/10 text-[#C90024] shrink-0">
+                          {srv.items.length}
+                        </span>
                       </div>
-                      <p className="text-[13.5px] text-[#A0A0A0] leading-snug">{srv.summary}</p>
+                      <p className="text-[12px] text-[#A0A0A0] leading-snug line-clamp-2">{srv.summary}</p>
                     </div>
                   );
                 })}
 
-                {/* Active Service Action Bar */}
-                <div className="bg-[#080808]/90 border border-[#C90024]/40 rounded-2xl px-5 py-3.5 flex items-center justify-between">
-                  <span className="text-[14px] font-mono text-[#F5F5F5]">
-                    {selectedService.title}
-                  </span>
-                  <div className="flex items-center gap-3">
-                    {selectedService.slug && (
+                {/* Active Division Capabilities & Action Inspector */}
+                <div className="bg-[#080808]/94 border border-[#C90024]/45 rounded-2xl p-4 space-y-3 shadow-[0_18px_40px_rgba(0,0,0,0.85)] backdrop-blur-xl">
+                  <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
+                    <span className="text-[12.5px] font-mono font-bold text-[#F5F5F5] truncate">
+                      {selectedService.code} // {selectedService.title}
+                    </span>
+                    <div className="flex items-center gap-2.5 shrink-0">
                       <button
-                        onClick={() => onNavigateService(selectedService.slug!)}
-                        className="text-[13px] font-mono text-[#A0A0A0] hover:text-[#F5F5F5] cursor-pointer"
+                        onClick={() => onNavigateService(selectedService.slug)}
+                        className="text-[11.5px] font-mono text-[#A0A0A0] hover:text-[#F5F5F5] cursor-pointer"
                       >
                         Specs →
                       </button>
-                    )}
-                    <button
-                      onClick={() => onStartProject(selectedService.title)}
-                      className="px-4 py-1.5 rounded-full bg-[#C90024] text-[#F5F5F5] text-[13px] font-bold uppercase tracking-wider cursor-pointer"
-                    >
-                      Request Scope
-                    </button>
+                      <button
+                        onClick={() => onStartProject(selectedService.title)}
+                        className="px-3.5 py-1 rounded-full bg-[#C90024] text-[#F5F5F5] text-[11px] font-bold uppercase tracking-wider cursor-pointer"
+                      >
+                        Request Scope
+                      </button>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {selectedService.items.map((item) => (
+                      <span
+                        key={item}
+                        className="text-[10.5px] font-mono px-2 py-0.5 rounded-md bg-[#111111] border border-white/10 text-[#F5F5F5]/90"
+                      >
+                        {item}
+                      </span>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -1442,8 +1458,8 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
                       onPointerEnter={() => setHoverCap(k)}
                       onPointerLeave={() => setHoverCap(-1)}
                       className={`rounded-2xl p-5 border transition-all backdrop-blur-xl cursor-pointer ${active
-                          ? "bg-[#111111]/95 border-[#C90024] -translate-y-1.5 shadow-[0_14px_35px_rgba(201,0,36,0.28)]"
-                          : "bg-[#111111]/86 border-white/10"
+                        ? "bg-[#111111]/95 border-[#C90024] -translate-y-1.5 shadow-[0_14px_35px_rgba(201,0,36,0.28)]"
+                        : "bg-[#111111]/86 border-white/10"
                         }`}
                     >
                       <div className="flex items-center justify-between mb-2">
@@ -1570,8 +1586,8 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
                       key={stOpt}
                       onClick={() => onChangeStyle(stOpt)}
                       className={`px-4 py-1.5 rounded-full text-[13px] font-mono uppercase tracking-wider transition-all cursor-pointer ${style === stOpt
-                          ? "bg-[#C90024] text-[#F5F5F5] font-bold"
-                          : "text-[#A0A0A0] hover:text-[#F5F5F5]"
+                        ? "bg-[#C90024] text-[#F5F5F5] font-bold"
+                        : "text-[#A0A0A0] hover:text-[#F5F5F5]"
                         }`}
                     >
                       {stOpt.replace("-", " ")}
@@ -1619,8 +1635,8 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
                       onPointerEnter={() => setHoverInnovation(idx)}
                       onClick={() => setHoverInnovation(idx)}
                       className={`rounded-2xl p-5 border transition-all cursor-pointer backdrop-blur-xl ${active
-                          ? "bg-[#111111]/96 border-[#C90024] shadow-[0_12px_30px_rgba(201,0,36,0.22)]"
-                          : "bg-[#111111]/85 border-white/10"
+                        ? "bg-[#111111]/96 border-[#C90024] shadow-[0_12px_30px_rgba(201,0,36,0.22)]"
+                        : "bg-[#111111]/85 border-white/10"
                         }`}
                     >
                       <div className="flex items-center justify-between mb-2">
@@ -1674,8 +1690,8 @@ const FuratechDesktopStage: React.FC<DesktopStageProps> = ({
                   <span className="text-[#C90024]">Limitless Possibilities.</span>
                 </h2>
 
-                <p className="text-[16px] text-[#A0A0A0] leading-relaxed">
-                  From high-speed platforms and custom web software to autonomous AI pipelines — partner with FUERA Tech Solutions in Bangalore to architect what comes next.
+                <p className="text-[15.5px] text-[#A0A0A0] leading-relaxed">
+                  From AI chatbots, custom ERP/CRM, and Android/web applications to cloud hosting, cybersecurity, Power BI analytics, and industrial IoT — partner with FUERA Tech Solutions in Bangalore.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3 pt-2">
