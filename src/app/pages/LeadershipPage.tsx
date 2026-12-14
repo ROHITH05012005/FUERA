@@ -44,9 +44,9 @@ function LeaderAvatarCard({ exec, idx }: { exec: ExecMember; idx: number }) {
 
 export default function LeadershipPage() {
   useSEO({
-    title: "Leadership Team | FUERA Solutions",
-    description: "Meet the executive leadership team of FUERA Solutions, driving technological innovation, web development, and digital marketing strategies.",
-    path: "/leadership",
+    title: "About | FUERA Solutions",
+    description: "About FUERA Solutions — meet the executive team driving technology engineering and digital marketing across Bangalore.",
+    path: "/about",
   });
 
   const navigate = useNavigate();
@@ -88,8 +88,8 @@ export default function LeadershipPage() {
                 className="text-white font-bold mb-6 leading-tight bg-gradient-to-r from-white via-white to-white/60 bg-clip-text text-transparent"
                 style={{ fontFamily: "'Poppins', sans-serif", fontSize: "clamp(2.2rem, 6vw, 3.8rem)" }}
               >
-                Fuera Solutions <br />
-                <span className="text-white/40 font-medium">Leadership Team</span>
+                About FUERA <br />
+                <span className="text-white/40 font-medium">Tech &amp; Marketing</span>
               </h1>
               <p className="text-white/70 text-lg leading-relaxed max-w-2xl mb-4">
                 Fuera Solutions is a technology company focused on delivering innovative digital solutions,
@@ -160,7 +160,7 @@ export default function LeadershipPage() {
                 className="text-white font-bold leading-tight"
                 style={{ fontFamily: "'Poppins', sans-serif", fontSize: "clamp(2rem, 4.5vw, 3rem)" }}
               >
-                Digital Marketing Leadership
+                Digital Marketing Team
               </h2>
             </div>
 

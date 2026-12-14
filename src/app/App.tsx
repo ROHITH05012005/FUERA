@@ -298,33 +298,15 @@ export default function App() {
             </div>
           </a>
 
-          <nav className="hidden md:flex items-center gap-7 text-[13px] font-semibold opacity-80">
-            <button onClick={() => scrollTo("bento-stage")} className="hover:text-[#e6002a] transition-colors cursor-pointer">
-              Showcase
-            </button>
+          <div className="flex items-center gap-2.5 sm:gap-4">
             <button
-              onClick={() => openDeptSection("tech")}
-              className="hover:text-[#e6002a] transition-colors cursor-pointer inline-flex items-center gap-1.5"
+              type="button"
+              onClick={() => scrollTo("about")}
+              className="text-[13px] font-semibold opacity-85 hover:opacity-100 hover:text-[#e6002a] transition-colors px-2 py-1.5 cursor-pointer"
             >
-              <span>01 Tech Solutions</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#e6002a]" />
+              About
             </button>
-            <button
-              onClick={() => openDeptSection("marketing")}
-              className="hover:text-[#e6002a] transition-colors cursor-pointer inline-flex items-center gap-1.5"
-            >
-              <span>02 Digital Marketing</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#e6002a]" />
-            </button>
-            <button onClick={() => scrollTo("case-studies")} className="hover:text-[#e6002a] transition-colors cursor-pointer">
-              Work
-            </button>
-            <button onClick={() => scrollTo("leadership")} className="hover:text-[#e6002a] transition-colors cursor-pointer">
-              Leadership
-            </button>
-          </nav>
 
-          <div className="flex items-center gap-2.5">
             {/* Dark / Light Mode Pill Toggle */}
             <button
               type="button"
@@ -351,7 +333,7 @@ export default function App() {
 
             <button
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className="md:hidden w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer"
+              className="sm:hidden w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer"
               style={{ background: "var(--tile)", border: "1px solid var(--border)" }}
               aria-label="Toggle Menu"
             >
@@ -367,7 +349,7 @@ export default function App() {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="md:hidden overflow-hidden px-5 py-5 space-y-3"
+              className="sm:hidden overflow-hidden px-5 py-5 space-y-3"
               style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}
             >
               <button
@@ -389,7 +371,7 @@ export default function App() {
               <div className="flex flex-wrap gap-4 pt-2 text-xs font-semibold opacity-80">
                 <button onClick={() => scrollTo("departments-services")}>Services</button>
                 <button onClick={() => scrollTo("case-studies")}>Case Studies</button>
-                <button onClick={() => scrollTo("leadership")}>Leadership</button>
+                <button onClick={() => scrollTo("about")}>About</button>
                 <button onClick={() => scrollTo("contact-section")}>Contact</button>
               </div>
               <button
@@ -633,23 +615,23 @@ export default function App() {
         </div>
       </section>
 
-      {/* ── SECTION 5: VERIFIED EXECUTIVE LEADERSHIP TEAM ── */}
-      <section id="leadership" data-bento-sec="5" className="bento-sec">
+      {/* ── SECTION 5: ABOUT FUERA & EXECUTIVE TEAMS ── */}
+      <section id="about" data-bento-sec="5" className="bento-sec">
         <div className="max-w-[1240px] mx-auto space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 px-1">
             <div>
               <span className="text-[11px] font-mono font-bold uppercase tracking-[0.25em] text-[#e6002a] block mb-1">
-                EXECUTIVE LEADERSHIP
+                ABOUT FUERA
               </span>
               <h2 className="text-2xl sm:text-4xl font-black tracking-tight" style={{ fontFamily: "'Poppins', sans-serif" }}>
                 Built in Bangalore by Proven Leaders.
               </h2>
             </div>
             <button
-              onClick={() => navigate("/leadership")}
+              onClick={() => navigate("/about")}
               className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#e6002a] cursor-pointer"
             >
-              <span>About FUERA</span>
+              <span>About Page</span>
               <ArrowRight size={13} />
             </button>
           </div>
@@ -669,11 +651,11 @@ export default function App() {
             </div>
           </div>
 
-          {/* Group 2: Department 02 — FUERA Digital Marketing Leadership */}
+          {/* Group 2: Department 02 — FUERA Digital Marketing */}
           <div className="space-y-3 pt-2">
             <div className="flex flex-wrap items-center justify-between gap-2 px-1">
               <span className="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-[#e6002a]">
-                DEPARTMENT 02 // FUERA DIGITAL MARKETING LEADERSHIP
+                DEPARTMENT 02 // FUERA DIGITAL MARKETING
               </span>
               <span className="text-[11px] font-mono" style={{ color: "var(--mute)" }}>
                 COO · CMO · MD Field Marketing · GM
