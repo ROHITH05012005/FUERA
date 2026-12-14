@@ -617,7 +617,7 @@ export default function App() {
             </button>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {LEADERSHIP.map((leader) => (
               <div key={leader.name} data-r="" className="bento-tile items-start text-left p-5 justify-between gap-4">
                 <div className="w-full space-y-4">

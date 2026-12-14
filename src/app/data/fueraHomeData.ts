@@ -25,6 +25,11 @@ import {
 import founderImg from "@/imports/founder.png";
 import cofounderImg from "@/imports/cofounder.png";
 import manyaImg from "@/imports/manya.png";
+import rohithImg from "@/imports/rohith-ceo.jpg";
+import mohanrajImg from "@/imports/mohanraj-md.jpg";
+import manjunathImg from "@/imports/manjunath-coo.jpg";
+import poornaImg from "@/imports/poorna-chandra-cmo.jpg";
+import deepthiImg from "@/imports/deepthi-gm.jpg";
 
 export const FUERA_CONTACT = {
   tagline: "Growth Powered by Strategy.",
@@ -620,6 +625,41 @@ export const LEADERSHIP = [
     badge: "Operations & Strategy",
     image: manyaImg,
     bio: "Spearheading organizational vision, corporate governance, and high-level strategy across both FUERA departments.",
+  },
+  {
+    name: "ROHITH B",
+    role: "CEO",
+    badge: "Executive Leadership",
+    image: rohithImg,
+    bio: "Leading strategic growth, client partnerships, and business execution across FUERA Tech Solutions and Digital Marketing.",
+  },
+  {
+    name: "Manjunath Reddy",
+    role: "COO",
+    badge: "Operations & Delivery",
+    image: manjunathImg,
+    bio: "Overseeing day-to-day operations, delivery infrastructure, and execution excellence across technology and marketing teams.",
+  },
+  {
+    name: "POORNA CHANDRA V",
+    role: "CMO",
+    badge: "Marketing Leadership",
+    image: poornaImg,
+    bio: "Driving full-funnel brand positioning, creative campaigns, and performance growth initiatives across client portfolios.",
+  },
+  {
+    name: "MohanRaj G",
+    role: "MD — Field Marketing",
+    badge: "Field Marketing",
+    image: mohanrajImg,
+    bio: "Directing ground-level brand activations, field marketing campaigns, exhibition outreach, and regional market expansion.",
+  },
+  {
+    name: "Deepthi C",
+    role: "GM",
+    badge: "General Management",
+    image: deepthiImg,
+    bio: "Managing cross-functional coordination, project timelines, and seamless client delivery across departments.",
   },
 ];
 

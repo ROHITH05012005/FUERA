@@ -6,6 +6,11 @@ import { useSEO } from "../hooks/useSEO";
 import founderImg from "@/imports/founder.png";
 import cofounderImg from "@/imports/cofounder.png";
 import manyaImg from "@/imports/manya.png";
+import rohithImg from "@/imports/rohith-ceo.jpg";
+import mohanrajImg from "@/imports/mohanraj-md.jpg";
+import manjunathImg from "@/imports/manjunath-coo.jpg";
+import poornaImg from "@/imports/poorna-chandra-cmo.jpg";
+import deepthiImg from "@/imports/deepthi-gm.jpg";
 
 // Define Executive Leaders data
 const EXECUTIVES = [
@@ -36,11 +41,51 @@ const EXECUTIVES = [
     glow: "shadow-emerald-500/20",
     bio: "Spearheading organizational vision, corporate governance, and high-level strategy across both FUERA departments.",
   },
-];
-
-// Define Leadership Team members
-const TEAM_MEMBERS = [
-  { name: "Deepthi", role: "Leadership Team", initials: "D", gradient: "from-fuchsia-400 to-pink-600" },
+  {
+    name: "ROHITH B",
+    role: "CEO",
+    initials: "RB",
+    image: rohithImg,
+    gradient: "from-red-500 to-rose-700",
+    glow: "shadow-red-500/20",
+    bio: "Leading strategic growth, client partnerships, and business execution across FUERA Tech Solutions and Digital Marketing.",
+  },
+  {
+    name: "Manjunath Reddy",
+    role: "COO",
+    initials: "MR",
+    image: manjunathImg,
+    gradient: "from-slate-500 to-zinc-700",
+    glow: "shadow-zinc-500/20",
+    bio: "Overseeing day-to-day operations, delivery infrastructure, and execution excellence across technology and marketing teams.",
+  },
+  {
+    name: "POORNA CHANDRA V",
+    role: "CMO",
+    initials: "PC",
+    image: poornaImg,
+    gradient: "from-amber-500 to-orange-700",
+    glow: "shadow-amber-500/20",
+    bio: "Driving full-funnel brand positioning, creative campaigns, and performance growth initiatives across client portfolios.",
+  },
+  {
+    name: "MohanRaj G",
+    role: "MD — Field Marketing",
+    initials: "MG",
+    image: mohanrajImg,
+    gradient: "from-indigo-500 to-blue-700",
+    glow: "shadow-indigo-500/20",
+    bio: "Directing ground-level brand activations, field marketing campaigns, exhibition outreach, and regional market expansion.",
+  },
+  {
+    name: "Deepthi C",
+    role: "GM",
+    initials: "DC",
+    image: deepthiImg,
+    gradient: "from-fuchsia-400 to-pink-600",
+    glow: "shadow-pink-500/20",
+    bio: "Managing cross-functional coordination, project timelines, and seamless client delivery across departments.",
+  },
 ];
 
 export default function LeadershipPage() {
@@ -141,7 +186,7 @@ export default function LeadershipPage() {
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-12">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
             {EXECUTIVES.map((exec, idx) => (
               <motion.div
                 key={exec.name}
@@ -159,7 +204,7 @@ export default function LeadershipPage() {
                     <img
                       src={exec.image}
                       alt={exec.name}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-top"
                     />
                   ) : (
                     <div
@@ -189,72 +234,6 @@ export default function LeadershipPage() {
                   </div>
                   <p className="text-white/50 text-sm font-semibold mt-1">
                     {exec.role}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Other Leadership Team */}
-      <section className="py-20 bg-[#0a0a0d] border-t border-white/5">
-        <div className="max-w-7xl mx-auto px-5 md:px-10">
-          <div className="mb-16 text-center">
-            <h2
-              className="text-white font-bold leading-tight"
-              style={{ fontFamily: "'Poppins', sans-serif", fontSize: "clamp(1.8rem, 4vw, 2.5rem)" }}
-            >
-              Leadership team
-            </h2>
-          </div>
-
-          <div className="grid sm:grid-cols-3 gap-10 max-w-4xl mx-auto">
-            {TEAM_MEMBERS.map((member, idx) => (
-              <motion.div
-                key={member.name}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.1 }}
-                className="group flex flex-col items-center text-center relative w-full"
-              >
-                {/* Circular Initial or Photo header */}
-                <div className="overflow-hidden rounded-full w-40 h-40 bg-[#111115] border-2 border-white/5 relative shadow-md transition-transform duration-500 group-hover:scale-105 flex items-center justify-center">
-                  {member.image ? (
-                    <img
-                      src={member.image}
-                      alt={member.name}
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <div
-                      className={`w-full h-full bg-gradient-to-tr ${member.gradient} flex items-center justify-center text-white text-4xl font-black font-mono`}
-                    >
-                      {member.initials}
-                    </div>
-                  )}
-                </div>
-
-                {/* Name, role, and LinkedIn button underneath */}
-                <div className="mt-5 flex flex-col items-center w-full px-2">
-                  <div className="flex items-center gap-2">
-                    <h4
-                      className="text-white text-lg font-bold font-sans tracking-tight"
-                      style={{ fontFamily: "'Poppins', sans-serif" }}
-                    >
-                      {member.name}
-                    </h4>
-                    <a
-                      href="#"
-                      className="w-5.5 h-5.5 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-[9px] font-black font-sans shrink-0 hover:opacity-85 transition-all cursor-pointer"
-                      aria-label={`${member.name}'s LinkedIn`}
-                    >
-                      in
-                    </a>
-                  </div>
-                  <p className="text-white/50 text-xs font-semibold mt-0.5">
-                    {member.role}
                   </p>
                 </div>
               </motion.div>
