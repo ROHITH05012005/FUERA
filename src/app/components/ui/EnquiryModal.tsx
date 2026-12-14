@@ -184,6 +184,9 @@ export default function EnquiryModal({ open, onClose, initialScope }: EnquiryMod
                   className={`${inputCls} cursor-pointer`}
                 >
                   <option value="Enterprise Web Engineering" className="bg-[#0b0b10] text-white">Enterprise Web Engineering</option>
+                  <option value="Both Departments (Full Spectrum Integration)" className="bg-[#0b0b10] text-white">Both Departments (Full Spectrum Integration)</option>
+                  <option value="Department 01 — FUERA Tech Solutions" className="bg-[#0b0b10] text-white">Department 01 — FUERA Tech Solutions</option>
+                  <option value="Department 02 — FUERA Digital Marketing" className="bg-[#0b0b10] text-white">Department 02 — FUERA Digital Marketing</option>
                   <option value="Website Development" className="bg-[#0b0b10] text-white">Website Development</option>
                   <option value="Web Applications" className="bg-[#0b0b10] text-white">Web Applications</option>
                   <option value="Software Development" className="bg-[#0b0b10] text-white">Software Development</option>
