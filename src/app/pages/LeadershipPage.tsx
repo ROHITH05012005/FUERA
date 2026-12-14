@@ -1,92 +1,46 @@
 import { motion } from "motion/react";
 import { useNavigate } from "react-router";
-import { ArrowLeft, Target, Shield, Zap, Mail, Linkedin } from "lucide-react";
+import { ArrowLeft, Target, Shield, Zap } from "lucide-react";
 import PageLayout from "../components/PageLayout";
 import { useSEO } from "../hooks/useSEO";
-import founderImg from "@/imports/founder.png";
-import cofounderImg from "@/imports/cofounder.png";
-import manyaImg from "@/imports/manya.png";
-import rohithImg from "@/imports/rohith-ceo.jpg";
-import mohanrajImg from "@/imports/mohanraj-md.jpg";
-import manjunathImg from "@/imports/manjunath-coo.jpg";
-import poornaImg from "@/imports/poorna-chandra-cmo.jpg";
-import deepthiImg from "@/imports/deepthi-gm.jpg";
+import { TECH_LEADERSHIP, MARKETING_LEADERSHIP } from "../data/fueraHomeData";
 
-// Define Executive Leaders data
-const EXECUTIVES = [
-  {
-    name: "R. Akash",
-    role: "Founder",
-    initials: "RA",
-    image: founderImg,
-    gradient: "from-cyan-500 via-blue-600 to-indigo-700",
-    glow: "shadow-blue-500/20",
-    bio: "Visionary leader driving the core expansion and technical direction of Fuera Solutions.",
-  },
-  {
-    name: "Niranjith M",
-    role: "Co-Founder",
-    initials: "NM",
-    image: cofounderImg,
-    gradient: "from-purple-500 via-pink-600 to-rose-700",
-    glow: "shadow-pink-500/20",
-    bio: "Strategist shaping brand operations, partner networks, and product innovation roadmaps.",
-  },
-  {
-    name: "Manya H. R.",
-    role: "President",
-    initials: "MH",
-    image: manyaImg,
-    gradient: "from-teal-400 to-emerald-600",
-    glow: "shadow-emerald-500/20",
-    bio: "Spearheading organizational vision, corporate governance, and high-level strategy across both FUERA departments.",
-  },
-  {
-    name: "ROHITH B",
-    role: "CEO",
-    initials: "RB",
-    image: rohithImg,
-    gradient: "from-red-500 to-rose-700",
-    glow: "shadow-red-500/20",
-    bio: "Leading strategic growth, client partnerships, and business execution across FUERA Tech Solutions and Digital Marketing.",
-  },
-  {
-    name: "Manjunath Reddy",
-    role: "COO",
-    initials: "MR",
-    image: manjunathImg,
-    gradient: "from-slate-500 to-zinc-700",
-    glow: "shadow-zinc-500/20",
-    bio: "Overseeing day-to-day operations, delivery infrastructure, and execution excellence across technology and marketing teams.",
-  },
-  {
-    name: "POORNA CHANDRA V",
-    role: "CMO",
-    initials: "PC",
-    image: poornaImg,
-    gradient: "from-amber-500 to-orange-700",
-    glow: "shadow-amber-500/20",
-    bio: "Driving full-funnel brand positioning, creative campaigns, and performance growth initiatives across client portfolios.",
-  },
-  {
-    name: "MohanRaj G",
-    role: "MD — Field Marketing",
-    initials: "MG",
-    image: mohanrajImg,
-    gradient: "from-indigo-500 to-blue-700",
-    glow: "shadow-indigo-500/20",
-    bio: "Directing ground-level brand activations, field marketing campaigns, exhibition outreach, and regional market expansion.",
-  },
-  {
-    name: "Deepthi C",
-    role: "GM",
-    initials: "DC",
-    image: deepthiImg,
-    gradient: "from-fuchsia-400 to-pink-600",
-    glow: "shadow-pink-500/20",
-    bio: "Managing cross-functional coordination, project timelines, and seamless client delivery across departments.",
-  },
-];
+type ExecMember = (typeof TECH_LEADERSHIP)[number];
+
+function LeaderAvatarCard({ exec, idx }: { exec: ExecMember; idx: number }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, delay: idx * 0.1 }}
+      className="group flex flex-col items-center text-center relative w-full"
+    >
+      <div className="overflow-hidden rounded-full w-48 h-48 border-2 border-white/10 relative shadow-lg transition-transform duration-500 group-hover:scale-105 flex items-center justify-center">
+        <img
+          src={exec.image}
+          alt={exec.name}
+          className="w-full h-full object-cover object-top"
+        />
+      </div>
+
+      <div className="mt-6 flex flex-col items-center w-full px-2">
+        <h3
+          className="text-white text-xl font-bold font-sans tracking-tight"
+          style={{ fontFamily: "'Poppins', sans-serif" }}
+        >
+          {exec.name}
+        </h3>
+        <p className="text-[#e81c2e] text-xs font-mono font-semibold uppercase mt-1">
+          {exec.role}
+        </p>
+        <p className="text-white/50 text-xs mt-2 leading-relaxed">
+          {exec.bio}
+        </p>
+      </div>
+    </motion.div>
+  );
+}
 
 export default function LeadershipPage() {
   useSEO({
@@ -174,70 +128,47 @@ export default function LeadershipPage() {
         </div>
       </section>
 
-      {/* Executive Leadership Grid */}
+      {/* Main Executive Leadership & Tech Solutions Grid */}
       <section className="py-24 bg-[#0d0d0f]">
-        <div className="max-w-7xl mx-auto px-5 md:px-10">
-          <div className="mb-16 text-center">
-            <h2
-              className="text-white font-bold leading-tight"
-              style={{ fontFamily: "'Poppins', sans-serif", fontSize: "clamp(2.2rem, 5vw, 3.2rem)" }}
-            >
-              Executive team
-            </h2>
+        <div className="max-w-7xl mx-auto px-5 md:px-10 space-y-20">
+          <div>
+            <div className="mb-14 text-center">
+              <p className="text-[#e81c2e] text-xs font-mono font-bold uppercase tracking-[0.28em] mb-2">
+                01 // FUERA TECH SOLUTIONS
+              </p>
+              <h2
+                className="text-white font-bold leading-tight"
+                style={{ fontFamily: "'Poppins', sans-serif", fontSize: "clamp(2rem, 4.5vw, 3rem)" }}
+              >
+                Main Executive Team
+              </h2>
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+              {TECH_LEADERSHIP.map((exec, idx) => (
+                <LeaderAvatarCard key={exec.name} exec={exec} idx={idx} />
+              ))}
+            </div>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
-            {EXECUTIVES.map((exec, idx) => (
-              <motion.div
-                key={exec.name}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.15 }}
-                className="group flex flex-col items-center text-center relative w-full"
+          <div className="pt-12 border-t border-white/10">
+            <div className="mb-14 text-center">
+              <p className="text-[#e81c2e] text-xs font-mono font-bold uppercase tracking-[0.28em] mb-2">
+                02 // FUERA DIGITAL MARKETING
+              </p>
+              <h2
+                className="text-white font-bold leading-tight"
+                style={{ fontFamily: "'Poppins', sans-serif", fontSize: "clamp(2rem, 4.5vw, 3rem)" }}
               >
-                {/* Circular Portrait Photo */}
-                <div 
-                  className="overflow-hidden rounded-full w-48 h-48 border-2 border-black/5 dark:border-white/10 relative shadow-lg transition-transform duration-500 group-hover:scale-105 flex items-center justify-center"
-                >
-                  {exec.image ? (
-                    <img
-                      src={exec.image}
-                      alt={exec.name}
-                      className="w-full h-full object-cover object-top"
-                    />
-                  ) : (
-                    <div
-                      className={`w-full h-full bg-gradient-to-tr ${exec.gradient} flex items-center justify-center text-white text-5xl font-black font-mono`}
-                    >
-                      {exec.initials}
-                    </div>
-                  )}
-                </div>
+                Digital Marketing Leadership
+              </h2>
+            </div>
 
-                {/* Name, role, and LinkedIn button underneath */}
-                <div className="mt-6 flex flex-col items-center w-full px-2">
-                  <div className="flex items-center gap-2">
-                    <h3
-                      className="text-white text-xl font-bold font-sans tracking-tight"
-                      style={{ fontFamily: "'Poppins', sans-serif" }}
-                    >
-                      {exec.name}
-                    </h3>
-                    <a
-                      href="#"
-                      className="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-[10px] font-black font-sans shrink-0 hover:opacity-85 transition-all cursor-pointer"
-                      aria-label={`${exec.name}'s LinkedIn`}
-                    >
-                      in
-                    </a>
-                  </div>
-                  <p className="text-white/50 text-sm font-semibold mt-1">
-                    {exec.role}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+              {MARKETING_LEADERSHIP.map((exec, idx) => (
+                <LeaderAvatarCard key={exec.name} exec={exec} idx={idx} />
+              ))}
+            </div>
           </div>
         </div>
       </section>

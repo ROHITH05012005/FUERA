@@ -604,64 +604,77 @@ export const ALL_CASE_STUDIES = [
   },
 ];
 
-export const LEADERSHIP = [
+export const TECH_LEADERSHIP = [
   {
     name: "R. Akash",
-    role: "Founder",
-    badge: "Executive Leadership",
+    role: "Founder and Director",
+    badge: "Main Executive",
+    deptLabel: "FUERA TECH SOLUTIONS",
     image: founderImg,
-    bio: "Visionary leader driving the core expansion and technical direction of FUERA.",
+    bio: "Visionary leader driving core expansion, governance, and the strategic direction of FUERA Tech Solutions.",
   },
   {
     name: "Niranjith M",
-    role: "Co-Founder",
-    badge: "Executive Leadership",
+    role: "Co-Founder and Technical Director",
+    badge: "Main Executive",
+    deptLabel: "FUERA TECH SOLUTIONS",
     image: cofounderImg,
-    bio: "Strategist shaping brand operations, partner networks, and product innovation roadmaps.",
+    bio: "Shaping engineering architecture, partner networks, and technology product innovation roadmaps across FUERA.",
   },
   {
     name: "Manya H. R.",
-    role: "President",
-    badge: "Operations & Strategy",
+    role: "President and Managing Director (MD)",
+    badge: "Main Executive",
+    deptLabel: "FUERA TECH SOLUTIONS",
     image: manyaImg,
-    bio: "Spearheading organizational vision, corporate governance, and high-level strategy across both FUERA departments.",
+    bio: "Spearheading corporate leadership, organizational vision, and executive strategy across FUERA.",
   },
   {
     name: "ROHITH B",
     role: "CEO",
-    badge: "Executive Leadership",
+    badge: "Main Executive",
+    deptLabel: "FUERA TECH SOLUTIONS",
     image: rohithImg,
-    bio: "Leading strategic growth, client partnerships, and business execution across FUERA Tech Solutions and Digital Marketing.",
+    bio: "Leading company execution, enterprise client partnerships, and expansion across FUERA Tech Solutions & Digital Marketing.",
   },
+];
+
+export const MARKETING_LEADERSHIP = [
   {
     name: "Manjunath Reddy",
-    role: "COO",
-    badge: "Operations & Delivery",
+    role: "COO — Digital Marketing",
+    badge: "02 Digital Marketing",
+    deptLabel: "FUERA DIGITAL MARKETING",
     image: manjunathImg,
-    bio: "Overseeing day-to-day operations, delivery infrastructure, and execution excellence across technology and marketing teams.",
+    bio: "Overseeing day-to-day digital marketing operations, campaign delivery, and execution excellence.",
   },
   {
     name: "POORNA CHANDRA V",
-    role: "CMO",
-    badge: "Marketing Leadership",
+    role: "CMO — Digital Marketing",
+    badge: "02 Digital Marketing",
+    deptLabel: "FUERA DIGITAL MARKETING",
     image: poornaImg,
-    bio: "Driving full-funnel brand positioning, creative campaigns, and performance growth initiatives across client portfolios.",
+    bio: "Directing brand positioning, performance media campaigns, SEO strategy, and growth initiatives across client portfolios.",
   },
   {
     name: "MohanRaj G",
     role: "MD — Field Marketing",
-    badge: "Field Marketing",
+    badge: "02 Digital Marketing",
+    deptLabel: "FUERA DIGITAL MARKETING",
     image: mohanrajImg,
-    bio: "Directing ground-level brand activations, field marketing campaigns, exhibition outreach, and regional market expansion.",
+    bio: "Leading ground-level field marketing activations, stall promotions, exhibition campaigns, and regional market outreach.",
   },
   {
     name: "Deepthi C",
-    role: "GM",
-    badge: "General Management",
+    role: "GM — Digital Marketing",
+    badge: "02 Digital Marketing",
+    deptLabel: "FUERA DIGITAL MARKETING",
     image: deepthiImg,
-    bio: "Managing cross-functional coordination, project timelines, and seamless client delivery across departments.",
+    bio: "Managing cross-functional campaign coordination, timelines, and seamless client delivery in Digital Marketing.",
   },
 ];
+
+export const LEADERSHIP = [...TECH_LEADERSHIP, ...MARKETING_LEADERSHIP];
 
 export const TESTIMONIALS = [
   {

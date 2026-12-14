@@ -28,7 +28,8 @@ import {
   TECH_SERVICES,
   MARKETING_SERVICES,
   ALL_CASE_STUDIES,
-  LEADERSHIP,
+  TECH_LEADERSHIP,
+  MARKETING_LEADERSHIP,
   TESTIMONIALS,
 } from "./data/fueraHomeData";
 import { useSEO } from "./hooks/useSEO";
@@ -212,6 +213,42 @@ export default function App() {
       </div>
     );
   };
+
+  const renderLeaderCard = (leader: (typeof TECH_LEADERSHIP)[number]) => (
+    <div key={leader.name} data-r="" className="bento-tile items-start text-left p-5 justify-between gap-4">
+      <div className="w-full space-y-4">
+        <div
+          className="w-full aspect-square rounded-2xl overflow-hidden relative"
+          style={{ background: "var(--soft)" }}
+        >
+          <img
+            src={leader.image}
+            alt={leader.name}
+            className="w-full h-full object-cover object-top"
+          />
+          <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/75 text-white text-[10px] font-mono font-bold backdrop-blur-sm">
+            {leader.badge}
+          </span>
+        </div>
+        <div>
+          <h3 className="text-lg font-bold" style={{ fontFamily: "'Poppins', sans-serif" }}>
+            {leader.name}
+          </h3>
+          <p className="text-xs font-mono font-semibold text-[#e6002a] uppercase mb-1.5">{leader.role}</p>
+          <p className="text-xs leading-relaxed" style={{ color: "var(--mute)" }}>
+            {leader.bio}
+          </p>
+        </div>
+      </div>
+      <div
+        className="w-full pt-3 border-t flex items-center justify-between text-[10px] font-mono"
+        style={{ borderColor: "var(--border)", color: "var(--mute)" }}
+      >
+        <span>BANGALORE HQ</span>
+        <span>{leader.deptLabel}</span>
+      </div>
+    </div>
+  );
 
   return (
     <div
@@ -617,42 +654,34 @@ export default function App() {
             </button>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {LEADERSHIP.map((leader) => (
-              <div key={leader.name} data-r="" className="bento-tile items-start text-left p-5 justify-between gap-4">
-                <div className="w-full space-y-4">
-                  <div
-                    className="w-full aspect-square rounded-2xl overflow-hidden relative"
-                    style={{ background: "var(--soft)" }}
-                  >
-                    <img
-                      src={leader.image}
-                      alt={leader.name}
-                      className="w-full h-full object-cover object-top"
-                    />
-                    <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/75 text-white text-[10px] font-mono font-bold backdrop-blur-sm">
-                      {leader.badge}
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                      {leader.name}
-                    </h3>
-                    <p className="text-xs font-mono font-semibold text-[#e6002a] uppercase mb-1.5">{leader.role}</p>
-                    <p className="text-xs leading-relaxed" style={{ color: "var(--mute)" }}>
-                      {leader.bio}
-                    </p>
-                  </div>
-                </div>
-                <div
-                  className="w-full pt-3 border-t flex items-center justify-between text-[10px] font-mono"
-                  style={{ borderColor: "var(--border)", color: "var(--mute)" }}
-                >
-                  <span>BANGALORE HQ</span>
-                  <span>FUERA EXECUTIVE</span>
-                </div>
-              </div>
-            ))}
+          {/* Group 1: Main Executive Team & Department 01 — FUERA Tech Solutions */}
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-[#e6002a]">
+                MAIN EXECUTIVE TEAM // 01 FUERA TECH SOLUTIONS
+              </span>
+              <span className="text-[11px] font-mono" style={{ color: "var(--mute)" }}>
+                Founder &amp; Director · Technical Director · President &amp; MD · CEO
+              </span>
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {TECH_LEADERSHIP.map(renderLeaderCard)}
+            </div>
+          </div>
+
+          {/* Group 2: Department 02 — FUERA Digital Marketing Leadership */}
+          <div className="space-y-3 pt-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-[#e6002a]">
+                DEPARTMENT 02 // FUERA DIGITAL MARKETING LEADERSHIP
+              </span>
+              <span className="text-[11px] font-mono" style={{ color: "var(--mute)" }}>
+                COO · CMO · MD Field Marketing · GM
+              </span>
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {MARKETING_LEADERSHIP.map(renderLeaderCard)}
+            </div>
           </div>
         </div>
       </section>
