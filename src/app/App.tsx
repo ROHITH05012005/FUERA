@@ -19,7 +19,6 @@ import {
   RotateCcw,
 } from "lucide-react";
 import fueraBrandLogo from "@/imports/fuera-brand-logo.png";
-import fueraTechLogo from "@/imports/fuera-tech-solutions-logo.png";
 import OpeningSequence from "./components/OpeningSequence";
 import EnquiryModal from "./components/ui/EnquiryModal";
 import { FueraBentoShowcase } from "./components/bento/FueraBentoShowcase";
@@ -28,8 +27,6 @@ import {
   FUERA_CONTACT,
   TECH_SERVICES,
   MARKETING_SERVICES,
-  TECH_SPECIALTY_LINKS,
-  MARKETING_SPECIALTY_LINKS,
   ALL_CASE_STUDIES,
   LEADERSHIP,
   TESTIMONIALS,
@@ -98,6 +95,11 @@ export default function App() {
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
+  };
+
+  const openDeptSection = (dept: "all" | "tech" | "marketing") => {
+    setActiveDept(dept);
+    scrollTo("departments-services");
   };
 
   const handleIntroComplete = () => {
@@ -206,16 +208,6 @@ export default function App() {
             <span>Request Scope</span>
             <ArrowRight size={13} />
           </button>
-          {"slug" in srv && srv.slug && (
-            <button
-              type="button"
-              onClick={() => navigate(srv.slug!)}
-              className="text-[10px] font-mono font-semibold hover:text-[#e6002a] cursor-pointer"
-              style={{ color: "var(--mute)" }}
-            >
-              Details →
-            </button>
-          )}
         </div>
       </div>
     );
@@ -274,14 +266,14 @@ export default function App() {
               Showcase
             </button>
             <button
-              onClick={() => navigate("/tech-solutions")}
+              onClick={() => openDeptSection("tech")}
               className="hover:text-[#e6002a] transition-colors cursor-pointer inline-flex items-center gap-1.5"
             >
               <span>01 Tech Solutions</span>
               <span className="w-1.5 h-1.5 rounded-full bg-[#e6002a]" />
             </button>
             <button
-              onClick={() => navigate("/digital-marketing")}
+              onClick={() => openDeptSection("marketing")}
               className="hover:text-[#e6002a] transition-colors cursor-pointer inline-flex items-center gap-1.5"
             >
               <span>02 Digital Marketing</span>
@@ -342,25 +334,19 @@ export default function App() {
               style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}
             >
               <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  navigate("/tech-solutions");
-                }}
+                onClick={() => openDeptSection("tech")}
                 className="w-full p-3.5 rounded-2xl flex items-center justify-between font-bold text-sm cursor-pointer"
                 style={{ background: "var(--tile)", border: "1px solid var(--border)" }}
               >
-                <span>01 FUERA Tech Solutions (3D Dragon)</span>
+                <span>01 FUERA Tech Solutions (9 Divisions)</span>
                 <ArrowRight size={15} className="text-[#e6002a]" />
               </button>
               <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  navigate("/digital-marketing");
-                }}
+                onClick={() => openDeptSection("marketing")}
                 className="w-full p-3.5 rounded-2xl flex items-center justify-between font-bold text-sm cursor-pointer"
                 style={{ background: "var(--tile)", border: "1px solid var(--border)" }}
               >
-                <span>02 FUERA Digital Marketing (Studio)</span>
+                <span>02 FUERA Digital Marketing (14 Divisions)</span>
                 <ArrowRight size={15} className="text-[#e6002a]" />
               </button>
               <div className="flex flex-wrap gap-4 pt-2 text-xs font-semibold opacity-80">
@@ -419,8 +405,8 @@ export default function App() {
       <FueraBentoShowcase
         theme={theme}
         onToggleTheme={toggleTheme}
-        onNavigateTech={() => navigate("/tech-solutions")}
-        onNavigateMarketing={() => navigate("/digital-marketing")}
+        onNavigateTech={() => openDeptSection("tech")}
+        onNavigateMarketing={() => openDeptSection("marketing")}
         onScrollToSection={scrollTo}
         onStartProject={openEnquiry}
       />
@@ -465,85 +451,6 @@ export default function App() {
                   </button>
                 );
               })}
-            </div>
-          </div>
-
-          {/* Dedicated Interactive Banners for Both Departments */}
-          <div className="grid md:grid-cols-2 gap-4">
-            <div
-              className="rounded-[28px] p-7 bg-gradient-to-br from-[#16070c] via-[#121216] to-[#08080b] text-white border border-[#e6002a]/35 flex flex-col justify-between gap-5 shadow-xl"
-              data-r=""
-            >
-              <div className="space-y-3">
-                <img src={fueraTechLogo} alt="FUERA Tech Solutions" className="h-9 sm:h-11 w-auto object-contain" />
-                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#e6002a] block">
-                  DEPARTMENT 01 // 9 TECHNOLOGY DIVISIONS
-                </span>
-                <h3 className="text-xl sm:text-2xl font-black" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                  Interactive 3D Dragon Tech Showcase
-                </h3>
-                <p className="text-xs sm:text-sm text-white/75 leading-relaxed">
-                  AI &amp; WhatsApp automation, custom ERP/CRM, Android &amp; web software, cloud &amp; cybersecurity, Power BI analytics, industrial IoT, Pinterest systems, and technical training.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => navigate("/tech-solutions")}
-                className="self-start inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#e6002a] hover:bg-[#c90024] text-white text-xs font-bold uppercase tracking-wider cursor-pointer transition-transform hover:scale-[1.03]"
-              >
-                <span>Open 01 Tech Experience</span>
-                <ArrowRight size={14} />
-              </button>
-              <div className="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">
-                {TECH_SPECIALTY_LINKS.map((item) => (
-                  <button
-                    key={item.to}
-                    type="button"
-                    onClick={() => navigate(item.to)}
-                    className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white/10 hover:bg-[#e6002a] text-white/85 hover:text-white transition-colors cursor-pointer"
-                  >
-                    {item.label} →
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div
-              className="rounded-[28px] p-7 bg-gradient-to-br from-[#1b1c14] via-[#141418] to-[#08080b] text-white border border-white/15 flex flex-col justify-between gap-5 shadow-xl"
-              data-r=""
-            >
-              <div className="space-y-3">
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[10px] font-mono font-bold uppercase tracking-widest text-white">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#e6002a]" />
-                  DEPARTMENT 02 // 14 DIGITAL MARKETING DIVISIONS
-                </span>
-                <h3 className="text-xl sm:text-2xl font-black pt-1" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                  Shutter Roll &amp; Creative Growth Studio
-                </h3>
-                <p className="text-xs sm:text-sm text-white/75 leading-relaxed">
-                  Website &amp; E-commerce builds, SEO &amp; Search, Google Business Profile, Social Media, Reels &amp; Video Production, Meta &amp; Google Ads, Influencers, Branding, WhatsApp &amp; Email, Field/Event Marketing, Lead Gen &amp; ORM.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => navigate("/digital-marketing")}
-                className="self-start inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-[#08080b] hover:bg-[#e6002a] hover:text-white text-xs font-bold uppercase tracking-wider cursor-pointer transition-all hover:scale-[1.03]"
-              >
-                <span>Open 02 Studio Experience</span>
-                <ArrowRight size={14} />
-              </button>
-              <div className="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">
-                {MARKETING_SPECIALTY_LINKS.map((item) => (
-                  <button
-                    key={item.to}
-                    type="button"
-                    onClick={() => navigate(item.to)}
-                    className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white/10 hover:bg-[#e6002a] text-white/85 hover:text-white transition-colors cursor-pointer"
-                  >
-                    {item.label} →
-                  </button>
-                ))}
-              </div>
             </div>
           </div>
 
@@ -772,17 +679,17 @@ export default function App() {
             </button>
             <button
               type="button"
-              onClick={() => navigate("/tech-solutions")}
+              onClick={() => openDeptSection("tech")}
               className="px-6 py-3.5 rounded-full border border-[var(--border)] bg-[var(--tile)] hover:border-[#e6002a] text-sm font-bold transition-all cursor-pointer"
             >
-              View 01 Tech 3D
+              01 Tech Solutions
             </button>
             <button
               type="button"
-              onClick={() => navigate("/digital-marketing")}
+              onClick={() => openDeptSection("marketing")}
               className="px-6 py-3.5 rounded-full border border-[var(--border)] bg-[var(--tile)] hover:border-[#e6002a] text-sm font-bold transition-all cursor-pointer"
             >
-              View 02 Studio
+              02 Digital Marketing
             </button>
           </div>
 
@@ -825,10 +732,10 @@ export default function App() {
           </button>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-5 font-medium">
-          <button onClick={() => navigate("/tech-solutions")} className="hover:text-[#e6002a] cursor-pointer">
+          <button onClick={() => openDeptSection("tech")} className="hover:text-[#e6002a] cursor-pointer">
             Tech Solutions
           </button>
-          <button onClick={() => navigate("/digital-marketing")} className="hover:text-[#e6002a] cursor-pointer">
+          <button onClick={() => openDeptSection("marketing")} className="hover:text-[#e6002a] cursor-pointer">
             Digital Marketing
           </button>
           <button onClick={() => navigate("/privacy")} className="hover:text-[#e6002a] cursor-pointer">

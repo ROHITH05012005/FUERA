@@ -191,12 +191,12 @@ export const FueraBentoShowcase: React.FC<FueraBentoShowcaseProps> = ({
             <small>Software · Cloud · BI</small>
           </div>
 
-          {/* Tile D: 02 Digital Marketing Studio */}
+          {/* Tile D: 02 Digital Marketing */}
           <div
             className="bento-tile b-D bento-scene cursor-pointer"
             data-r=""
             onClick={onNavigateMarketing}
-            title="Enter FUERA Digital Marketing Studio"
+            title="View FUERA Digital Marketing"
           >
             <div className="bento-mini">
               <i />
@@ -220,7 +220,7 @@ export const FueraBentoShowcase: React.FC<FueraBentoShowcaseProps> = ({
             </small>
           </div>
 
-          {/* Tile F: 01 FUERA Tech Solutions -> Launches 3D Dragon */}
+          {/* Tile F: 01 FUERA Tech Solutions -> Scrolls cleanly to Tech Section */}
           <button
             type="button"
             onClick={onNavigateTech}
@@ -230,9 +230,9 @@ export const FueraBentoShowcase: React.FC<FueraBentoShowcaseProps> = ({
             <div className="bento-big">
               FUERA Tech
               <br />
-              Solutions 3D
+              Solutions
             </div>
-            <small>Interactive 3D Stage →</small>
+            <small>9 Tech Divisions →</small>
           </button>
 
           {/* Tile G: Core Capabilities & Services */}
@@ -274,14 +274,14 @@ export const FueraBentoShowcase: React.FC<FueraBentoShowcaseProps> = ({
                       onClick={onNavigateTech}
                       className="bento-cta-pill cursor-pointer"
                     >
-                      01 Tech 3D
+                      01 Tech
                     </button>
                     <button
                       type="button"
                       onClick={onNavigateMarketing}
                       className="text-[10px] font-bold tracking-wider uppercase opacity-80 hover:opacity-100 hover:text-[#e6002a] transition-colors cursor-pointer"
                     >
-                      02 Studio →
+                      02 Mktg →
                     </button>
                   </div>
                 </div>
@@ -469,11 +469,11 @@ export const FueraBentoShowcase: React.FC<FueraBentoShowcaseProps> = ({
                   </h4>
                   <button
                     type="button"
-                    onClick={onNavigateTech}
+                    onClick={() => onScrollToSection("departments-services")}
                     className="bento-cta-pill cursor-pointer"
                     style={{ width: 132, height: 28, fontSize: 10 }}
                   >
-                    Enter 01 Tech 3D →
+                    View Services →
                   </button>
                 </div>
                 <div className="bento-blob" />
@@ -488,7 +488,7 @@ export const FueraBentoShowcase: React.FC<FueraBentoShowcaseProps> = ({
               onClick={onNavigateTech}
               className="bento-cta-btn"
             >
-              <span>Launch 01 Tech Solutions (3D Dragon)</span>
+              <span>Explore 01 Tech Solutions</span>
               <ArrowRight size={15} />
             </button>
             <button
@@ -496,7 +496,7 @@ export const FueraBentoShowcase: React.FC<FueraBentoShowcaseProps> = ({
               onClick={onNavigateMarketing}
               className="px-6 py-3.5 rounded-full border border-[var(--border)] bg-[var(--tile)] hover:border-[#e6002a] text-sm font-bold transition-all cursor-pointer inline-flex items-center gap-2"
             >
-              <span>Explore 02 Digital Marketing Studio</span>
+              <span>Explore 02 Digital Marketing</span>
               <ArrowRight size={15} className="text-[#e6002a]" />
             </button>
           </div>
