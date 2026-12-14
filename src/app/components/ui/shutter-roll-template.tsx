@@ -6,10 +6,11 @@
 // through four film looks, then a torn sheet of night pulls up the party albums.
 // One file: fonts are embedded subsets, pictures come from the deployed catalogue.
 import React, { useEffect, useRef, useState } from "react"
+import fueraBrandLogo from "@/imports/fuera-brand-logo.png"
 
 const BASE = "https://kedhar-components.pages.dev/shutter-roll-template/"
 const img = (k: string) => BASE + k + ".webp"
-const EMAIL = "fuera.solutions.23@gmail.com"
+const EMAIL = "contact@fuera.in.net"
 
 export type ShutterRollTemplateProps = {
   /** Height of one pinned screen. Must be a definite length: no percentages. */
@@ -17,6 +18,8 @@ export type ShutterRollTemplateProps = {
   /** Show the winding counter before the page opens. */
   preloader?: boolean
   className?: string
+  /** Opens FUERA project enquiry modal cleanly from CTAs. */
+  onStartCampaign?: (scope?: string) => void
 }
 
 // Prints on the table: centre x/y in % of the stage, width in units of --u (1% of the larger side), tilt.
@@ -42,12 +45,12 @@ const PROPS = [
   { k: "can-2", x: 75.6, y: 36.6, w: 4.8, r: 18, d: 0.7 },
 ]
 
-// The four film looks the phone flips through.
+// The four FUERA Digital Marketing growth engines showcased through the interactive viewport.
 const STOCKS = [
-  { a: "GOLDEN", b: "200", pic: "friends", alt: "Four friends laughing under a blue sky", note: "Warm cinematic lifestyle & brand storytelling.", bg: "radial-gradient(120% 90% at 18% 30%,#5b5c3c 0%,#45462d 45%,#2c2d1e 100%)", ink: "#ece8dc", nav: "dark", look: "sepia(.18) saturate(1.25) contrast(1.05) brightness(1.03)" },
-  { a: "CHROME", b: "400", pic: "snap-3", alt: "Two friends hugging on a sunny street", note: "Sleek, razor-sharp corporate visual identity.", bg: "radial-gradient(120% 90% at 30% 35%,#a29f9c 0%,#8b8886 50%,#6c6a69 100%)", ink: "#f3f1ec", nav: "dark", look: "saturate(.85) hue-rotate(-12deg) contrast(1.15) brightness(1.04)" },
-  { a: "INSTANT", b: "600", pic: "snap-8", alt: "Friends leaning out of a car window", note: "Raw behind-the-scenes authenticity & influencer trust.", bg: "radial-gradient(120% 90% at 40% 30%,#f4f3f0 0%,#e6e5e1 55%,#d3d2cd 100%)", ink: "#33342a", nav: "light", look: "saturate(.7) contrast(.86) brightness(1.12) sepia(.12)" },
-  { a: "SINGLE", b: "USE", pic: "party-1", alt: "Two friends in bucket hats shouting in a flash selfie", note: "High-voltage viral Reels & rapid-fire hook campaigns.", bg: "radial-gradient(120% 90% at 22% 30%,#707057 0%,#5f5e46 50%,#47463a 100%)", ink: "#ece8dc", nav: "dark", look: "saturate(1.35) contrast(1.22) brightness(.98)" },
+  { a: "GOOGLE", b: "SEO", pic: "friends", alt: "FUERA Google SEO & Local Search Growth", note: "Top-3 Google positions, technical SEO & Koramangala/Pan-India local maps dominance (+200% organic traffic).", bg: "radial-gradient(120% 90% at 18% 30%,#5b5c3c 0%,#45462d 45%,#2c2d1e 100%)", ink: "#ece8dc", nav: "dark", look: "sepia(.18) saturate(1.25) contrast(1.05) brightness(1.03)" },
+  { a: "META", b: "ADS", pic: "snap-3", alt: "FUERA Performance Marketing & Paid Media", note: "High-ROAS Meta & Google Ad funnels engineered for 40%+ lower Cost Per Lead and transparent attribution.", bg: "radial-gradient(120% 90% at 30% 35%,#a29f9c 0%,#8b8886 50%,#6c6a69 100%)", ink: "#f3f1ec", nav: "dark", look: "saturate(.85) hue-rotate(-12deg) contrast(1.15) brightness(1.04)" },
+  { a: "VIRAL", b: "REELS", pic: "snap-8", alt: "FUERA Short-Form Video & Content Production", note: "Studio-grade short-form Reels & storytelling driving 5× Instagram engagement growth.", bg: "radial-gradient(120% 90% at 40% 30%,#f4f3f0 0%,#e6e5e1 55%,#d3d2cd 100%)", ink: "#33342a", nav: "light", look: "saturate(.7) contrast(.86) brightness(1.12) sepia(.12)" },
+  { a: "BRAND", b: "SYSTEM", pic: "party-1", alt: "FUERA Brand Identity & Growth Strategy", note: "Complete brand guidelines, Review Scanner workflows, and full-funnel conversion systems.", bg: "radial-gradient(120% 90% at 22% 30%,#707057 0%,#5f5e46 50%,#47463a 100%)", ink: "#ece8dc", nav: "dark", look: "saturate(1.35) contrast(1.22) brightness(.98)" },
 ]
 
 // 5 x 6 dot-matrix digits for the winding counter
@@ -146,7 +149,7 @@ function CameraScreen({ stock, photoRef }: { stock: number; photoRef?: React.Ref
   return (
     <div className="sr-screen">
       <div className="sr-bar">
-        <span className="sr-chip">&#9638; Roll 01</span>
+        <span className="sr-chip">&#9679; FUERA Studio</span>
         <span className="sr-icons"><i /><i /><i /></span>
       </div>
       <div className="sr-shot" ref={photoRef}>
@@ -157,9 +160,9 @@ function CameraScreen({ stock, photoRef }: { stock: number; photoRef?: React.Ref
         </div>
         <span key={"blink" + stock} className={stock > 0 ? "sr-blink sr-go" : "sr-blink"} />
         <span className="sr-shot-btn" />
-        <div className="sr-shot-chips"><span>&#9889; Auto</span><span>1&#215;</span><span>&#9719; 36</span></div>
+        <div className="sr-shot-chips"><span>SEO + Ads</span><span>3&#215; ROI</span><span>Live</span></div>
       </div>
-      <div className="sr-meta"><span>{s.a + " " + s.b}</span><span>Loaded</span></div>
+      <div className="sr-meta"><span>{s.a + " " + s.b}</span><span>Active</span></div>
       <div className="sr-controls">
         <span className="sr-thumb"><img key={stock} src={img(stock > 0 ? STOCKS[stock - 1].pic : "snap-5")} alt="" draggable={false} style={{ filter: stock > 0 ? STOCKS[stock - 1].look : undefined }} /></span>
         <span className="sr-shutter" />
@@ -169,7 +172,7 @@ function CameraScreen({ stock, photoRef }: { stock: number; photoRef?: React.Ref
   )
 }
 
-export default function ShutterRollTemplate({ height = "100svh", preloader = true, className = "" }: ShutterRollTemplateProps) {
+export default function ShutterRollTemplate({ height = "100svh", preloader = true, className = "", onStartCampaign }: ShutterRollTemplateProps) {
   const root = useRef(null as HTMLDivElement | null)
   const reel = useRef(null as HTMLDivElement | null)
   const stage = useRef(null as HTMLDivElement | null)
@@ -363,20 +366,33 @@ export default function ShutterRollTemplate({ height = "100svh", preloader = tru
         <div className="sr-loader" role="status" aria-label="Loading">
           <div className="sr-loader-in">
             <Matrix value={count} />
-            <p className="sr-loader-label">Loading the roll</p>
+            <p className="sr-loader-label">FUERA Digital Marketing</p>
           </div>
         </div>
       )}
 
       <header className="sr-nav">
-        <a className="sr-logo" href="/" aria-label="FUERA, return to home" style={{ background: "#E6002A", color: "#FFFFFF", fontWeight: 900, letterSpacing: "0.06em", borderRadius: "10px" }}>FUERA</a>
+        <a href="/" aria-label="FUERA, return to home" style={{ marginRight: "auto", pointerEvents: "auto" }}>
+          <img src={fueraBrandLogo} alt="FUERA" style={{ height: "32px", width: "auto", objectFit: "contain", filter: "drop-shadow(0 4px 12px rgba(0,0,0,0.6))" }} />
+        </a>
         <nav className="sr-links" aria-label="Sections">
           <a href="/">← FUERA Home</a>
-          <a href="#sr-films">Reel Looks</a>
-          <a href="#sr-albums">Viral Campaigns</a>
-          <a href="#sr-roll">Strategy</a>
+          <a href="#sr-films">Growth Engines</a>
+          <a href="#sr-albums">Verified Proof</a>
+          <a href="#sr-roll">Deploy Strategy</a>
         </nav>
-        <a className="sr-say" href={"mailto:" + EMAIL} style={{ background: "#E6002A", color: "#FFFFFF" }}>Start Campaign</a>
+        {onStartCampaign ? (
+          <button
+            type="button"
+            className="sr-say"
+            onClick={() => onStartCampaign("Department 02 — FUERA Digital Marketing")}
+            style={{ background: "#E6002A", color: "#FFFFFF", pointerEvents: "auto" }}
+          >
+            Start Campaign
+          </button>
+        ) : (
+          <a className="sr-say" href={"mailto:" + EMAIL} style={{ background: "#E6002A", color: "#FFFFFF" }}>Start Campaign</a>
+        )}
       </header>
 
       {/* the pinned reel: table, dive, photo, phone, films */}
@@ -418,8 +434,12 @@ export default function ShutterRollTemplate({ height = "100svh", preloader = tru
             </h1>
           </div>
           <div ref={card} className="sr-card-wrap"><div className="sr-card">
-            <p>FUERA Digital Marketing creates cinematic short-form Reels, viral campaigns, and performance ad engines that command attention. We transform brand stories into high-converting audience growth.</p>
-            <a className="sr-btn" href={"mailto:" + EMAIL} style={{ background: "#E6002A", color: "#FFFFFF" }}>Launch a Campaign</a>
+            <p>FUERA Digital Marketing engineers high-ROAS Meta &amp; Google Ads, Top-3 SEO rankings, Review Scanner workflows, and short-form Reels that convert attention into predictable growth.</p>
+            {onStartCampaign ? (
+              <button type="button" className="sr-btn" onClick={() => onStartCampaign("Department 02 — FUERA Digital Marketing")} style={{ background: "#E6002A", color: "#FFFFFF" }}>Launch a Campaign</button>
+            ) : (
+              <a className="sr-btn" href={"mailto:" + EMAIL} style={{ background: "#E6002A", color: "#FFFFFF" }}>Launch a Campaign</a>
+            )}
           </div></div>
 
           <div ref={flash} className="sr-flash" />
@@ -442,9 +462,9 @@ export default function ShutterRollTemplate({ height = "100svh", preloader = tru
               <CameraScreen stock={stock} photoRef={shot} />
             </div>
             <div className="sr-picker">
-              <button type="button" aria-label="Previous film" onClick={() => jump(-1)}>&#8249;</button>
-              <span><b>Film</b> {cur.a.charAt(0) + cur.a.slice(1).toLowerCase() + " " + cur.b.charAt(0) + cur.b.slice(1).toLowerCase()}</span>
-              <button type="button" aria-label="Next film" onClick={() => jump(1)}>&#8250;</button>
+              <button type="button" aria-label="Previous pillar" onClick={() => jump(-1)}>&#8249;</button>
+              <span><b>Engine</b> {cur.a + " " + cur.b}</span>
+              <button type="button" aria-label="Next pillar" onClick={() => jump(1)}>&#8250;</button>
             </div>
           </div>
         </div>
@@ -459,14 +479,18 @@ export default function ShutterRollTemplate({ height = "100svh", preloader = tru
 
         <div className="sr-block sr-one" style={{ minHeight: height }}>
           <div className="sr-copy">
-            <h2 className="sr-big" data-scrub="" aria-label="One reel. Massive reach.">
-              <span>ONE REEL.</span>
-              <span>MASSIVE REACH.</span>
+            <h2 className="sr-big" data-scrub="" aria-label="One campaign. Three-x revenue.">
+              <span>ONE CAMPAIGN.</span>
+              <span>3&#215; REVENUE.</span>
             </h2>
-            <p className="sr-para" data-reveal="">FUERA Digital Marketing engineers content ecosystems built for algorithmic discovery and social virality. From high-retention short-form video production to targeted Meta and Google performance funnels, we turn passive scrollers into passionate brand advocates.</p>
+            <p className="sr-para" data-reveal="">FUERA Digital Marketing turns attention into measurable pipeline — proven across ZuddhaHerbs (&#8377;50L+ D2C revenue impact), BuildRight Real Estate (&#8377;2Cr+ qualified leads at &#8722;40% CPL), and EduTech Solutions (3&#215; enrolments &amp; 2K &#8594; 11K organic growth).</p>
             <div className="sr-cta" data-reveal="">
-              <span>Built for D2C Brands, Real Estate &amp; Fast-Growing Ventures</span>
-              <a className="sr-btn sr-btn-sm" href={"mailto:" + EMAIL} style={{ background: "#E6002A", color: "#FFFFFF" }}>Get in Touch</a>
+              <span>Built for D2C, Real Estate, Healthcare &amp; Pan-India Brands</span>
+              {onStartCampaign ? (
+                <button type="button" className="sr-btn sr-btn-sm" onClick={() => onStartCampaign("Department 02 — FUERA Digital Marketing")} style={{ background: "#E6002A", color: "#FFFFFF" }}>Get in Touch</button>
+              ) : (
+                <a className="sr-btn sr-btn-sm" href={"mailto:" + EMAIL} style={{ background: "#E6002A", color: "#FFFFFF" }}>Get in Touch</a>
+              )}
             </div>
           </div>
           <div className="sr-cluster">
@@ -475,19 +499,25 @@ export default function ShutterRollTemplate({ height = "100svh", preloader = tru
               <div className="sr-code-grid">
                 {CODE.map((c, i) => <i key={i} className={c.on ? "sr-c-on" : ""} style={{ transitionDelay: c.delay + "ms" }} />)}
               </div>
-              <span className="sr-stamp">ROLL 2611</span>
+              <span className="sr-stamp">FUERA 2026</span>
             </div>
             <div data-float="0.45" className="sr-pc sr-pc2" data-reveal=""><Print k="party-4" frame="sr-cream" /></div>
             <div data-float="0.3" className="sr-mini" data-reveal="">
               <div className="sr-album">
-                <img src={img("party-6")} alt="A crowd cheering under string lights" draggable={false} loading="lazy" />
+                <img src={img("party-6")} alt="FUERA Digital Campaign Production" draggable={false} loading="lazy" />
                 <div className="sr-album-body">
-                  <b>Roll 01</b>
-                  <small>36 shots &#183; 14 friends</small>
+                  <b>FUERA Growth</b>
+                  <small>SEO &#183; Meta Ads &#183; Reels</small>
                   <div className="sr-album-row">
                     <img src={img("party-2")} alt="" loading="lazy" /><img src={img("party-5")} alt="" loading="lazy" /><img src={img("party-3")} alt="" loading="lazy" />
                   </div>
-                  <span className="sr-album-btn">Open roll</span>
+                  <button
+                    type="button"
+                    className="sr-album-btn"
+                    onClick={() => onStartCampaign?.("Performance Growth Systems")}
+                  >
+                    Launch Sprint
+                  </button>
                 </div>
               </div>
             </div>
@@ -504,16 +534,22 @@ export default function ShutterRollTemplate({ height = "100svh", preloader = tru
           </div>
           <div className="sr-form-phone" data-reveal="">
             <div className="sr-form">
-              <div className="sr-form-top"><span>&#8249;</span><small>Step 1 of 3</small><span /></div>
+              <div className="sr-form-top"><span>&#8249;</span><small>FUERA Growth Brief</small><span /></div>
               <div className="sr-progress"><i /></div>
-              <b>What's your campaign goal?</b>
-              <div className="sr-field">Viral Reels + Performance Ads</div>
-              <div className="sr-field sr-dim">Target: Bangalore &amp; Pan-India</div>
-              <div className="sr-row"><span>Timeline</span><em>7-Day Sprint</em><u>Verified</u></div>
-              <div className="sr-row"><span>Channel</span><em>Meta + YouTube + SEO</em><u>Active</u></div>
-              <small className="sr-label">Creative Roll</small>
+              <b>What&apos;s your campaign goal?</b>
+              <div className="sr-field">Google SEO + Meta Ads + Viral Reels</div>
+              <div className="sr-field sr-dim">Koramangala 5th Block, Bangalore HQ</div>
+              <div className="sr-row"><span>Timeline</span><em>7-Day Launch Sprint</em><u>In-House</u></div>
+              <div className="sr-row"><span>Benchmark</span><em>420% Ad ROI &#183; +180% Reach</em><u>Verified</u></div>
+              <small className="sr-label">Creative Channels</small>
               <div className="sr-covers"><img src={img("party-5")} alt="" loading="lazy" /><img src={img("party-2")} alt="" loading="lazy" /><img src={img("party-6")} alt="" loading="lazy" /></div>
-              <span className="sr-next">Launch Brief</span>
+              <button
+                type="button"
+                className="sr-next"
+                onClick={() => onStartCampaign?.("Department 02 — FUERA Digital Marketing")}
+              >
+                Start Campaign Brief
+              </button>
             </div>
           </div>
           <div className="sr-stack" aria-hidden="true">

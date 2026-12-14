@@ -148,12 +148,12 @@ export const FueraBentoShowcase: React.FC<FueraBentoShowcaseProps> = ({
       {/* ── SECTION 1: 7-COLUMN INTERACTIVE FUERA BENTO PRESENTATION GRID ── */}
       <section id="bento-stage" data-bento-sec="1" className="bento-sec pt-4">
         <div ref={gridRef} className="bento-grid">
-          {/* Tile A: 50+ Verified Brands */}
+          {/* Tile A: 50+ Verified Partner Brands */}
           <div
             className="bento-tile b-A cursor-pointer"
             data-r=""
             onClick={() => onScrollToSection("case-studies")}
-            title="View Verified Partner Results"
+            title="View Verified Partner Brands"
           >
             <div className="bento-orb">
               <span data-count="50" data-dec="0">
@@ -164,17 +164,17 @@ export const FueraBentoShowcase: React.FC<FueraBentoShowcaseProps> = ({
             <small>Partner brands</small>
           </div>
 
-          {/* Tile B: Design Tokens */}
+          {/* Tile B: Two Unified Divisions & Palette */}
           <div className="bento-tile b-B bento-dark-tile" data-r="">
             <div className="bento-tok">
               <i style={{ "--c": "#e6002a" } as React.CSSProperties} />
-              <i style={{ "--c": "#bf5af2" } as React.CSSProperties} />
-              <i style={{ "--c": "#0a84ff" } as React.CSSProperties} />
-              <i style={{ "--c": "#ff9f0a" } as React.CSSProperties} />
-              <i style={{ "--c": "#30d158" } as React.CSSProperties} />
+              <i style={{ "--c": "#c90024" } as React.CSSProperties} />
               <i style={{ "--c": "#f5f5f7" } as React.CSSProperties} />
+              <i style={{ "--c": "#700014" } as React.CSSProperties} />
+              <i style={{ "--c": "#24242c" } as React.CSSProperties} />
+              <i style={{ "--c": "#0a84ff" } as React.CSSProperties} />
             </div>
-            <small>Design systems</small>
+            <small>01 Tech · 02 Marketing</small>
           </div>
 
           {/* Tile C: Custom Engineering */}
@@ -184,25 +184,25 @@ export const FueraBentoShowcase: React.FC<FueraBentoShowcaseProps> = ({
             onClick={() => onScrollToSection("departments-services")}
           >
             <div className="bento-big">
-              Custom
+              Web &amp;
               <br />
-              Code
+              Apps
             </div>
             <small>React · Next.js</small>
           </div>
 
-          {/* Tile D: Interactive UI/UX Scene */}
+          {/* Tile D: 02 Digital Marketing Studio */}
           <div
             className="bento-tile b-D bento-scene cursor-pointer"
             data-r=""
             onClick={onNavigateMarketing}
-            title="Enter 02 Digital Marketing Studio"
+            title="Enter FUERA Digital Marketing Studio"
           >
             <div className="bento-mini">
               <i />
               <i />
             </div>
-            <small>Creative studio</small>
+            <small>02 Digital Mktg</small>
           </div>
 
           {/* Tile E: 12+ Cities Reach */}
@@ -212,10 +212,15 @@ export const FueraBentoShowcase: React.FC<FueraBentoShowcaseProps> = ({
               <i />
               <i />
             </div>
-            <small>12+ cities India</small>
+            <small>
+              <b data-count="12" data-dec="0">
+                12
+              </b>
+              + cities India
+            </small>
           </div>
 
-          {/* Tile F: 60 fps WebGL Motion -> Launches 3D Dragon */}
+          {/* Tile F: 01 FUERA Tech Solutions -> Launches 3D Dragon */}
           <button
             type="button"
             onClick={onNavigateTech}
@@ -223,23 +228,27 @@ export const FueraBentoShowcase: React.FC<FueraBentoShowcaseProps> = ({
             data-r=""
           >
             <div className="bento-big">
-              Interactive
+              FUERA Tech
               <br />
-              60 fps WebGL 3D
+              Solutions 3D
             </div>
-            <small>Launch 01 Tech Dragon →</small>
+            <small>Interactive 3D Stage →</small>
           </button>
 
-          {/* Tile G: Responsive Screens */}
-          <div className="bento-tile b-G" data-r="">
+          {/* Tile G: Core Capabilities & Services */}
+          <div
+            className="bento-tile b-G cursor-pointer"
+            data-r=""
+            onClick={() => onScrollToSection("departments-services")}
+          >
             <div className="bento-devs">
               <div className="bento-d1" />
               <div className="bento-d2" />
             </div>
-            <small>Responsive 320–2560 px</small>
+            <small>9 Tech &amp; Growth Services · Bangalore HQ</small>
           </div>
 
-          {/* Tile M (Centerpiece 3×2): Interactive 3D-Tilt Hardware Duo & Dual Department CTAs */}
+          {/* Tile M (Centerpiece 3×2): Interactive 3D-Tilt FUERA Showcase Duo */}
           <div className="bento-tile b-M bento-hero-tile" data-r="">
             <div className="bento-duo">
               <div className="bento-brow bento-tilt">
@@ -250,9 +259,9 @@ export const FueraBentoShowcase: React.FC<FueraBentoShowcaseProps> = ({
                 </div>
                 <div className="bento-site">
                   <h4>
-                    Build the Future
+                    Growth Powered
                     <br />
-                    of Your Business.
+                    by Strategy.
                   </h4>
                   <div className="bento-site-row">
                     <i />
@@ -282,7 +291,7 @@ export const FueraBentoShowcase: React.FC<FueraBentoShowcaseProps> = ({
 
             <div className="flex flex-col items-center gap-2">
               <div className="text-[15px] sm:text-[16px] font-bold tracking-tight">
-                Two Departments · One Unified Standard
+                Two Branches · One FUERA
               </div>
               <div className="flex flex-wrap items-center justify-center gap-2">
                 <button
@@ -305,24 +314,25 @@ export const FueraBentoShowcase: React.FC<FueraBentoShowcaseProps> = ({
             </div>
           </div>
 
-          {/* Tile R1: LCP Speed Chip */}
+          {/* Tile R1: Verified Speed SLA Chip */}
           <div className="bento-tile b-R1" data-r="">
             <div className="bento-chip">
               <div>
-                LCP
+                SPEED
                 <br />
                 <span>
-                  <b data-count="1.2" data-dec="1">
-                    1.2
-                  </b>{" "}
+                  &lt;
+                  <b data-count="1.5" data-dec="1">
+                    1.5
+                  </b>
                   s
                 </span>
               </div>
             </div>
-            <small>Sub-second speed</small>
+            <small>Verified load SLA</small>
           </div>
 
-          {/* Tile R2: 100% In-House Battery Meter */}
+          {/* Tile R2: 100% In-House Execution Meter */}
           <div className="bento-tile b-R2" data-r="">
             <div className="bento-bat" />
             <small>
@@ -334,14 +344,14 @@ export const FueraBentoShowcase: React.FC<FueraBentoShowcaseProps> = ({
             </small>
           </div>
 
-          {/* Tile H: 3× Lead Velocity */}
+          {/* Tile H: Verified 3× Average Growth Impact */}
           <div className="bento-tile b-H" data-r="">
             <div className="bento-thin" />
             <small>
               <b data-count="3" data-dec="0">
                 3
               </b>
-              × Inbound Lead Velocity
+              × Average Growth Impact
             </small>
           </div>
 
@@ -356,27 +366,38 @@ export const FueraBentoShowcase: React.FC<FueraBentoShowcaseProps> = ({
               <br />
               Growth
             </div>
-            <small>Full-spectrum synergy</small>
+            <small>Synergy matrix</small>
           </div>
 
-          {/* Tile V: Multi-platform Reach */}
-          <div className="bento-tile b-V" data-r="">
+          {/* Tile V: Full-Funnel Channels */}
+          <div
+            className="bento-tile b-V cursor-pointer"
+            data-r=""
+            onClick={() => onScrollToSection("departments-services")}
+          >
             <div className="bento-three">
               <i className="b-l" />
               <i className="b-tb" />
               <i className="b-p" />
             </div>
-            <small>Web · Meta · Google Ads</small>
+            <small>SEO · Meta Ads · Web Apps</small>
           </div>
 
-          {/* Tile T: Accessibility */}
-          <div className="bento-tile b-T bento-ti" data-r="">
+          {/* Tile T: Verified RetailX Return */}
+          <div
+            className="bento-tile b-T bento-ti cursor-pointer"
+            data-r=""
+            onClick={() => onScrollToSection("case-studies")}
+          >
             <div className="bento-big">
-              WCAG
+              <span data-count="420" data-dec="0">
+                420
+              </span>
+              %
               <br />
-              AA
+              ROI
             </div>
-            <small>Accessible craft</small>
+            <small>RetailX verified</small>
           </div>
 
           {/* Tile L: Interactive Light & Dark Theme Switcher Tile */}
@@ -397,7 +418,7 @@ export const FueraBentoShowcase: React.FC<FueraBentoShowcaseProps> = ({
             </small>
           </button>
 
-          {/* Tile K: Crimson Interactive Action */}
+          {/* Tile K: 24h Consultation CTA */}
           <button
             type="button"
             onClick={() => onStartProject("Both Departments (Full Spectrum Integration)")}
@@ -407,7 +428,7 @@ export const FueraBentoShowcase: React.FC<FueraBentoShowcaseProps> = ({
             <div className="bento-big">
               Start
               <br />
-              Scope
+              Project
             </div>
             <small>24h Bangalore SLA</small>
           </button>
@@ -415,7 +436,7 @@ export const FueraBentoShowcase: React.FC<FueraBentoShowcaseProps> = ({
           {/* Tile O: Technical SEO Code */}
           <div className="bento-tile b-O" data-r="">
             <div className="bento-code">
-              &lt;title&gt;
+              JSON-LD
               <br />
               &lt;meta&gt;
             </div>
@@ -424,15 +445,15 @@ export const FueraBentoShowcase: React.FC<FueraBentoShowcaseProps> = ({
         </div>
       </section>
 
-      {/* ── SECTION 2: PARALLAX HARDWARE RIG & PRODUCT-GRADE SHOWCASE ── */}
+      {/* ── SECTION 2: PARALLAX FUERA SHOWCASE STAGE ── */}
       <section id="showcase-stage" data-bento-sec="2" className="bento-sec">
         <div className="bento-show" data-r="">
           <span className="text-[11px] font-mono font-bold tracking-[0.26em] text-[#e6002a] uppercase">
-            TWO BRANCHES · ONE FUERA
+            GROWTH POWERED BY STRATEGY · BANGALORE HQ
           </span>
-          <h2>Websites &amp; growth engines that feel like products.</h2>
+          <h2>Technology &amp; Marketing Engineered Under One Roof.</h2>
           <p className="bento-show-sub">
-            From custom React/Next.js software platforms and interactive 3D showcases to Top-3 SEO and high-ROAS campaigns — built in Bangalore without outsourcing.
+            FUERA Tech Solutions builds custom React/Next.js software and sub-second platforms, while FUERA Digital Marketing scales demand via Google SEO, Meta Ads, Branding, and Reels.
           </p>
 
           <div ref={rigRef} className="bento-rig">
@@ -440,9 +461,9 @@ export const FueraBentoShowcase: React.FC<FueraBentoShowcaseProps> = ({
               <div className="bento-lap-site">
                 <div className="space-y-3">
                   <h4>
-                    Design.
+                    Build.
                     <br />
-                    Engineer.
+                    Rank.
                     <br />
                     Scale.
                   </h4>
@@ -450,9 +471,9 @@ export const FueraBentoShowcase: React.FC<FueraBentoShowcaseProps> = ({
                     type="button"
                     onClick={onNavigateTech}
                     className="bento-cta-pill cursor-pointer"
-                    style={{ width: 126, height: 28, fontSize: 10 }}
+                    style={{ width: 132, height: 28, fontSize: 10 }}
                   >
-                    Enter 3D Stage →
+                    Enter 01 Tech 3D →
                   </button>
                 </div>
                 <div className="bento-blob" />
@@ -475,7 +496,7 @@ export const FueraBentoShowcase: React.FC<FueraBentoShowcaseProps> = ({
               onClick={onNavigateMarketing}
               className="px-6 py-3.5 rounded-full border border-[var(--border)] bg-[var(--tile)] hover:border-[#e6002a] text-sm font-bold transition-all cursor-pointer inline-flex items-center gap-2"
             >
-              <span>Explore 02 Digital Marketing (Shutter Roll)</span>
+              <span>Explore 02 Digital Marketing Studio</span>
               <ArrowRight size={15} className="text-[#e6002a]" />
             </button>
           </div>

@@ -12,6 +12,19 @@ import founderImg from "@/imports/founder.png";
 import cofounderImg from "@/imports/cofounder.png";
 import manyaImg from "@/imports/manya.png";
 
+export const FUERA_CONTACT = {
+  tagline: "Growth Powered by Strategy.",
+  subBrand: "Build the Future of Your Business.",
+  hqShort: "Koramangala 5th Block, Bangalore",
+  hqFull: "#1, Mahayogi Vemana Road, 3rd & 5th Block, Koramangala, Bengaluru 560034 / 560068",
+  primaryPhone: "+91 94496 58382",
+  secondaryPhone: "+91 78999 45862",
+  primaryEmail: "contact@fuera.in.net",
+  secondaryEmail: "fuera.solutions.23@gmail.com",
+  instagramHandle: "@fuera.official.23",
+  instagramUrl: "https://instagram.com/fuera.official.23",
+};
+
 export const STATS = [
   { val: "50+", label: "Verified Partner Brands", sub: "Startups & Enterprises" },
   { val: "3×", label: "Average Growth Impact", sub: "Measurable Lead Velocity" },
@@ -33,6 +46,7 @@ export const TECH_SERVICES = [
     ],
     metric: "<1.5s Load Speed",
     scope: "Website Development",
+    slug: "/services/website-development",
     icon: Code,
   },
   {
@@ -91,11 +105,12 @@ export const MARKETING_SERVICES = [
     features: [
       "High-intent keyword mapping & search clustering",
       "Technical crawlability & mobile indexation audits",
-      "Google Business Profile local map pack dominance",
+      "Google Business Profile & Review Scanner systems",
       "Authority content architecture & link equity",
     ],
     metric: "Top 3 Google Rankings",
     scope: "Department 02 — FUERA Digital Marketing",
+    slug: "/services/google-seo",
     icon: Search,
   },
   {
@@ -111,6 +126,7 @@ export const MARKETING_SERVICES = [
     ],
     metric: "40%+ Lower Cost Per Lead",
     scope: "Performance Growth Systems",
+    slug: "/services/performance-marketing",
     icon: Megaphone,
   },
   {
@@ -126,6 +142,7 @@ export const MARKETING_SERVICES = [
     ],
     metric: "Unified Digital Presence",
     scope: "Brand Identity & Experience Design",
+    slug: "/services/branding",
     icon: Palette,
   },
   {
@@ -141,8 +158,16 @@ export const MARKETING_SERVICES = [
     ],
     metric: "5× Instagram Engagement Lift",
     scope: "Department 02 — FUERA Digital Marketing",
+    slug: "/services/content-creation",
     icon: Eye,
   },
+];
+
+export const MARKETING_SPECIALTY_LINKS = [
+  { label: "Meta Ads", to: "/services/meta-ads" },
+  { label: "Google Ads", to: "/services/google-ads" },
+  { label: "Social Media SMM", to: "/services/social-media-marketing" },
+  { label: "Review Scanner", to: "/services/review-scanner" },
 ];
 
 export const ALL_CASE_STUDIES = [

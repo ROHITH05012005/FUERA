@@ -25,8 +25,10 @@ import EnquiryModal from "./components/ui/EnquiryModal";
 import { FueraBentoShowcase } from "./components/bento/FueraBentoShowcase";
 import "./components/bento/bento.css";
 import {
+  FUERA_CONTACT,
   TECH_SERVICES,
   MARKETING_SERVICES,
+  MARKETING_SPECIALTY_LINKS,
   ALL_CASE_STUDIES,
   LEADERSHIP,
   TESTIMONIALS,
@@ -332,7 +334,7 @@ export default function App() {
 
         <div className="space-y-3 max-w-3xl mx-auto">
           <p className="text-[11px] font-mono font-bold tracking-[0.26em] text-[#e6002a] uppercase">
-            DEPARTMENT 01 TECH SOLUTIONS · DEPARTMENT 02 DIGITAL MARKETING
+            {FUERA_CONTACT.tagline} · DEPARTMENT 01 &amp; 02
           </p>
           <h1
             className="text-3xl sm:text-5xl md:text-[56px] font-black tracking-tight leading-[1.04]"
@@ -341,7 +343,7 @@ export default function App() {
             Build the <span className="text-[#e6002a]">Future</span> of Your Business.
           </h1>
           <p className="text-sm sm:text-base max-w-2xl mx-auto" style={{ color: "var(--mute)" }}>
-            Engineering sub-second web applications, 3D software experiences, and full-funnel Google &amp; Meta growth engines from Koramangala, Bangalore.
+            FUERA Tech Solutions &amp; FUERA Digital Marketing — engineering sub-second software systems and full-funnel Google SEO, Meta Ads, and creative growth from Koramangala, Bengaluru.
           </p>
         </div>
       </section>
@@ -451,6 +453,18 @@ export default function App() {
                 <span>Open 02 Studio Experience</span>
                 <ArrowRight size={14} />
               </button>
+              <div className="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">
+                {MARKETING_SPECIALTY_LINKS.map((item) => (
+                  <button
+                    key={item.to}
+                    type="button"
+                    onClick={() => navigate(item.to)}
+                    className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white/10 hover:bg-[#e6002a] text-white/85 hover:text-white transition-colors cursor-pointer"
+                  >
+                    {item.label} →
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -496,15 +510,29 @@ export default function App() {
                     </ul>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => openEnquiry(srv.scope)}
-                    className="w-full pt-3 border-t flex items-center justify-between text-xs font-bold text-[#e6002a] hover:opacity-80 cursor-pointer"
+                  <div
+                    className="w-full pt-3 border-t flex items-center justify-between gap-2"
                     style={{ borderColor: "var(--border)" }}
                   >
-                    <span>Request Scope</span>
-                    <ArrowRight size={13} />
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => openEnquiry(srv.scope)}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#e6002a] hover:opacity-80 cursor-pointer"
+                    >
+                      <span>Request Scope</span>
+                      <ArrowRight size={13} />
+                    </button>
+                    {"slug" in srv && srv.slug && (
+                      <button
+                        type="button"
+                        onClick={() => navigate(srv.slug!)}
+                        className="text-[10px] font-mono font-semibold hover:text-[#e6002a] cursor-pointer"
+                        style={{ color: "var(--mute)" }}
+                      >
+                        Details →
+                      </button>
+                    )}
+                  </div>
                 </div>
               );
             })}
@@ -716,29 +744,29 @@ export default function App() {
           </div>
 
           <div
-            className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-8 mt-4 w-full max-w-4xl border-t text-xs font-mono"
+            className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-8 mt-4 w-full max-w-5xl border-t text-xs font-mono"
             style={{ borderColor: "var(--border)", color: "var(--mute)" }}
           >
             <div className="flex items-center justify-center gap-1.5">
               <MapPin size={14} className="text-[#e6002a] shrink-0" />
-              <span>Koramangala 5th Block, Bangalore</span>
+              <span>{FUERA_CONTACT.hqShort}</span>
             </div>
             <a href="tel:+919449658382" className="flex items-center justify-center gap-1.5 hover:text-[#e6002a]">
               <Phone size={14} className="text-[#e6002a] shrink-0" />
-              <span>+91 94496 58382</span>
+              <span>+91 94496 58382 / 78999 45862</span>
             </a>
-            <a href="mailto:fuera.solutions.23@gmail.com" className="flex items-center justify-center gap-1.5 hover:text-[#e6002a]">
+            <a href={`mailto:${FUERA_CONTACT.primaryEmail}`} className="flex items-center justify-center gap-1.5 hover:text-[#e6002a]">
               <Mail size={14} className="text-[#e6002a] shrink-0" />
-              <span>fuera.solutions.23@gmail.com</span>
+              <span>{FUERA_CONTACT.primaryEmail}</span>
             </a>
             <a
-              href="https://instagram.com/fuera.official.23"
+              href={FUERA_CONTACT.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-1.5 hover:text-[#e6002a]"
             >
               <Instagram size={14} className="text-[#e6002a] shrink-0" />
-              <span>@fuera.official.23</span>
+              <span>{FUERA_CONTACT.instagramHandle}</span>
             </a>
           </div>
         </div>
