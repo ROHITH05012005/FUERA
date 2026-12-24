@@ -85,7 +85,7 @@ export default function EnquiryModal({ open, onClose, initialScope }: EnquiryMod
   };
 
   const inputCls =
-    "w-full border border-white/10 bg-[#14141c] text-sm text-white px-4 py-2.5 rounded-lg focus:outline-none focus:border-[#e81c2e] transition-colors placeholder:text-white/40";
+    "w-full border border-[#f4ece2]/15 bg-[#1a1510] text-sm text-[#f4ece2] px-4 py-2.5 rounded-lg focus:outline-none focus:border-[#e81c2e] transition-colors placeholder:text-[#b9a993]/60";
 
   return (
     <AnimatePresence>
@@ -97,7 +97,7 @@ export default function EnquiryModal({ open, onClose, initialScope }: EnquiryMod
           exit={{ opacity: 0 }}
         >
           <motion.div
-            className="bg-[#0b0b10] border border-white/15 rounded-2xl p-6 sm:p-8 w-full max-w-lg overflow-y-auto max-h-[95vh] shadow-[0_30px_70px_rgba(0,0,0,0.95)]"
+            className="bg-[#120f0b] border border-[#f4ece2]/15 rounded-2xl p-6 sm:p-8 w-full max-w-lg overflow-y-auto max-h-[95vh] shadow-[0_30px_70px_rgba(0,0,0,0.95)] text-[#f4ece2]"
             initial={{ scale: 0.95, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 20 }}

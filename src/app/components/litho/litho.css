@@ -1,0 +1,627 @@
+@font-face {
+  font-family: "Oswald Variable";
+  src: url(https://cdn.jsdelivr.net/fontsource/fonts/oswald:vf@latest/latin-wght-normal.woff2) format("woff2-variations");
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat Variable";
+  src: url(https://cdn.jsdelivr.net/fontsource/fonts/montserrat:vf@latest/latin-wght-normal.woff2) format("woff2-variations");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --bg: #120f0b;
+  --head: #0c0a07;
+  --text: #f4ece2;
+  --muted: #b9a993;
+  --fuera-red: #e6002a;
+}
+
+html.litho-active {
+  background: var(--bg);
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+html.litho-active body {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--text);
+  font-family: "Montserrat Variable", "Inter", sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+@media (min-width: 1024px) and (pointer: fine) {
+  .litho-cursor-none,
+  .litho-cursor-none a,
+  .litho-cursor-none button,
+  .litho-cursor-none .burger,
+  .litho-cursor-none .dropdown li.close,
+  .litho-cursor-none [data-cursor] {
+    cursor: none !important;
+  }
+}
+
+.litho-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.litho-root {
+  color: var(--text);
+  font-family: "Montserrat Variable", "Inter", sans-serif;
+  position: relative;
+}
+
+.litho-root .container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .litho-root .container { max-width: 640px; }
+}
+@media (min-width: 768px) {
+  .litho-root .container { max-width: 768px; }
+}
+@media (min-width: 1024px) {
+  .litho-root .container { max-width: 1024px; }
+}
+@media (min-width: 1280px) {
+  .litho-root .container { max-width: 1280px; }
+}
+@media (min-width: 1536px) {
+  .litho-root .container { max-width: 1536px; }
+}
+
+.litho-root .text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--text);
+}
+@media (min-width: 1024px) {
+  .litho-root .text-outline {
+    -webkit-text-stroke-width: 2px;
+  }
+}
+
+.litho-root .title {
+  font-family: "Oswald Variable", "Oswald", sans-serif;
+  font-weight: 600;
+  line-height: 1em;
+  color: var(--text);
+  margin-bottom: 1rem;
+  font-size: 50px;
+}
+@media (min-width: 768px) {
+  .litho-root .title { font-size: 84px; }
+}
+@media (min-width: 1280px) {
+  .litho-root .title { font-size: 104px; }
+}
+
+.litho-root .subtitle {
+  font-family: "Montserrat Variable", "Inter", sans-serif;
+  font-weight: 200;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: #d9ccb9;
+}
+@media (min-width: 1024px) {
+  .litho-root .subtitle { font-size: 1.5rem; }
+}
+.litho-root .subtitle strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Header */
+#main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 40;
+  background: var(--head);
+  padding: 0.75rem 0;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  border-bottom: 1px solid rgba(244, 236, 226, 0.08);
+}
+
+#main-header nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1rem;
+}
+
+.litho-logo {
+  font-weight: 900;
+  font-size: 19px;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  gap: 0.25em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: var(--text);
+}
+
+@media (min-width: 640px) {
+  .litho-logo { font-size: 22px; }
+}
+
+.litho-logo i {
+  display: inline-block;
+  width: 0.52em;
+  height: 0.52em;
+  border-radius: 50%;
+  background: var(--fuera-red);
+  box-shadow: 0 0 14px rgba(230, 0, 42, 0.65);
+}
+
+.litho-nav-list {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--text);
+}
+@media (min-width: 640px) {
+  .litho-nav-list {
+    gap: 1.85rem;
+    font-size: 17px;
+  }
+}
+
+.litho-nav-list > li > button,
+.litho-nav-list > li > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.litho-nav-list > li > button:hover,
+.litho-nav-list > li > a:hover {
+  color: var(--fuera-red);
+}
+
+.has-dropdown {
+  position: relative;
+}
+
+.burger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+
+.dropdown {
+  position: fixed;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  padding-top: 1.5rem;
+  padding-right: 1rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: auto;
+    height: auto;
+    width: max-content;
+    padding-right: 0;
+    background: transparent !important;
+  }
+}
+
+.dropdown li {
+  transition: padding-right 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dropdown li:hover {
+  padding-right: 1rem;
+}
+
+.dropdown a,
+.dropdown button.dd-link {
+  display: block;
+  padding: 0.9rem 0;
+  font-size: 1.5rem;
+  color: var(--text);
+}
+
+@media (min-width: 1024px) {
+  .dropdown a,
+  .dropdown button.dd-link {
+    font-size: 1rem;
+  }
+}
+
+.dropdown li.close {
+  margin-top: 2.5rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.dropdown li.close span {
+  display: block;
+  padding: 1rem 0;
+}
+
+@media (min-width: 1024px) {
+  .dropdown li.close {
+    display: none;
+  }
+}
+
+/* Loader */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Montserrat Variable", "Inter", sans-serif;
+  font-weight: 200;
+  font-size: 20px;
+  letter-spacing: 4px;
+  color: var(--text);
+  pointer-events: none;
+}
+
+#loader h3 {
+  margin-right: 0.5rem;
+  font-weight: 200;
+  font-size: inherit;
+}
+
+/* Cursor */
+#cursor {
+  width: 16px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffffff;
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: difference;
+  left: -40px;
+  top: -40px;
+  display: none;
+}
+
+@media (min-width: 1024px) and (pointer: fine) {
+  #cursor {
+    display: block;
+  }
+}
+
+/* Scroll Content */
+#content {
+  opacity: 0;
+}
+
+/* Section 1: Hero */
+#home {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  padding: 5rem 0 3.5rem;
+}
+
+@media (max-height: 520px) and (max-width: 1023px) {
+  #home {
+    padding: 4.5rem 0 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  #home {
+    padding: 0 0 9vh;
+    margin-bottom: 50vh;
+  }
+}
+
+#home .container {
+  max-width: none;
+  padding: 0 1rem;
+  overflow: hidden;
+}
+
+#main-title {
+  font-family: "Oswald Variable", "Oswald", sans-serif;
+  font-weight: 700;
+  white-space: nowrap;
+  line-height: 0.9;
+  margin-bottom: 0.12em;
+  letter-spacing: 0.005em;
+  opacity: 0;
+  font-size: var(--fit, 44px);
+  max-width: 100%;
+}
+
+#main-description {
+  max-width: 580px;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  opacity: 0;
+}
+
+@media (min-width: 640px) {
+  #main-description { font-size: 1.25rem; }
+}
+@media (min-width: 1024px) {
+  #main-description { font-size: 1.5rem; }
+}
+@media (min-width: 1920px) {
+  #main-description {
+    font-size: 2rem;
+    max-width: 780px;
+  }
+}
+
+/* Section 2: Craft */
+#craft {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 5rem 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  #craft { padding: 6rem 0; }
+}
+@media (min-width: 1024px) {
+  #craft {
+    padding: 7rem 0;
+    margin-bottom: 40vh;
+  }
+}
+
+.ov {
+  overflow: hidden;
+}
+
+.strip {
+  display: flex;
+  white-space: nowrap;
+  width: max-content;
+}
+
+.marquee {
+  font-family: "Oswald Variable", "Oswald", sans-serif;
+  font-weight: 600;
+  line-height: 1.05;
+  font-size: 56px;
+  margin-bottom: 7rem;
+}
+
+.marquee span {
+  margin-right: 2rem;
+}
+
+@media (min-width: 640px) {
+  .marquee {
+    font-size: 64px;
+    margin-bottom: 10rem;
+  }
+}
+@media (min-width: 768px) {
+  .marquee {
+    font-size: 100px;
+    margin-bottom: 12rem;
+  }
+  .marquee span { margin-right: 2.5rem; }
+}
+@media (min-width: 1280px) {
+  .marquee {
+    font-size: 140px;
+    margin-bottom: 16rem;
+  }
+  .marquee span { margin-right: 5rem; }
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+@media (min-width: 768px) {
+  .cols {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem 4rem;
+  }
+}
+@media (min-width: 1024px) {
+  .cols {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.cols h3 {
+  font-family: "Oswald Variable", "Oswald", sans-serif;
+  font-weight: 600;
+  font-size: 1.85rem;
+  line-height: 1.2;
+  border-bottom: 1px solid rgba(244, 236, 226, 0.75);
+  padding-bottom: 0.9rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cols li {
+  position: relative;
+  z-index: 10;
+  padding: 0.35rem 0;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.cols li::before {
+  content: "";
+  position: absolute;
+  left: -0.5rem;
+  right: -0.5rem;
+  bottom: 0.3rem;
+  top: 100%;
+  background: #ffffff;
+  transition: all 0.65s cubic-bezier(0, 0, 0.2, 1);
+}
+
+.cols li:hover::before {
+  top: 0;
+}
+
+.cols li > button,
+.cols li > div {
+  position: relative;
+  mix-blend-mode: difference;
+  text-align: left;
+  width: 100%;
+  color: var(--muted);
+}
+
+/* Section 3: About / Guild */
+#about {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 5rem 0 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (min-width: 1024px) {
+  #about { padding: 8rem 0 3rem; }
+}
+
+.guild-copy {
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.guild-copy .subtitle {
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+@media (min-width: 640px) {
+  .guild-copy .subtitle {
+    font-size: 1.15rem;
+    line-height: 1.3;
+  }
+}
+
+/* Name marquees */
+.strip-row {
+  font-family: "Oswald Variable", "Oswald", sans-serif;
+  font-weight: 600;
+  line-height: 1em;
+  font-size: 46px;
+}
+
+.strip-row.first { margin-top: 4rem; }
+.strip-row + .strip-row { margin-top: 2.25rem; }
+
+@media (min-width: 1024px) {
+  .strip-row { font-size: 76px; }
+  .strip-row.first { margin-top: 5.5rem; }
+}
+@media (min-width: 1536px) {
+  .strip-row { font-size: 88px; }
+}
+
+.member {
+  display: inline-flex;
+  align-items: flex-start;
+  margin-right: 2rem;
+}
+
+.member::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--fuera-red);
+  flex: none;
+  margin: 0.5em 0 0 2rem;
+}
+
+@media (min-width: 768px) {
+  .member { margin-right: 2.5rem; }
+  .member::after { margin-left: 2.5rem; }
+}
+@media (min-width: 1024px) {
+  .member { margin-right: 3rem; }
+  .member::after { margin-left: 3rem; }
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.role {
+  font-family: "Montserrat Variable", "Inter", sans-serif;
+  font-weight: 400;
+  font-size: 0.9rem;
+  margin-top: 0.6rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.dept-badge {
+  font-family: "Montserrat Variable", "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fuera-red);
+  margin-top: 0.2rem;
+}
+
+#end {
+  height: 14vh;
+}

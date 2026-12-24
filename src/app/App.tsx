@@ -1,769 +1,919 @@
-import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
-import {
-  ArrowRight,
-  Check,
-  Zap,
-  Search,
-  Palette,
-  Phone,
-  Mail,
-  MapPin,
-  Instagram,
-  X,
-  Menu,
-  Star,
-  Sun,
-  Moon,
-  RotateCcw,
-} from "lucide-react";
-import fueraBrandLogo from "@/imports/fuera-brand-logo.png";
-import OpeningSequence from "./components/OpeningSequence";
+import * as THREE from "three";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ScrollSmoother } from "gsap/ScrollSmoother";
+import { SplitText } from "gsap/SplitText";
+import { Phone, Mail, MapPin, Instagram, ArrowUpRight } from "lucide-react";
 import EnquiryModal from "./components/ui/EnquiryModal";
-import { FueraBentoShowcase } from "./components/bento/FueraBentoShowcase";
-import "./components/bento/bento.css";
+import {
+  LithoSceneCanvas,
+  type LithoCursorState,
+  type LithoSceneController,
+} from "./components/litho/LithoSceneCanvas";
+import "./components/litho/litho.css";
 import {
   FUERA_CONTACT,
-  TECH_SERVICES,
-  MARKETING_SERVICES,
-  ALL_CASE_STUDIES,
   TECH_LEADERSHIP,
   MARKETING_LEADERSHIP,
-  TESTIMONIALS,
 } from "./data/fueraHomeData";
 import { useSEO } from "./hooks/useSEO";
 
-const SYNERGY_CARDS = [
+gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
+
+const CRAFT_COLUMNS = [
   {
-    icon: Zap,
-    title: "Speed Lowers Ad Cost (PPC)",
-    desc: "When FUERA Tech builds a sub-second web platform, Google and Meta assign higher Quality Scores to your ads — slashing your Cost Per Click (CPC) and boosting landing page conversion.",
+    code: "01",
+    title: "AI & Tech",
+    items: [
+      { label: "AI & Intelligent Automation", scope: "AI & Intelligent Automation" },
+      { label: "WhatsApp & Website Chatbots", scope: "AI & Intelligent Automation" },
+      { label: "ERP & CRM Solutions", scope: "ERP & CRM Solutions" },
+      { label: "Custom Software & Android Apps", scope: "Software & Application Development" },
+      { label: "Cloud, Security & AMC Support", scope: "Cloud & IT Solutions" },
+      { label: "Power BI & Industrial IoT", scope: "Business Intelligence & Analytics" },
+    ],
   },
   {
-    icon: Search,
-    title: "Clean Code Accelerates SEO",
-    desc: "Our developers write semantic HTML5 and JSON-LD schema right alongside our marketing SEO strategists, ensuring Google crawl bots index and rank your pages in record time.",
+    code: "02",
+    title: "Platforms",
+    items: [
+      { label: "Web & E-commerce Apps", scope: "Software & Application Development" },
+      { label: "Shopify & WooCommerce Stores", scope: "Website & E-commerce Development" },
+      { label: "Booking & Business Portals", scope: "Software & Application Development" },
+      { label: "Pinterest & Platform Systems", scope: "Pinterest & Platform Solutions" },
+      { label: "API Development & Integration", scope: "Software & Application Development" },
+      { label: "Internships & Tech Training", scope: "Internship & Professional Training" },
+    ],
   },
   {
-    icon: Palette,
-    title: "Brand Cohesion Builds Trust",
-    desc: "Every customer touchpoint — from social Reels and Google Search to the live website checkout — feels unified, premium, and trustworthy, maximizing client lifetime value.",
+    code: "03",
+    title: "Search & Studio",
+    items: [
+      { label: "SEO & Search Marketing", scope: "SEO & Search Marketing" },
+      { label: "Google Business Profile & ORM", scope: "Google Business Profile Management" },
+      { label: "Social Media Management", scope: "Social Media Management" },
+      { label: "Instagram Reels & Video Studio", scope: "Content Creation & Video Production" },
+      { label: "Product & Corporate Photography", scope: "Content Creation & Video Production" },
+      { label: "Branding & Corporate Identity", scope: "Branding & Corporate Identity" },
+    ],
+  },
+  {
+    code: "04",
+    title: "Growth & Field",
+    items: [
+      { label: "Meta, Google & YouTube Ads", scope: "Performance Marketing & Paid Advertising" },
+      { label: "Influencer & Creator Marketing", scope: "Influencer & Creator Marketing" },
+      { label: "WhatsApp & Email Marketing", scope: "WhatsApp & Email Marketing" },
+      { label: "E-commerce Shopping Ads & CRO", scope: "E-commerce Marketing" },
+      { label: "Field, Stall & Event Marketing", scope: "Field & Offline Marketing" },
+      { label: "B2B & B2C Lead Generation", scope: "Lead Generation & Business Development" },
+    ],
   },
 ];
 
 export default function App() {
   useSEO({
-    title: "FUERA | Tech Solutions & Digital Marketing — Bangalore",
+    title: "FUERA — Build The Future | Tech Solutions & Digital Marketing",
     description:
-      "FUERA operates across two specialized departments: FUERA Tech Solutions (9 technology divisions) and FUERA Digital Marketing (14 full-funnel growth, SEO, ads, video, branding, e-commerce, field & ORM divisions).",
+      "Growth Powered by Strategy. FUERA unites custom AI, ERP/CRM, Android & web software engineered by FUERA Tech Solutions with full-funnel growth in FUERA Digital Marketing from Bangalore.",
     path: "/",
   });
 
   const navigate = useNavigate();
 
-  const [showIntro, setShowIntro] = useState(() => !sessionStorage.getItem("fuera_intro_shown"));
-  const [theme, setTheme] = useState<"dark" | "light">(() => {
-    const saved = localStorage.getItem("fuera_bento_theme");
-    return saved === "light" ? "light" : "dark";
-  });
-  const [activeDept, setActiveDept] = useState<"all" | "tech" | "marketing">("all");
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const titleRef = useRef<HTMLHeadingElement | null>(null);
+  const loaderRef = useRef<HTMLDivElement | null>(null);
+  const counterRef = useRef<HTMLSpanElement | null>(null);
+  const cursorElRef = useRef<HTMLDivElement | null>(null);
+  const cursorStateRef = useRef<LithoCursorState>({ targetWidth: 16, targetGlow: 1 });
+  const smootherRef = useRef<ScrollSmoother | null>(null);
+  const menuTlRef = useRef<gsap.core.Timeline | null>(null);
+  const sceneReadyRef = useRef<LithoSceneController | null>(null);
+  const introStartedRef = useRef(false);
+
   const [enquiryModalOpen, setEnquiryModalOpen] = useState(false);
   const [enquiryScope, setEnquiryScope] = useState("Both Departments (Full Spectrum Integration)");
 
-  const progRef = useRef<HTMLDivElement | null>(null);
-  const [activeSec, setActiveSec] = useState(1);
-  const [totalSecs, setTotalSecs] = useState(6);
-  const [pillPop, setPillPop] = useState(false);
+  const reducedMotion = useMemo(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    []
+  );
 
-  const toggleTheme = () => {
-    setTheme((prev) => {
-      const next = prev === "dark" ? "light" : "dark";
-      localStorage.setItem("fuera_bento_theme", next);
-      return next;
-    });
-  };
-
-  const openEnquiry = (scope?: string) => {
+  const openEnquiry = useCallback((scope?: string) => {
     setEnquiryScope(scope || "Both Departments (Full Spectrum Integration)");
     setEnquiryModalOpen(true);
-  };
+  }, []);
 
-  const scrollTo = (id: string) => {
-    setMobileMenuOpen(false);
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+  const fitTitle = useCallback(() => {
+    const mainTitle = titleRef.current;
+    const container = mainTitle?.parentElement;
+    if (!mainTitle || !container) return;
+    const cs = getComputedStyle(container);
+    const availableWidth =
+      container.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    mainTitle.style.display = "inline-block";
+    mainTitle.style.fontSize = "100px";
+    const measuredWidth = mainTitle.getBoundingClientRect().width || 1;
+    mainTitle.style.display = "";
+    mainTitle.style.fontSize = "";
+    const fit = Math.min((100 * availableWidth) / measuredWidth, window.innerHeight * 0.26);
+    mainTitle.style.setProperty("--fit", `${fit}px`);
+  }, []);
+
+  const setProgress = useCallback(
+    (n: number, onComplete?: () => void) => {
+      const counter = counterRef.current;
+      if (!counter) {
+        onComplete?.();
+        return;
+      }
+      if (reducedMotion) {
+        counter.textContent = String(n);
+        onComplete?.();
+        return;
+      }
+      gsap.to(counter, {
+        duration: 1,
+        innerText: n,
+        snap: { innerText: 1 },
+        overwrite: true,
+        onComplete,
+      });
+    },
+    [reducedMotion]
+  );
+
+  const scrollToTarget = useCallback(
+    (hash: string) => {
+      menuTlRef.current?.reverse();
+      if (smootherRef.current) {
+        smootherRef.current.scrollTo(hash, true);
+      } else {
+        const target = document.querySelector(hash);
+        if (target) {
+          target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+        }
+      }
+    },
+    [reducedMotion]
+  );
+
+  const playIntroAndScroll = useCallback(
+    (ctrl: LithoSceneController) => {
+      if (introStartedRef.current) return;
+      introStartedRef.current = true;
+
+      const isMobile = () => window.innerWidth <= 768;
+
+      if (!reducedMotion) {
+        smootherRef.current = ScrollSmoother.create({
+          wrapper: "#smooth-wrapper",
+          content: "#smooth-content",
+          smooth: 1.5,
+          speed: 1,
+          smoothTouch: 0.2,
+          effects: true,
+        });
+        smootherRef.current.scrollTo(0, false);
+      }
+
+      const sectionH = isMobile() ? window.innerHeight * 1.3 : window.innerHeight * 1.5;
+
+      gsap.to(ctrl.sharedUniforms.uProgress, {
+        value: 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#content",
+          scrub: reducedMotion ? true : 1,
+          start: "top top",
+          end: `+=${sectionH * 2}`,
+        },
+      });
+
+      if (ctrl.cloud) {
+        const getStops = () => {
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          const aspect = w / h;
+          const sScale = w <= 768 ? 0.5 : 1;
+          const halfW = 12 * Math.tan(THREE.MathUtils.degToRad(30)) * aspect;
+          const colX = aspect >= 1.1 && w >= 1024 ? 5.3 * sScale : Math.min(2.65, halfW * 0.45);
+          const colY = aspect >= 1.1 && w >= 1024 ? -0.4 * sScale : 1.5;
+          return {
+            domeX: 0,
+            domeY: -1.1 * sScale,
+            colX,
+            colY,
+          };
+        };
+
+        const timeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: "#content",
+            scrub: reducedMotion ? true : 1,
+            start: "top top",
+            end: `+=${(sectionH * 2 * 7) / 6}`,
+            invalidateOnRefresh: true,
+          },
+        });
+        timeline
+          .to(ctrl.cloud.position, {
+            x: () => getStops().domeX,
+            y: () => getStops().domeY,
+            z: 0,
+            duration: 1,
+            ease: reducedMotion ? "none" : "power3.inOut",
+          })
+          .to(ctrl.cloud.position, {
+            x: () => getStops().colX,
+            y: () => getStops().colY,
+            z: 0,
+            duration: 1,
+            ease: reducedMotion ? "none" : "power3.inOut",
+          });
+      }
+
+      gsap.to(ctrl.dust.rotation, {
+        x: Math.PI * 2,
+        y: Math.PI * 2,
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#smooth-content",
+          start: "top top",
+          end: "bottom bottom",
+          scrub: reducedMotion ? true : 1,
+        },
+      });
+
+      if (!reducedMotion) {
+        document.querySelectorAll<HTMLElement>(".words-splitted").forEach((el) => {
+          const amount = parseFloat(el.dataset.amount || "1");
+          const split = new SplitText(el, { type: "chars,words" });
+          gsap.set(split.words, { overflow: "hidden" });
+          gsap.set(split.chars, { display: "inline-block", autoAlpha: 0, y: 100 });
+          gsap.to(split.chars, {
+            y: 0,
+            rotate: 0,
+            autoAlpha: 1,
+            duration: 0.8,
+            stagger: { amount: amount / 2 },
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: el,
+              start: isMobile() ? "top 65%" : "top 90%",
+              once: true,
+            },
+          });
+        });
+      }
+
+      const loader = loaderRef.current;
+      if (reducedMotion) {
+        if (loader) loader.style.display = "none";
+        gsap.set(["#main-header", "#content", "#main-title", "#main-description"], {
+          autoAlpha: 1,
+          opacity: 1,
+        });
+        ctrl.camera.position.z = 12;
+        ctrl.sharedUniforms.uIntro.value = 1;
+        ctrl.grainPass.uniforms.uIntro.value = 1;
+        return;
+      }
+
+      const loaderSplit = new SplitText("#loader", { type: "chars" });
+      const titleSplit = new SplitText("#main-title", { type: "words,lines" });
+      gsap.set(titleSplit.lines, { overflow: "hidden" });
+      gsap.set(titleSplit.words, { display: "inline-block" });
+      const descSplit = new SplitText("#main-description", { type: "chars,words" });
+
+      const introTl = gsap.timeline();
+      introTl.to(
+        loaderSplit.chars,
+        {
+          y: 200,
+          autoAlpha: 0,
+          duration: 0.8,
+          ease: "back.in",
+          stagger: { amount: 0.5 },
+          onComplete: () => {
+            if (loader) loader.style.display = "none";
+          },
+        },
+        0
+      );
+
+      introTl.to("#content", { autoAlpha: 1, duration: 0.5 }, 0.5);
+      introTl.to(ctrl.camera.position, { z: 12, duration: 3, ease: "power4.out" }, 0.5);
+
+      introTl.to(
+        [ctrl.sharedUniforms.uIntro, ctrl.grainPass.uniforms.uIntro],
+        { value: 1, duration: 3, ease: "power4.out" },
+        1.3
+      );
+
+      introTl.from(
+        titleSplit.words,
+        {
+          y: 200,
+          rotate: 15,
+          duration: 1,
+          stagger: 0.1,
+          ease: "power4.out",
+          onStart: () => {
+            gsap.set("#main-title", { opacity: 1 });
+          },
+        },
+        1.75
+      );
+
+      introTl.from(
+        descSplit.chars,
+        {
+          y: 50,
+          rotate: 15,
+          opacity: 0,
+          duration: 0.5,
+          stagger: { amount: 0.5 },
+          ease: "power4.out",
+          onStart: () => {
+            gsap.set("#main-description", { opacity: 1 });
+          },
+        },
+        2.0
+      );
+
+      introTl.fromTo(
+        "#main-header",
+        { opacity: 0, y: -50 },
+        { opacity: 1, y: 0, duration: 1, ease: "power4.out" },
+        2.0
+      );
+    },
+    [reducedMotion]
+  );
+
+  const handleSceneReady = useCallback(
+    (ctrl: LithoSceneController) => {
+      sceneReadyRef.current = ctrl;
+      setProgress(100, () => playIntroAndScroll(ctrl));
+    },
+    [playIntroAndScroll, setProgress]
+  );
+
+  useEffect(() => {
+    document.documentElement.classList.add("litho-active");
+    fitTitle();
+
+    const ctx = gsap.context(() => {
+      // Marquee strips
+      document.querySelectorAll<HTMLElement>(".strip").forEach((strip) => {
+        const dur = parseFloat(strip.dataset.duration || "30");
+        const isRev = strip.dataset.direction === "reverse";
+        const tween = gsap.to(strip, {
+          keyframes: { xPercent: isRev ? [-25, 0] : [0, -25] },
+          duration: dur,
+          repeat: -1,
+          ease: "none",
+        });
+
+        if (reducedMotion) {
+          tween.pause();
+        } else {
+          strip.addEventListener("mouseenter", () => {
+            gsap.to(tween, { timeScale: 0.15, duration: 0.5, ease: "power3.out" });
+          });
+          strip.addEventListener("mouseleave", () => {
+            gsap.to(tween, { timeScale: 1, duration: 0.5, ease: "power3.out" });
+          });
+        }
+      });
+
+      // Dropdown menu
+      const hasDropdown = document.querySelector<HTMLElement>(".has-dropdown");
+      const dropdown = document.querySelector<HTMLElement>(".dropdown");
+      const dropdownItems = dropdown?.querySelectorAll("li");
+      if (hasDropdown && dropdown && dropdownItems) {
+        const menuTl = gsap.timeline({
+          paused: true,
+          onStart: () => {
+            gsap.set(dropdown, { autoAlpha: 1, pointerEvents: "auto" });
+          },
+          onReverseComplete: () => {
+            gsap.set(dropdown, { autoAlpha: 0, pointerEvents: "none" });
+          },
+        });
+
+        menuTl.fromTo(
+          dropdown,
+          { backgroundColor: "rgba(12,10,7,0)" },
+          { backgroundColor: "rgba(12,10,7,0.92)", duration: 0.35, ease: "power2.out" },
+          0
+        );
+
+        menuTl.from(
+          dropdownItems,
+          {
+            duration: 0.5,
+            ease: "back.out",
+            autoAlpha: 0,
+            y: -50,
+            stagger: { amount: 0.2 },
+          },
+          0
+        );
+
+        menuTlRef.current = menuTl;
+      }
+    }, rootRef);
+
+    // Delegated cursor scale on [data-cursor] elements
+    const onOver = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-cursor]");
+      if (target) {
+        cursorStateRef.current.targetWidth = parseFloat(target.dataset.cursor || "16");
+        cursorStateRef.current.targetGlow = 0;
+      }
+    };
+    const onOut = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-cursor]");
+      const related = (e.relatedTarget as HTMLElement | null)?.closest<HTMLElement>("[data-cursor]");
+      if (target && !related) {
+        cursorStateRef.current.targetWidth = 16;
+        cursorStateRef.current.targetGlow = 1;
+      }
+    };
+    document.addEventListener("mouseover", onOver);
+    document.addEventListener("mouseout", onOut);
+
+    // 9s failsafe in case reveal stalls
+    const failsafeTimer = window.setTimeout(() => {
+      const contentEl = document.getElementById("content");
+      if (contentEl && parseFloat(getComputedStyle(contentEl).opacity) < 0.5) {
+        if (loaderRef.current) loaderRef.current.style.display = "none";
+        gsap.set(["#main-header", "#content", "#main-title", "#main-description"], {
+          autoAlpha: 1,
+          opacity: 1,
+        });
+        if (sceneReadyRef.current) {
+          sceneReadyRef.current.camera.position.z = 12;
+          sceneReadyRef.current.sharedUniforms.uIntro.value = 1;
+          sceneReadyRef.current.grainPass.uniforms.uIntro.value = 1;
+        }
+      }
+    }, 9000);
+
+    return () => {
+      clearTimeout(failsafeTimer);
+      document.removeEventListener("mouseover", onOver);
+      document.removeEventListener("mouseout", onOut);
+      smootherRef.current?.kill();
+      smootherRef.current = null;
+      ScrollTrigger.getAll().forEach((st) => st.kill());
+      ctx.revert();
+      document.documentElement.classList.remove("litho-active");
+    };
+  }, [fitTitle, reducedMotion]);
+
+  const toggleMenu = () => {
+    if (window.innerWidth >= 1024 || !menuTlRef.current) return;
+    if (menuTlRef.current.reversed() || menuTlRef.current.progress() === 0) {
+      menuTlRef.current.play();
+    } else {
+      menuTlRef.current.reverse();
     }
   };
 
-  const openDeptSection = (dept: "all" | "tech" | "marketing") => {
-    setActiveDept(dept);
-    scrollTo("departments-services");
-  };
-
-  const handleIntroComplete = () => {
-    sessionStorage.setItem("fuera_intro_shown", "true");
-    setShowIntro(false);
-  };
-
-  // Global Bento scroll progress bar + section indicator pill
-  useEffect(() => {
-    const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-bento-sec]"));
-    setTotalSecs(sections.length || 6);
-    let lastSec = 1;
-    let ticking = false;
-
-    const onScroll = () => {
-      ticking = false;
-      const doc = document.documentElement;
-      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
-      const ratio = Math.min(Math.max(doc.scrollTop / maxScroll, 0), 1);
-      if (progRef.current) {
-        progRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`;
-      }
-
-      const mid = window.innerHeight * 0.45;
-      let cur = 1;
-      sections.forEach((sec) => {
-        if (sec.getBoundingClientRect().top < mid) {
-          cur = Number(sec.dataset.bentoSec || "1");
-        }
-      });
-      if (cur !== lastSec) {
-        lastSec = cur;
-        setActiveSec(cur);
-        setPillPop(true);
-        setTimeout(() => setPillPop(false), 260);
-      }
-    };
-
-    const schedule = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(onScroll);
-      }
-    };
-
-    window.addEventListener("scroll", schedule, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", schedule);
-  }, []);
-
-  const serviceGridCard = (srv: (typeof TECH_SERVICES)[number] | (typeof MARKETING_SERVICES)[number]) => {
-    const Icon = srv.icon;
-    return (
-      <div
-        key={srv.id}
-        className="bento-tile items-start text-left p-6 justify-between gap-4"
-      >
-        <div className="w-full space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <div
-                className="w-10 h-10 rounded-xl flex items-center justify-center text-[#e6002a]"
-                style={{ background: "var(--soft)" }}
-              >
-                <Icon size={19} />
-              </div>
-              {"code" in srv && (
-                <span className="text-[11px] font-mono font-bold text-[#e6002a]">
-                  {srv.code}
-                </span>
-              )}
-            </div>
-            <span
-              className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full"
-              style={{ background: "var(--soft)", color: "var(--ink)" }}
-            >
-              {srv.metric}
-            </span>
-          </div>
-
-          <h3 className="text-base font-bold leading-snug" style={{ fontFamily: "'Poppins', sans-serif" }}>
-            {srv.title}
-          </h3>
-          <p className="text-xs leading-relaxed" style={{ color: "var(--mute)" }}>
-            {srv.desc}
-          </p>
-          <ul className="space-y-1.5 pt-1">
-            {srv.features.map((feat) => (
-              <li key={feat} className="text-[11px] flex items-start gap-1.5">
-                <Check size={12} className="text-[#e6002a] shrink-0 mt-0.5" />
-                <span>{feat}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div
-          className="w-full pt-3 border-t flex items-center justify-between gap-2"
-          style={{ borderColor: "var(--border)" }}
-        >
-          <button
-            type="button"
-            onClick={() => openEnquiry(srv.scope)}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#e6002a] hover:opacity-80 cursor-pointer"
-          >
-            <span>Request Scope</span>
-            <ArrowRight size={13} />
-          </button>
-        </div>
-      </div>
-    );
-  };
-
   const renderLeaderCard = (leader: (typeof TECH_LEADERSHIP)[number]) => (
-    <div key={leader.name} data-r="" className="bento-tile items-start text-left p-5 justify-between gap-4">
-      <div className="w-full space-y-4">
-        <div
-          className="w-full aspect-square rounded-2xl overflow-hidden relative"
-          style={{ background: "var(--soft)" }}
-        >
-          <img
-            src={leader.image}
-            alt={leader.name}
-            className="w-full h-full object-cover object-top"
-          />
-          <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/75 text-white text-[10px] font-mono font-bold backdrop-blur-sm">
-            {leader.badge}
-          </span>
-        </div>
-        <div>
-          <h3 className="text-lg font-bold" style={{ fontFamily: "'Poppins', sans-serif" }}>
-            {leader.name}
-          </h3>
-          <p className="text-xs font-mono font-semibold text-[#e6002a] uppercase mb-1.5">{leader.role}</p>
-          <p className="text-xs leading-relaxed" style={{ color: "var(--mute)" }}>
-            {leader.bio}
-          </p>
-        </div>
+    <div
+      key={leader.name}
+      data-cursor="80"
+      className="group rounded-xl border border-[#f4ece2]/12 bg-[#16120d]/70 backdrop-blur-sm p-3.5 sm:p-4 transition-colors hover:border-[#e6002a]/50"
+    >
+      <div className="aspect-square rounded-lg overflow-hidden mb-3.5 bg-[#0c0a07] relative">
+        <img
+          src={leader.image}
+          alt={leader.name}
+          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+        />
+        <span className="absolute top-2 right-2 px-2 py-0.5 rounded bg-[#0c0a07]/85 text-[#f4ece2] text-[10px] font-mono border border-[#f4ece2]/10">
+          {leader.badge}
+        </span>
       </div>
-      <div
-        className="w-full pt-3 border-t flex items-center justify-between text-[10px] font-mono"
-        style={{ borderColor: "var(--border)", color: "var(--mute)" }}
+      <h4
+        className="text-base sm:text-lg font-bold text-[#f4ece2] leading-tight"
+        style={{ fontFamily: "'Oswald Variable', 'Oswald', sans-serif" }}
       >
-        <span>BANGALORE HQ</span>
-        <span>{leader.deptLabel}</span>
-      </div>
+        {leader.name}
+      </h4>
+      <p className="text-[11px] font-mono text-[#e6002a] uppercase mt-1 leading-snug">
+        {leader.role}
+      </p>
     </div>
   );
 
   return (
-    <div
-      className="fuera-bento-root relative selection:bg-[#E6002A] selection:text-white"
-      data-bento-theme={theme}
-    >
-      {/* Top Apple-style Scroll Gradient Progress Bar */}
-      <div ref={progRef} className="bento-prog" aria-hidden="true" />
-
-      {/* Live Section Indicator Pill */}
-      <div className={`bento-pill ${pillPop ? "pop" : ""}`} aria-hidden="true">
-        {activeSec}/{totalSecs}
-      </div>
-
-      {/* Animated Brand Intro */}
-      {showIntro && <OpeningSequence onComplete={handleIntroComplete} />}
-
-      {/* ── STICKY FROSTED EDITORIAL NAVBAR ── */}
-      <header
-        className="sticky top-0 z-50 backdrop-blur-xl transition-colors"
-        style={{
-          backgroundColor: theme === "dark" ? "rgba(5, 5, 7, 0.84)" : "rgba(255, 255, 255, 0.84)",
-          borderBottom: "1px solid var(--border)",
-        }}
-      >
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-7 h-18 flex items-center justify-between gap-4">
-          <a
-            href="#top"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollTo("top");
-            }}
-            className="flex items-center group cursor-pointer select-none"
-          >
-            <div
-              className={
-                theme === "light"
-                  ? "bg-[#141418] px-3 py-1.5 rounded-2xl shadow-sm transition-transform group-hover:scale-[1.03]"
-                  : "transition-transform group-hover:scale-[1.03]"
-              }
-            >
-              <img
-                src={fueraBrandLogo}
-                alt="FUERA"
-                className="h-7 sm:h-8 w-auto object-contain"
-              />
-            </div>
-          </a>
-
-          <div className="flex items-center gap-2.5 sm:gap-4">
-            <button
-              type="button"
-              onClick={() => scrollTo("about")}
-              className="text-[13px] font-semibold opacity-85 hover:opacity-100 hover:text-[#e6002a] transition-colors px-2 py-1.5 cursor-pointer"
-            >
-              About
-            </button>
-
-            {/* Dark / Light Mode Pill Toggle */}
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold cursor-pointer transition-all"
-              style={{
-                background: "var(--tile)",
-                border: "1px solid var(--border)",
-                color: "var(--ink)",
-              }}
-              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-            >
-              {theme === "dark" ? <Sun size={14} className="text-[#ff9f0a]" /> : <Moon size={14} className="text-[#e6002a]" />}
-              <span className="hidden sm:inline">{theme === "dark" ? "Light" : "Dark"}</span>
-            </button>
-
-            <button
-              onClick={() => openEnquiry("Both Departments (Full Spectrum Integration)")}
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#e6002a] hover:bg-[#c90024] text-white text-xs font-bold uppercase tracking-wider shadow-[0_6px_18px_rgba(230,0,42,0.35)] transition-all hover:scale-[1.02] cursor-pointer"
-            >
-              <span>Start Project</span>
-              <ArrowRight size={13} />
-            </button>
-
-            <button
-              onClick={() => setMobileMenuOpen((v) => !v)}
-              className="sm:hidden w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer"
-              style={{ background: "var(--tile)", border: "1px solid var(--border)" }}
-              aria-label="Toggle Menu"
-            >
-              {mobileMenuOpen ? <X size={19} /> : <Menu size={19} />}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Drawer */}
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              className="sm:hidden overflow-hidden px-5 py-5 space-y-3"
-              style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}
-            >
-              <button
-                onClick={() => openDeptSection("tech")}
-                className="w-full p-3.5 rounded-2xl flex items-center justify-between font-bold text-sm cursor-pointer"
-                style={{ background: "var(--tile)", border: "1px solid var(--border)" }}
-              >
-                <span>01 FUERA Tech Solutions (9 Divisions)</span>
-                <ArrowRight size={15} className="text-[#e6002a]" />
-              </button>
-              <button
-                onClick={() => openDeptSection("marketing")}
-                className="w-full p-3.5 rounded-2xl flex items-center justify-between font-bold text-sm cursor-pointer"
-                style={{ background: "var(--tile)", border: "1px solid var(--border)" }}
-              >
-                <span>02 FUERA Digital Marketing (14 Divisions)</span>
-                <ArrowRight size={15} className="text-[#e6002a]" />
-              </button>
-              <div className="flex flex-wrap gap-4 pt-2 text-xs font-semibold opacity-80">
-                <button onClick={() => scrollTo("departments-services")}>Services</button>
-                <button onClick={() => scrollTo("case-studies")}>Case Studies</button>
-                <button onClick={() => scrollTo("about")}>About</button>
-                <button onClick={() => scrollTo("contact-section")}>Contact</button>
-              </div>
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  openEnquiry("Both Departments (Full Spectrum Integration)");
-                }}
-                className="w-full py-3 rounded-xl bg-[#e6002a] text-white font-bold text-xs uppercase tracking-wider"
-              >
-                Start a Project
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </header>
-
-      {/* ── COMPACT EDITORIAL HERO HEADER ABOVE BENTO MATRIX ── */}
-      <section id="top" className="max-w-[1240px] mx-auto px-4 sm:px-7 pt-10 sm:pt-14 pb-4 text-center space-y-5">
-        <div
-          className={
-            theme === "light"
-              ? "inline-block bg-[#141418] px-5 py-3 rounded-3xl shadow-md"
-              : "inline-block"
-          }
-        >
-          <img
-            src={fueraBrandLogo}
-            alt="FUERA"
-            className="h-12 sm:h-16 w-auto mx-auto object-contain drop-shadow-[0_10px_28px_rgba(230,0,42,0.3)]"
-          />
-        </div>
-
-        <div className="space-y-3 max-w-3xl mx-auto">
-          <p className="text-[11px] font-mono font-bold tracking-[0.26em] text-[#e6002a] uppercase">
-            {FUERA_CONTACT.tagline} · DEPARTMENT 01 &amp; 02
-          </p>
-          <h1
-            className="text-3xl sm:text-5xl md:text-[56px] font-black tracking-tight leading-[1.04]"
-            style={{ fontFamily: "'Poppins', sans-serif" }}
-          >
-            Build the <span className="text-[#e6002a]">Future</span> of Your Business.
-          </h1>
-          <p className="text-sm sm:text-base max-w-2xl mx-auto" style={{ color: "var(--mute)" }}>
-            FUERA Tech Solutions (9 engineering divisions) &amp; FUERA Digital Marketing (14 full-funnel growth, SEO, video, paid ads, branding, e-commerce, event &amp; ORM divisions) — Bangalore HQ.
-          </p>
-        </div>
-      </section>
-
-      {/* ── SECTION 1 & 2: INTERACTIVE BENTO PRESENTATION GRID & PARALLAX HARDWARE SHOWCASE ── */}
-      <FueraBentoShowcase
-        theme={theme}
-        onToggleTheme={toggleTheme}
-        onNavigateTech={() => openDeptSection("tech")}
-        onNavigateMarketing={() => openDeptSection("marketing")}
-        onScrollToSection={scrollTo}
-        onStartProject={openEnquiry}
+    <div ref={rootRef} className="litho-root litho-cursor-none">
+      {/* Three.js Additive Particle Morph + Film Grain Post-Processing */}
+      <LithoSceneCanvas
+        cursorStateRef={cursorStateRef}
+        cursorElRef={cursorElRef}
+        onProgress={setProgress}
+        onSceneReady={handleSceneReady}
+        onFitTitle={fitTitle}
+        reducedMotion={reducedMotion}
       />
 
-      {/* ── SECTION 3: TWO DEPARTMENTS, 8 CORE SERVICES & SYNERGY MATRIX ── */}
-      <section id="departments-services" data-bento-sec="3" className="bento-sec">
-        <div className="max-w-[1240px] mx-auto space-y-6">
-          {/* Header + Filter Switch */}
-          <div
-            className="rounded-[30px] p-6 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6"
-            style={{ background: "var(--tile)", border: "1px solid var(--border)", boxShadow: "var(--sh)" }}
+      {/* Minimal Header matching User Selection: Logo Left + About, Start Project, Burger Menu Right */}
+      <header id="main-header">
+        <nav>
+          <a
+            href="#home"
+            data-cursor="320"
+            className="litho-logo"
+            aria-label="FUERA Home"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToTarget("#home");
+            }}
           >
-            <div className="space-y-2">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-[0.25em] text-[#e6002a] block">
-                DUAL-DEPARTMENT CAPABILITIES
-              </span>
-              <h2 className="text-2xl sm:text-4xl font-black tracking-tight" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                Code &amp; Creative Engineered Together.
-              </h2>
-            </div>
+            FUERA<i aria-hidden="true" />
+          </a>
 
-            <div
-              className="inline-flex p-1.5 rounded-full gap-1 self-start md:self-auto"
-              style={{ background: "var(--soft)", border: "1px solid var(--border)" }}
+          <ul className="litho-nav-list">
+            <li>
+              <a
+                href="#about"
+                data-cursor="100"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToTarget("#about");
+                }}
+              >
+                About
+              </a>
+            </li>
+            <li>
+              <button
+                type="button"
+                data-cursor="110"
+                onClick={() => openEnquiry("Both Departments (Full Spectrum Integration)")}
+              >
+                Start Project
+              </button>
+            </li>
+            <li
+              className="has-dropdown"
+              onMouseEnter={() => {
+                if (window.innerWidth >= 1024) menuTlRef.current?.play();
+              }}
+              onMouseLeave={() => {
+                if (window.innerWidth >= 1024) menuTlRef.current?.reverse();
+              }}
             >
-              {[
-                { key: "all", label: "All (23)" },
-                { key: "tech", label: "01 Tech (9)" },
-                { key: "marketing", label: "02 Marketing (14)" },
-              ].map((tab) => {
-                const active = activeDept === tab.key;
-                return (
+              <span
+                className="burger"
+                data-cursor="100"
+                aria-label="Menu"
+                role="button"
+                tabIndex={0}
+                onClick={toggleMenu}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    toggleMenu();
+                  }
+                }}
+              >
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                >
+                  <path d="M3 6h18M3 12h18M3 18h18" />
+                </svg>
+              </span>
+
+              <ul className="dropdown">
+                <li>
+                  <a
+                    href="#home"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToTarget("#home");
+                    }}
+                  >
+                    Home
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#craft"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToTarget("#craft");
+                    }}
+                  >
+                    Craft
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#about"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToTarget("#about");
+                    }}
+                  >
+                    About
+                  </a>
+                </li>
+                <li>
                   <button
-                    key={tab.key}
                     type="button"
-                    onClick={() => setActiveDept(tab.key as "all" | "tech" | "marketing")}
-                    className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                      active ? "bg-[#e6002a] text-white shadow-sm" : "opacity-70 hover:opacity-100"
-                    }`}
+                    className="dd-link"
+                    onClick={() => {
+                      menuTlRef.current?.reverse();
+                      openEnquiry("Both Departments (Full Spectrum Integration)");
+                    }}
                   >
-                    {tab.label}
+                    Let&apos;s talk
                   </button>
-                );
-              })}
-            </div>
-          </div>
+                </li>
+                <li
+                  className="close"
+                  onClick={() => menuTlRef.current?.reverse()}
+                >
+                  <span>close</span>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </header>
 
-          {/* Department 01 — Tech Solutions Bento Grid (9 Divisions in 3x3 Symmetry) */}
-          {(activeDept === "all" || activeDept === "tech") && (
-            <div className="space-y-3">
-              <div className="flex items-center justify-between px-1">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-[#e6002a]">
-                  01 // FUERA TECH SOLUTIONS — 9 DIVISIONS
-                </span>
-                <span className="text-[11px] font-mono" style={{ color: "var(--mute)" }}>
-                  AI · ERP · Software · Cloud · Security · BI · IoT
-                </span>
+      {/* Litho Kinetic Counter Loader */}
+      <div id="loader" ref={loaderRef}>
+        <h3>FUERA</h3>
+        <span id="counter" ref={counterRef}>
+          0
+        </span>
+        <span>%</span>
+      </div>
+
+      {/* Difference Mix-Blend Custom Cursor */}
+      <div id="cursor" ref={cursorElRef} />
+
+      <div id="smooth-wrapper">
+        <div id="smooth-content">
+          <main id="content">
+            {/* ── SECTION 1: HERO ── */}
+            <section id="home">
+              <div className="container">
+                <h1 id="main-title" ref={titleRef} className="title">
+                  BUILD <span className="text-outline">THE</span> FUTURE
+                </h1>
+                <p id="main-description" className="subtitle">
+                  <strong>Growth Powered by Strategy.</strong> We shape{" "}
+                  <strong>software systems</strong> through FUERA Tech Solutions and accelerate{" "}
+                  <strong>brand demand</strong> via Digital Marketing from Bangalore.
+                </p>
               </div>
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                {TECH_SERVICES.map(serviceGridCard)}
-              </div>
-            </div>
-          )}
+            </section>
 
-          {/* Department 02 — Digital Marketing Bento Grid (14 Divisions) */}
-          {(activeDept === "all" || activeDept === "marketing") && (
-            <div className="space-y-3">
-              <div className="flex items-center justify-between px-1">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-[#e6002a]">
-                  02 // FUERA DIGITAL MARKETING — 14 DIVISIONS
-                </span>
-                <span className="text-[11px] font-mono" style={{ color: "var(--mute)" }}>
-                  Web &amp; Store · SEO · GBP · Social · Video · Ads · Influencers · Branding · Field · ORM
-                </span>
-              </div>
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                {MARKETING_SERVICES.map(serviceGridCard)}
-              </div>
-            </div>
-          )}
-
-          {/* Synergy Matrix 3-Column Row */}
-          <div id="synergy-matrix" className="grid md:grid-cols-3 gap-3.5 pt-2">
-            {SYNERGY_CARDS.map((card) => {
-              const Icon = card.icon;
-              return (
-                <div key={card.title} data-r="" className="bento-tile items-start text-left p-6 gap-3">
-                  <div
-                    className="w-10 h-10 rounded-xl flex items-center justify-center text-[#e6002a]"
-                    style={{ background: "var(--soft)" }}
-                  >
-                    <Icon size={18} />
-                  </div>
-                  <h3 className="text-base font-bold" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                    {card.title}
-                  </h3>
-                  <p className="text-xs leading-relaxed" style={{ color: "var(--mute)" }}>
-                    {card.desc}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ── SECTION 4: VERIFIED CASE STUDIES & CLIENT TESTIMONIALS ── */}
-      <section id="case-studies" data-bento-sec="4" className="bento-sec">
-        <div className="max-w-[1240px] mx-auto space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 px-1">
-            <div>
-              <span className="text-[11px] font-mono font-bold uppercase tracking-[0.25em] text-[#e6002a] block mb-1">
-                VERIFIED CLIENT RESULTS
-              </span>
-              <h2 className="text-2xl sm:text-4xl font-black tracking-tight" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                Proven Outcomes Across Industries.
-              </h2>
-            </div>
-            <button
-              onClick={() => navigate("/case-studies")}
-              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#e6002a] cursor-pointer"
-            >
-              <span>Full Archive</span>
-              <ArrowRight size={13} />
-            </button>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-3.5">
-            {ALL_CASE_STUDIES.map((cs) => (
-              <div key={cs.client} data-r="" className="bento-tile items-start text-left p-6 justify-between gap-4">
-                <div className="w-full space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold">{cs.client}</span>
-                    <span
-                      className="text-[10px] font-mono px-2.5 py-0.5 rounded-full"
-                      style={{ background: "var(--soft)", color: "var(--mute)" }}
-                    >
-                      {cs.dept}
+            {/* ── SECTION 2: CORE 4 CRAFT COLUMNS (FUERA TECH & DIGITAL MARKETING) ── */}
+            <section id="craft">
+              <div className="ov">
+                <h3 className="marquee strip" data-duration="30">
+                  {[0, 1, 2, 3].map((k) => (
+                    <span key={k} className="inline-flex">
+                      <span className="text-outline">Our craft</span>
+                      <span>Our craft</span>
                     </span>
-                  </div>
-                  <div className="text-2xl font-black text-[#e6002a]" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                    {cs.result}
-                  </div>
-                  <p className="text-xs leading-relaxed" style={{ color: "var(--mute)" }}>
-                    {cs.solution}
-                  </p>
-                </div>
+                  ))}
+                </h3>
+              </div>
 
-                <div className="flex flex-wrap gap-1.5 pt-3 w-full border-t" style={{ borderColor: "var(--border)" }}>
-                  {cs.metrics.map((m) => (
-                    <span
-                      key={m}
-                      className="text-[10px] font-mono px-2 py-0.5 rounded-full"
-                      style={{ background: "var(--soft)" }}
-                    >
-                      {m}
-                    </span>
+              <div className="container">
+                <div className="cols">
+                  {CRAFT_COLUMNS.map((col) => (
+                    <div key={col.code} className="words-splitted" data-amount="1">
+                      <h3>
+                        <span>{col.title}</span>
+                        <span className="text-xs tracking-[0.2em] text-[#e6002a] font-mono">
+                          {col.code}
+                        </span>
+                      </h3>
+                      <ul>
+                        {col.items.map((item) => (
+                          <li key={item.label} data-cursor="70">
+                            <button
+                              type="button"
+                              onClick={() => openEnquiry(item.scope)}
+                              title={`Request ${item.scope} Proposal`}
+                            >
+                              {item.label}
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   ))}
                 </div>
               </div>
-            ))}
-          </div>
+            </section>
 
-          {/* Client Testimonials Bento Row */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-2">
-            {TESTIMONIALS.map((t) => (
-              <div key={t.author} data-r="" className="bento-tile items-start text-left p-5 justify-between gap-3">
-                <div className="space-y-3">
-                  <div className="flex items-center gap-0.5 text-[#e6002a]">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} size={13} fill="#e6002a" />
-                    ))}
-                  </div>
-                  <p className="text-xs italic leading-relaxed" style={{ color: "var(--ink)" }}>
-                    &ldquo;{t.quote}&rdquo;
+            {/* ── SECTION 3: ABOUT FUERA (MONUMENT + OPPOSING TEAM MARQUEES + PORTRAITS) ── */}
+            <section id="about">
+              <div className="container">
+                <div className="guild-copy words-splitted" data-amount="3">
+                  <h2 className="title">
+                    ABOUT
+                    <br />
+                    <span className="text-outline">FUERA</span>
+                    <br />
+                    TEAM
+                  </h2>
+                  <p className="subtitle">
+                    A multidisciplinary executive team across{" "}
+                    <strong>FUERA Tech Solutions</strong> &amp;{" "}
+                    <strong>Digital Marketing</strong>, united in{" "}
+                    <strong>Koramangala, Bangalore</strong>.
                   </p>
                 </div>
-                <div className="w-full pt-3 border-t text-left" style={{ borderColor: "var(--border)" }}>
-                  <div className="text-xs font-bold">{t.author}</div>
-                  <div className="text-[11px]" style={{ color: "var(--mute)" }}>
-                    {t.company}
+              </div>
+
+              {/* Alternating Opposite-Direction Executive Name Marquees */}
+              <div className="ov">
+                <h3 className="strip-row strip first" data-duration="32">
+                  {[0, 1, 2, 3].map((dup) =>
+                    TECH_LEADERSHIP.map((m, idx) => (
+                      <span key={`t-${dup}-${m.name}`} className="member">
+                        <span className="who">
+                          <span className={idx % 2 === 1 ? "name text-outline" : "name"}>
+                            {m.name}
+                          </span>
+                          <span className="role">{m.role}</span>
+                          <span className="dept-badge">01 Tech Solutions</span>
+                        </span>
+                      </span>
+                    ))
+                  )}
+                </h3>
+
+                <h3 className="strip-row strip" data-duration="35" data-direction="reverse">
+                  {[0, 1, 2, 3].map((dup) =>
+                    MARKETING_LEADERSHIP.map((m, idx) => (
+                      <span key={`m-${dup}-${m.name}`} className="member">
+                        <span className="who">
+                          <span className={idx % 2 === 1 ? "name text-outline" : "name"}>
+                            {m.name}
+                          </span>
+                          <span className="role">{m.role}</span>
+                          <span className="dept-badge">02 Digital Marketing</span>
+                        </span>
+                      </span>
+                    ))
+                  )}
+                </h3>
+              </div>
+
+              {/* Minimal Uploaded Executive & Department Portrait Grid */}
+              <div className="container pt-16 sm:pt-24 space-y-12">
+                {/* Main Executive Team // 01 FUERA Tech Solutions */}
+                <div className="space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#f4ece2]/15 pb-3">
+                    <span className="text-[11px] font-mono font-bold tracking-[0.22em] text-[#e6002a] uppercase">
+                      MAIN EXECUTIVE TEAM // 01 FUERA TECH SOLUTIONS
+                    </span>
+                    <span className="text-xs text-[#b9a993]">
+                      Founder &amp; Director · Co-Founder &amp; Technical Director · President &amp; MD · CEO
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                    {TECH_LEADERSHIP.map(renderLeaderCard)}
+                  </div>
+                </div>
+
+                {/* Department 02 // FUERA Digital Marketing */}
+                <div className="space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#f4ece2]/15 pb-3">
+                    <span className="text-[11px] font-mono font-bold tracking-[0.22em] text-[#e6002a] uppercase">
+                      DEPARTMENT 02 // FUERA DIGITAL MARKETING
+                    </span>
+                    <span className="text-xs text-[#b9a993]">
+                      COO · CMO · MD Field Marketing · GM
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                    {MARKETING_LEADERSHIP.map(renderLeaderCard)}
                   </div>
                 </div>
               </div>
-            ))}
-          </div>
+
+              {/* Minimal Editorial Contact & Footer Strip */}
+              <footer className="container pt-16 sm:pt-24">
+                <div className="border-t border-[#f4ece2]/15 pt-10 flex flex-col md:flex-row md:items-end justify-between gap-8">
+                  <div className="space-y-2 max-w-md">
+                    <span className="text-[11px] font-mono tracking-[0.22em] text-[#e6002a] uppercase block">
+                      KORAMANGALA HQ · BANGALORE
+                    </span>
+                    <h3
+                      className="text-3xl sm:text-5xl font-semibold text-[#f4ece2] leading-none"
+                      style={{ fontFamily: "'Oswald Variable', 'Oswald', sans-serif" }}
+                    >
+                      LET&apos;S BUILD WITH <span className="text-outline">FUERA</span>
+                    </h3>
+                  </div>
+
+                  <button
+                    type="button"
+                    data-cursor="130"
+                    onClick={() => openEnquiry("Both Departments (Full Spectrum Integration)")}
+                    className="self-start md:self-auto inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#e6002a] hover:bg-[#c90024] text-white text-xs font-bold uppercase tracking-widest transition-transform hover:scale-[1.03]"
+                  >
+                    <span>Start Project</span>
+                    <ArrowUpRight size={15} />
+                  </button>
+                </div>
+
+                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 py-8 mt-8 border-t border-[#f4ece2]/10 text-xs text-[#b9a993]">
+                  <div className="flex items-center gap-2">
+                    <MapPin size={14} className="text-[#e6002a] shrink-0" />
+                    <span>{FUERA_CONTACT.hqShort}</span>
+                  </div>
+                  <a href="tel:+919449658382" className="flex items-center gap-2 hover:text-[#f4ece2]">
+                    <Phone size={14} className="text-[#e6002a] shrink-0" />
+                    <span>+91 94496 58382 / 78999 45862</span>
+                  </a>
+                  <a
+                    href={`mailto:${FUERA_CONTACT.primaryEmail}`}
+                    className="flex items-center gap-2 hover:text-[#f4ece2]"
+                  >
+                    <Mail size={14} className="text-[#e6002a] shrink-0" />
+                    <span>{FUERA_CONTACT.primaryEmail}</span>
+                  </a>
+                  <a
+                    href={FUERA_CONTACT.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 hover:text-[#f4ece2]"
+                  >
+                    <Instagram size={14} className="text-[#e6002a] shrink-0" />
+                    <span>{FUERA_CONTACT.instagramHandle}</span>
+                  </a>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#f4ece2]/10 text-[11px] text-[#b9a993]">
+                  <span>© 2026 FUERA Tech Solutions Pvt. Ltd.</span>
+                  <div className="flex items-center gap-5">
+                    <button
+                      type="button"
+                      onClick={() => navigate("/about")}
+                      className="hover:text-[#f4ece2]"
+                    >
+                      About
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => navigate("/privacy")}
+                      className="hover:text-[#f4ece2]"
+                    >
+                      Privacy
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => navigate("/terms")}
+                      className="hover:text-[#f4ece2]"
+                    >
+                      Terms
+                    </button>
+                  </div>
+                </div>
+              </footer>
+            </section>
+
+            <div id="end" />
+          </main>
         </div>
-      </section>
+      </div>
 
-      {/* ── SECTION 5: ABOUT FUERA & EXECUTIVE TEAMS ── */}
-      <section id="about" data-bento-sec="5" className="bento-sec">
-        <div className="max-w-[1240px] mx-auto space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 px-1">
-            <div>
-              <span className="text-[11px] font-mono font-bold uppercase tracking-[0.25em] text-[#e6002a] block mb-1">
-                ABOUT FUERA
-              </span>
-              <h2 className="text-2xl sm:text-4xl font-black tracking-tight" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                Built in Bangalore by Proven Leaders.
-              </h2>
-            </div>
-            <button
-              onClick={() => navigate("/about")}
-              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#e6002a] cursor-pointer"
-            >
-              <span>About Page</span>
-              <ArrowRight size={13} />
-            </button>
-          </div>
-
-          {/* Group 1: Main Executive Team & Department 01 — FUERA Tech Solutions */}
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-[#e6002a]">
-                MAIN EXECUTIVE TEAM // 01 FUERA TECH SOLUTIONS
-              </span>
-              <span className="text-[11px] font-mono" style={{ color: "var(--mute)" }}>
-                Founder &amp; Director · Technical Director · President &amp; MD · CEO
-              </span>
-            </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {TECH_LEADERSHIP.map(renderLeaderCard)}
-            </div>
-          </div>
-
-          {/* Group 2: Department 02 — FUERA Digital Marketing */}
-          <div className="space-y-3 pt-2">
-            <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-[#e6002a]">
-                DEPARTMENT 02 // FUERA DIGITAL MARKETING
-              </span>
-              <span className="text-[11px] font-mono" style={{ color: "var(--mute)" }}>
-                COO · CMO · MD Field Marketing · GM
-              </span>
-            </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {MARKETING_LEADERSHIP.map(renderLeaderCard)}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── SECTION 6: MONUMENTAL CLOSING BENTO STAGE & FOOTER ── */}
-      <section id="contact-section" data-bento-sec="6" className="bento-sec pb-10">
-        <div className="bento-show" data-r="" style={{ minHeight: 380, justifyContent: "center" }}>
-          <span className="text-[11px] font-mono font-bold tracking-[0.25em] text-[#e6002a] uppercase">
-            INITIATE YOUR ENGAGEMENT
-          </span>
-          <h2>Let&rsquo;s build something together.</h2>
-          <p className="bento-show-sub">
-            Partner with FUERA Tech Solutions &amp; Digital Marketing. Receive a structured scope and execution plan within 24 hours.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <button
-              type="button"
-              onClick={() => openEnquiry("Both Departments (Full Spectrum Integration)")}
-              className="bento-cta-btn"
-            >
-              <span>Start a Project</span>
-              <ArrowRight size={15} />
-            </button>
-            <button
-              type="button"
-              onClick={() => openDeptSection("tech")}
-              className="px-6 py-3.5 rounded-full border border-[var(--border)] bg-[var(--tile)] hover:border-[#e6002a] text-sm font-bold transition-all cursor-pointer"
-            >
-              01 Tech Solutions
-            </button>
-            <button
-              type="button"
-              onClick={() => openDeptSection("marketing")}
-              className="px-6 py-3.5 rounded-full border border-[var(--border)] bg-[var(--tile)] hover:border-[#e6002a] text-sm font-bold transition-all cursor-pointer"
-            >
-              02 Digital Marketing
-            </button>
-          </div>
-
-          <div
-            className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-8 mt-4 w-full max-w-5xl border-t text-xs font-mono"
-            style={{ borderColor: "var(--border)", color: "var(--mute)" }}
-          >
-            <div className="flex items-center justify-center gap-1.5">
-              <MapPin size={14} className="text-[#e6002a] shrink-0" />
-              <span>{FUERA_CONTACT.hqShort}</span>
-            </div>
-            <a href="tel:+919449658382" className="flex items-center justify-center gap-1.5 hover:text-[#e6002a]">
-              <Phone size={14} className="text-[#e6002a] shrink-0" />
-              <span>+91 94496 58382 / 78999 45862</span>
-            </a>
-            <a href={`mailto:${FUERA_CONTACT.primaryEmail}`} className="flex items-center justify-center gap-1.5 hover:text-[#e6002a]">
-              <Mail size={14} className="text-[#e6002a] shrink-0" />
-              <span>{FUERA_CONTACT.primaryEmail}</span>
-            </a>
-            <a
-              href={FUERA_CONTACT.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-1.5 hover:text-[#e6002a]"
-            >
-              <Instagram size={14} className="text-[#e6002a] shrink-0" />
-              <span>{FUERA_CONTACT.instagramHandle}</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Clean Minimal Editorial Footer */}
-      <footer className="max-w-[1240px] mx-auto px-4 sm:px-7 py-8 border-t flex flex-col sm:flex-row items-center justify-between gap-4 text-xs" style={{ borderColor: "var(--border)", color: "var(--mute)" }}>
-        <div className="flex items-center gap-3">
-          <span>© 2026 FUERA Tech Solutions.</span>
-          <button onClick={() => setShowIntro(true)} className="inline-flex items-center gap-1 hover:text-[#e6002a] cursor-pointer">
-            <RotateCcw size={12} />
-            <span>Replay Intro</span>
-          </button>
-        </div>
-        <div className="flex flex-wrap items-center justify-center gap-5 font-medium">
-          <button onClick={() => openDeptSection("tech")} className="hover:text-[#e6002a] cursor-pointer">
-            Tech Solutions
-          </button>
-          <button onClick={() => openDeptSection("marketing")} className="hover:text-[#e6002a] cursor-pointer">
-            Digital Marketing
-          </button>
-          <button onClick={() => navigate("/privacy")} className="hover:text-[#e6002a] cursor-pointer">
-            Privacy
-          </button>
-          <button onClick={() => navigate("/terms")} className="hover:text-[#e6002a] cursor-pointer">
-            Terms
-          </button>
-          <button onClick={toggleTheme} className="hover:text-[#e6002a] cursor-pointer inline-flex items-center gap-1">
-            {theme === "dark" ? <Sun size={12} /> : <Moon size={12} />}
-            <span>{theme === "dark" ? "Light Mode" : "Dark Mode"}</span>
-          </button>
-        </div>
-      </footer>
-
-      {/* Live Web3Forms Project Enquiry Modal */}
-      <EnquiryModal open={enquiryModalOpen} onClose={() => setEnquiryModalOpen(false)} initialScope={enquiryScope} />
+      {/* Live Web3Forms Enquiry Modal (Rendered outside ScrollSmoother fixed stack) */}
+      <EnquiryModal
+        open={enquiryModalOpen}
+        onClose={() => setEnquiryModalOpen(false)}
+        initialScope={enquiryScope}
+      />
     </div>
   );
 }
