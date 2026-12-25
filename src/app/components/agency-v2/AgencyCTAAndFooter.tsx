@@ -56,10 +56,10 @@ export default function AgencyCTAAndFooter({ onEnquire, onScrollTo }: AgencyCTAA
         <div className="padding-global is-cta">
           <div className="cta-wrap">
             <img
-              src={FUERA_BRAND_ASSETS.heroConcept}
+              src={FUERA_BRAND_ASSETS.darkGradient}
               loading="lazy"
               alt="FUERA Tech Solutions & Digital Marketing"
-              className="img opacity-35"
+              className="img opacity-80"
             />
             <div data-reveal="scale" className="container-large">
               <div className="cta_top">

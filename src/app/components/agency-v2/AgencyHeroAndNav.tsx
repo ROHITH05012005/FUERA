@@ -3,9 +3,9 @@ import { Mail, Phone, Star } from "lucide-react";
 import {
   FUERA_BRAND_ASSETS,
   FUERA_CONTACT,
-  HERO_RING_CARDS,
   VERIFIED_COLLABORATIONS,
 } from "../../data/fueraAgencyV2Data";
+import HeroWorkRingCard, { HERO_WORK_BOXES } from "./HeroWorkRingCard";
 
 interface AgencyHeroAndNavProps {
   onEnquire: (scope?: string) => void;
@@ -20,63 +20,16 @@ const NAV_LINKS = [
   { label: "Work", id: "work" },
 ];
 
-interface RingCardData {
-  badge: string;
-  title: string;
-  metric: string;
-}
-
-function RingTile({
-  card,
-  extraClass = "",
-  variant = "dark",
-}: {
-  card: RingCardData;
-  extraClass?: string;
-  variant?: "dark" | "lime";
-}) {
-  return (
-    <div className={`img3d ${extraClass}`.trim()}>
-      <div
-        className={`image3d flex flex-col justify-between p-2.5 border ${
-          variant === "lime"
-            ? "bg-[#d6fd70] text-[#131313] border-[#131313]/15"
-            : "bg-[#131313] text-white border-white/15"
-        }`}
-      >
-        <div className="flex items-center justify-between gap-1">
-          <span
-            className={`text-[9px] uppercase tracking-[0.12em] font-semibold px-1.5 py-0.5 rounded ${
-              variant === "lime"
-                ? "bg-[#131313] text-[#d6fd70]"
-                : "bg-white/10 text-[#d6fd70]"
-            }`}
-            style={{ fontFamily: "'Geist Mono', monospace" }}
-          >
-            {card.badge}
-          </span>
-          <span
-            className={`h-1.5 w-1.5 rounded-full ${
-              variant === "lime" ? "bg-[#131313]" : "bg-[#d6fd70]"
-            }`}
-          />
-        </div>
-        <div className="text-left">
-          <div className="text-[11px] font-semibold leading-tight tracking-tight">
-            {card.title}
-          </div>
-          <div
-            className={`text-[9px] mt-0.5 ${
-              variant === "lime" ? "text-[#131313]/75" : "text-white/60"
-            }`}
-          >
-            {card.metric}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
+const RING_POSITIONS = [
+  "",
+  "is-first",
+  "is-second",
+  "is-third",
+  "is-fourth",
+  "is-fifth",
+  "is-six",
+  "is-seven",
+];
 
 export default function AgencyHeroAndNav({ onEnquire, onScrollTo }: AgencyHeroAndNavProps) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -314,57 +267,58 @@ export default function AgencyHeroAndNav({ onEnquire, onScrollTo }: AgencyHeroAn
           <div style={{ height: "1rem" }} className="spacer-mobile" />
         </div>
 
-        {/* 100% FUERA-Exclusive 3D Rotating Perspective Ring Stack */}
+        {/* 100% FUERA-Exclusive 3D Rotating Perspective Ring of All Works We Provide */}
         <div data-hero-visual="" className="_3d">
           <div className="wrap">
             <div className="group first">
-              <RingTile card={HERO_RING_CARDS.ring1[0]} variant="dark" />
-              <RingTile card={HERO_RING_CARDS.ring1[1]} extraClass="is-first" variant="dark" />
-              <RingTile card={HERO_RING_CARDS.ring1[2]} extraClass="is-second" variant="lime" />
-              <RingTile card={HERO_RING_CARDS.ring1[3]} extraClass="is-third" variant="dark" />
-              <RingTile card={HERO_RING_CARDS.ring1[0]} extraClass="is-fourth" variant="dark" />
-              <RingTile card={HERO_RING_CARDS.ring1[1]} extraClass="is-fifth" variant="lime" />
-              <RingTile card={HERO_RING_CARDS.ring1[2]} extraClass="is-six" variant="dark" />
-              <RingTile card={HERO_RING_CARDS.ring1[3]} extraClass="is-seven" variant="dark" />
+              {RING_POSITIONS.map((cls, i) => (
+                <HeroWorkRingCard
+                  key={HERO_WORK_BOXES[i].id}
+                  card={HERO_WORK_BOXES[i]}
+                  extraClass={cls}
+                  onClick={() => onScrollTo("divisions")}
+                />
+              ))}
             </div>
             <div className="group second">
-              <RingTile card={HERO_RING_CARDS.ring2[0]} variant="lime" />
-              <RingTile card={HERO_RING_CARDS.ring2[1]} extraClass="is-first" variant="dark" />
-              <RingTile card={HERO_RING_CARDS.ring2[2]} extraClass="is-second" variant="dark" />
-              <RingTile card={HERO_RING_CARDS.ring2[3]} extraClass="is-third" variant="lime" />
-              <RingTile card={HERO_RING_CARDS.ring2[0]} extraClass="is-fourth" variant="dark" />
-              <RingTile card={HERO_RING_CARDS.ring2[1]} extraClass="is-fifth" variant="dark" />
-              <RingTile card={HERO_RING_CARDS.ring2[2]} extraClass="is-six" variant="lime" />
-              <RingTile card={HERO_RING_CARDS.ring2[3]} extraClass="is-seven" variant="dark" />
+              {RING_POSITIONS.map((cls, i) => (
+                <HeroWorkRingCard
+                  key={HERO_WORK_BOXES[i + 8].id}
+                  card={HERO_WORK_BOXES[i + 8]}
+                  extraClass={cls}
+                  onClick={() => onScrollTo("divisions")}
+                />
+              ))}
             </div>
             <div className="group third">
-              <RingTile card={HERO_RING_CARDS.ring3[0]} variant="dark" />
-              <RingTile card={HERO_RING_CARDS.ring3[1]} extraClass="is-first" variant="lime" />
-              <RingTile card={HERO_RING_CARDS.ring3[2]} extraClass="is-second" variant="dark" />
-              <RingTile card={HERO_RING_CARDS.ring3[3]} extraClass="is-third" variant="dark" />
-              <RingTile card={HERO_RING_CARDS.ring3[0]} extraClass="is-fourth" variant="lime" />
-              <RingTile card={HERO_RING_CARDS.ring3[1]} extraClass="is-fifth" variant="dark" />
-              <RingTile card={HERO_RING_CARDS.ring3[2]} extraClass="is-six" variant="dark" />
-              <RingTile card={HERO_RING_CARDS.ring3[3]} extraClass="is-seven" variant="lime" />
+              {RING_POSITIONS.map((cls, i) => (
+                <HeroWorkRingCard
+                  key={HERO_WORK_BOXES[i + 16].id}
+                  card={HERO_WORK_BOXES[i + 16]}
+                  extraClass={cls}
+                  onClick={() => onScrollTo("divisions")}
+                />
+              ))}
             </div>
           </div>
         </div>
 
-        {/* FUERA Brand Atmospheric Background */}
-        <img
-          src={FUERA_BRAND_ASSETS.heroConcept}
+        {/* Clean Atmospheric Horizon Sky Backdrop Matching Curved 3D Boxes */}
+        <div
           data-hero-bg=""
-          loading="eager"
-          fetchPriority="high"
-          alt="FUERA Tech Solutions & Digital Marketing Visual"
-          className="img is-hero opacity-45"
+          aria-hidden="true"
+          className="img is-hero"
+          style={{
+            background:
+              "radial-gradient(ellipse 110% 60% at 50% 0%, #0b1628 0%, #153b6e 38%, #2e7dc9 68%, #6ec3f7 100%)",
+          }}
         />
         <div
           aria-hidden="true"
           className="img is-hero"
           style={{
             background:
-              "radial-gradient(circle at 50% 35%, rgba(214,253,112,0.16) 0%, rgba(19,19,19,0.72) 52%, rgba(7,7,9,0.96) 100%)",
+              "radial-gradient(circle at 20% 78%, rgba(255,255,255,0.42) 0%, transparent 45%), radial-gradient(circle at 82% 72%, rgba(255,255,255,0.38) 0%, transparent 48%), linear-gradient(180deg, rgba(8,14,26,0.52) 0%, transparent 52%, rgba(8,14,26,0.42) 100%)",
           }}
         />
 

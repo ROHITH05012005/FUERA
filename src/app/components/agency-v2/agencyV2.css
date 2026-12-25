@@ -1040,12 +1040,13 @@
 
 .agency-v2-root .image3d {
   aspect-ratio: 1;
-  object-fit: cover;
   backface-visibility: hidden;
-  width: 100%;
+  width: 8rem;
+  height: 8rem;
   transform-style: preserve-3d;
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
   position: relative;
+  overflow: hidden;
   transform: rotateX(90deg) rotateY(0) rotate(0);
 }
 
