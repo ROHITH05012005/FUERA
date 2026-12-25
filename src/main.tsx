@@ -11,10 +11,6 @@ import PrivacyPage from "./app/pages/PrivacyPage.tsx";
 import TermsPage from "./app/pages/TermsPage.tsx";
 import "./styles/index.css";
 
-// Enforce luxury dark aesthetic
-document.documentElement.classList.add("dark");
-localStorage.setItem("theme", "dark");
-
 createRoot(document.getElementById("root")!).render(
   <BrowserRouter>
     <Routes>

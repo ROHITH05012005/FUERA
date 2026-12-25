@@ -1,101 +1,31 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router";
-import * as THREE from "three";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ScrollSmoother } from "gsap/ScrollSmoother";
-import { SplitText } from "gsap/SplitText";
-import { Phone, Mail, MapPin, Instagram, ArrowUpRight } from "lucide-react";
+import Swiper from "swiper";
+import { Keyboard, Mousewheel } from "swiper/modules";
+import "swiper/css";
 import EnquiryModal from "./components/ui/EnquiryModal";
-import {
-  LithoSceneCanvas,
-  type LithoCursorState,
-  type LithoSceneController,
-} from "./components/litho/LithoSceneCanvas";
-import "./components/litho/litho.css";
-import {
-  FUERA_CONTACT,
-  TECH_LEADERSHIP,
-  MARKETING_LEADERSHIP,
-} from "./data/fueraHomeData";
+import AgencyHeroAndNav from "./components/agency-v2/AgencyHeroAndNav";
+import AgencyAboutAndLeadership from "./components/agency-v2/AgencyAboutAndLeadership";
+import AgencyServicesAndDivisions from "./components/agency-v2/AgencyServicesAndDivisions";
+import AgencyExpertiseBento from "./components/agency-v2/AgencyExpertiseBento";
+import AgencyTracksAndWork from "./components/agency-v2/AgencyTracksAndWork";
+import AgencyCTAAndFooter from "./components/agency-v2/AgencyCTAAndFooter";
+import "./components/agency-v2/agencyV2.css";
 import { useSEO } from "./hooks/useSEO";
-
-gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
-
-const CRAFT_COLUMNS = [
-  {
-    code: "01",
-    title: "AI & Tech",
-    items: [
-      { label: "AI & Intelligent Automation", scope: "AI & Intelligent Automation" },
-      { label: "WhatsApp & Website Chatbots", scope: "AI & Intelligent Automation" },
-      { label: "ERP & CRM Solutions", scope: "ERP & CRM Solutions" },
-      { label: "Custom Software & Android Apps", scope: "Software & Application Development" },
-      { label: "Cloud, Security & AMC Support", scope: "Cloud & IT Solutions" },
-      { label: "Power BI & Industrial IoT", scope: "Business Intelligence & Analytics" },
-    ],
-  },
-  {
-    code: "02",
-    title: "Platforms",
-    items: [
-      { label: "Web & E-commerce Apps", scope: "Software & Application Development" },
-      { label: "Shopify & WooCommerce Stores", scope: "Website & E-commerce Development" },
-      { label: "Booking & Business Portals", scope: "Software & Application Development" },
-      { label: "Pinterest & Platform Systems", scope: "Pinterest & Platform Solutions" },
-      { label: "API Development & Integration", scope: "Software & Application Development" },
-      { label: "Internships & Tech Training", scope: "Internship & Professional Training" },
-    ],
-  },
-  {
-    code: "03",
-    title: "Search & Studio",
-    items: [
-      { label: "SEO & Search Marketing", scope: "SEO & Search Marketing" },
-      { label: "Google Business Profile & ORM", scope: "Google Business Profile Management" },
-      { label: "Social Media Management", scope: "Social Media Management" },
-      { label: "Instagram Reels & Video Studio", scope: "Content Creation & Video Production" },
-      { label: "Product & Corporate Photography", scope: "Content Creation & Video Production" },
-      { label: "Branding & Corporate Identity", scope: "Branding & Corporate Identity" },
-    ],
-  },
-  {
-    code: "04",
-    title: "Growth & Field",
-    items: [
-      { label: "Meta, Google & YouTube Ads", scope: "Performance Marketing & Paid Advertising" },
-      { label: "Influencer & Creator Marketing", scope: "Influencer & Creator Marketing" },
-      { label: "WhatsApp & Email Marketing", scope: "WhatsApp & Email Marketing" },
-      { label: "E-commerce Shopping Ads & CRO", scope: "E-commerce Marketing" },
-      { label: "Field, Stall & Event Marketing", scope: "Field & Offline Marketing" },
-      { label: "B2B & B2C Lead Generation", scope: "Lead Generation & Business Development" },
-    ],
-  },
-];
 
 export default function App() {
   useSEO({
-    title: "FUERA — Build The Future | Tech Solutions & Digital Marketing",
+    title: "FUERA — Tech Solutions & Digital Marketing | AI, Software & Growth Agency",
     description:
-      "Growth Powered by Strategy. FUERA unites custom AI, ERP/CRM, Android & web software engineered by FUERA Tech Solutions with full-funnel growth in FUERA Digital Marketing from Bangalore.",
+      "Growth Powered by Strategy. FUERA unites custom AI automation, ERP/CRM, Android apps, Power BI & cloud engineering in Tech Solutions with SEO, performance ads & creative branding in Digital Marketing.",
     path: "/",
   });
 
-  const navigate = useNavigate();
-
   const rootRef = useRef<HTMLDivElement | null>(null);
-  const titleRef = useRef<HTMLHeadingElement | null>(null);
-  const loaderRef = useRef<HTMLDivElement | null>(null);
-  const counterRef = useRef<HTMLSpanElement | null>(null);
-  const cursorElRef = useRef<HTMLDivElement | null>(null);
-  const cursorStateRef = useRef<LithoCursorState>({ targetWidth: 16, targetGlow: 1 });
-  const smootherRef = useRef<ScrollSmoother | null>(null);
-  const menuTlRef = useRef<gsap.core.Timeline | null>(null);
-  const sceneReadyRef = useRef<LithoSceneController | null>(null);
-  const introStartedRef = useRef(false);
-
   const [enquiryModalOpen, setEnquiryModalOpen] = useState(false);
-  const [enquiryScope, setEnquiryScope] = useState("Both Departments (Full Spectrum Integration)");
+  const [enquiryScope, setEnquiryScope] = useState(
+    "Both Departments (Full Spectrum Integration)"
+  );
 
   const reducedMotion = useMemo(
     () =>
@@ -104,811 +34,452 @@ export default function App() {
     []
   );
 
-  const openEnquiry = useCallback((scope?: string) => {
+  const handleEnquire = useCallback((scope?: string) => {
     setEnquiryScope(scope || "Both Departments (Full Spectrum Integration)");
     setEnquiryModalOpen(true);
   }, []);
 
-  const fitTitle = useCallback(() => {
-    const mainTitle = titleRef.current;
-    const container = mainTitle?.parentElement;
-    if (!mainTitle || !container) return;
-    const cs = getComputedStyle(container);
-    const availableWidth =
-      container.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    mainTitle.style.display = "inline-block";
-    mainTitle.style.fontSize = "100px";
-    const measuredWidth = mainTitle.getBoundingClientRect().width || 1;
-    mainTitle.style.display = "";
-    mainTitle.style.fontSize = "";
-    const fit = Math.min((100 * availableWidth) / measuredWidth, window.innerHeight * 0.26);
-    mainTitle.style.setProperty("--fit", `${fit}px`);
+  const handleScrollTo = useCallback((id: string) => {
+    const cleanId = id.replace(/^#/, "");
+    const el = document.getElementById(cleanId);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }, []);
 
-  const setProgress = useCallback(
-    (n: number, onComplete?: () => void) => {
-      const counter = counterRef.current;
-      if (!counter) {
-        onComplete?.();
-        return;
-      }
-      if (reducedMotion) {
-        counter.textContent = String(n);
-        onComplete?.();
-        return;
-      }
-      gsap.to(counter, {
-        duration: 1,
-        innerText: n,
-        snap: { innerText: 1 },
-        overwrite: true,
-        onComplete,
-      });
-    },
-    [reducedMotion]
-  );
-
-  const scrollToTarget = useCallback(
-    (hash: string) => {
-      menuTlRef.current?.reverse();
-      if (smootherRef.current) {
-        smootherRef.current.scrollTo(hash, true);
-      } else {
-        const target = document.querySelector(hash);
-        if (target) {
-          target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
-        }
-      }
-    },
-    [reducedMotion]
-  );
-
-  const playIntroAndScroll = useCallback(
-    (ctrl: LithoSceneController) => {
-      if (introStartedRef.current) return;
-      introStartedRef.current = true;
-
-      const isMobile = () => window.innerWidth <= 768;
-
-      if (!reducedMotion) {
-        smootherRef.current = ScrollSmoother.create({
-          wrapper: "#smooth-wrapper",
-          content: "#smooth-content",
-          smooth: 1.5,
-          speed: 1,
-          smoothTouch: 0.2,
-          effects: true,
-        });
-        smootherRef.current.scrollTo(0, false);
-      }
-
-      const sectionH = isMobile() ? window.innerHeight * 1.3 : window.innerHeight * 1.5;
-
-      gsap.to(ctrl.sharedUniforms.uProgress, {
-        value: 1,
-        ease: "none",
-        scrollTrigger: {
-          trigger: "#content",
-          scrub: reducedMotion ? true : 1,
-          start: "top top",
-          end: `+=${sectionH * 2}`,
-        },
-      });
-
-      if (ctrl.cloud) {
-        const getStops = () => {
-          const w = window.innerWidth;
-          const h = window.innerHeight;
-          const aspect = w / h;
-          const sScale = w <= 768 ? 0.5 : 1;
-          const halfW = 12 * Math.tan(THREE.MathUtils.degToRad(30)) * aspect;
-          const colX = aspect >= 1.1 && w >= 1024 ? 5.3 * sScale : Math.min(2.65, halfW * 0.45);
-          const colY = aspect >= 1.1 && w >= 1024 ? -0.4 * sScale : 1.5;
-          return {
-            domeX: 0,
-            domeY: -1.1 * sScale,
-            colX,
-            colY,
-          };
-        };
-
-        const timeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: "#content",
-            scrub: reducedMotion ? true : 1,
-            start: "top top",
-            end: `+=${(sectionH * 2 * 7) / 6}`,
-            invalidateOnRefresh: true,
-          },
-        });
-        timeline
-          .to(ctrl.cloud.position, {
-            x: () => getStops().domeX,
-            y: () => getStops().domeY,
-            z: 0,
-            duration: 1,
-            ease: reducedMotion ? "none" : "power3.inOut",
-          })
-          .to(ctrl.cloud.position, {
-            x: () => getStops().colX,
-            y: () => getStops().colY,
-            z: 0,
-            duration: 1,
-            ease: reducedMotion ? "none" : "power3.inOut",
-          });
-      }
-
-      gsap.to(ctrl.dust.rotation, {
-        x: Math.PI * 2,
-        y: Math.PI * 2,
-        ease: "none",
-        scrollTrigger: {
-          trigger: "#smooth-content",
-          start: "top top",
-          end: "bottom bottom",
-          scrub: reducedMotion ? true : 1,
-        },
-      });
-
-      if (!reducedMotion) {
-        document.querySelectorAll<HTMLElement>(".words-splitted").forEach((el) => {
-          const amount = parseFloat(el.dataset.amount || "1");
-          const split = new SplitText(el, { type: "chars,words" });
-          gsap.set(split.words, { overflow: "hidden" });
-          gsap.set(split.chars, { display: "inline-block", autoAlpha: 0, y: 100 });
-          gsap.to(split.chars, {
-            y: 0,
-            rotate: 0,
-            autoAlpha: 1,
-            duration: 0.8,
-            stagger: { amount: amount / 2 },
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: el,
-              start: isMobile() ? "top 65%" : "top 90%",
-              once: true,
-            },
-          });
-        });
-      }
-
-      const loader = loaderRef.current;
-      if (reducedMotion) {
-        if (loader) loader.style.display = "none";
-        gsap.set(["#main-header", "#content", "#main-title", "#main-description"], {
-          autoAlpha: 1,
-          opacity: 1,
-        });
-        ctrl.camera.position.z = 12;
-        ctrl.sharedUniforms.uIntro.value = 1;
-        ctrl.grainPass.uniforms.uIntro.value = 1;
-        return;
-      }
-
-      const loaderSplit = new SplitText("#loader", { type: "chars" });
-      const titleSplit = new SplitText("#main-title", { type: "words,lines" });
-      gsap.set(titleSplit.lines, { overflow: "hidden" });
-      gsap.set(titleSplit.words, { display: "inline-block" });
-      const descSplit = new SplitText("#main-description", { type: "chars,words" });
-
-      const introTl = gsap.timeline();
-      introTl.to(
-        loaderSplit.chars,
-        {
-          y: 200,
-          autoAlpha: 0,
-          duration: 0.8,
-          ease: "back.in",
-          stagger: { amount: 0.5 },
-          onComplete: () => {
-            if (loader) loader.style.display = "none";
-          },
-        },
-        0
-      );
-
-      introTl.to("#content", { autoAlpha: 1, duration: 0.5 }, 0.5);
-      introTl.to(ctrl.camera.position, { z: 12, duration: 3, ease: "power4.out" }, 0.5);
-
-      introTl.to(
-        [ctrl.sharedUniforms.uIntro, ctrl.grainPass.uniforms.uIntro],
-        { value: 1, duration: 3, ease: "power4.out" },
-        1.3
-      );
-
-      introTl.from(
-        titleSplit.words,
-        {
-          y: 200,
-          rotate: 15,
-          duration: 1,
-          stagger: 0.1,
-          ease: "power4.out",
-          onStart: () => {
-            gsap.set("#main-title", { opacity: 1 });
-          },
-        },
-        1.75
-      );
-
-      introTl.from(
-        descSplit.chars,
-        {
-          y: 50,
-          rotate: 15,
-          opacity: 0,
-          duration: 0.5,
-          stagger: { amount: 0.5 },
-          ease: "power4.out",
-          onStart: () => {
-            gsap.set("#main-description", { opacity: 1 });
-          },
-        },
-        2.0
-      );
-
-      introTl.fromTo(
-        "#main-header",
-        { opacity: 0, y: -50 },
-        { opacity: 1, y: 0, duration: 1, ease: "power4.out" },
-        2.0
-      );
-    },
-    [reducedMotion]
-  );
-
-  const handleSceneReady = useCallback(
-    (ctrl: LithoSceneController) => {
-      sceneReadyRef.current = ctrl;
-      setProgress(100, () => playIntroAndScroll(ctrl));
-    },
-    [playIntroAndScroll, setProgress]
-  );
-
   useEffect(() => {
-    document.documentElement.classList.add("litho-active");
-    fitTitle();
+    document.documentElement.classList.remove("dark", "litho-active");
+    document.documentElement.classList.add("agency-v2-active");
+
+    const rootEl = rootRef.current;
+    if (!rootEl) return;
+
+    const observers: IntersectionObserver[] = [];
+    const tickers: Array<() => void> = [];
+    const swipers: Swiper[] = [];
+    const mqCleanups: Array<() => void> = [];
+
+    const observeOnce = (el: Element, cb: () => void) => {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[entries.length - 1];
+          if (
+            entry.isIntersecting &&
+            entry.intersectionRect.height >=
+              Math.min(80, entry.boundingClientRect.height * 0.25)
+          ) {
+            obs.disconnect();
+            cb();
+          }
+        },
+        { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] }
+      );
+      obs.observe(el);
+      observers.push(obs);
+    };
 
     const ctx = gsap.context(() => {
-      // Marquee strips
-      document.querySelectorAll<HTMLElement>(".strip").forEach((strip) => {
-        const dur = parseFloat(strip.dataset.duration || "30");
-        const isRev = strip.dataset.direction === "reverse";
-        const tween = gsap.to(strip, {
-          keyframes: { xPercent: isRev ? [-25, 0] : [0, -25] },
-          duration: dur,
-          repeat: -1,
-          ease: "none",
-        });
+      if (reducedMotion) {
+        gsap.set(
+          "[data-anim], [hero-text], [data-hero-bg], [data-hero-visual], [data-hero-wrap], [data-hero-button], [data-stagger] > *, [data-reveal]",
+          { clearProps: "all", autoAlpha: 1 }
+        );
+        return;
+      }
 
-        if (reducedMotion) {
-          tween.pause();
-        } else {
-          strip.addEventListener("mouseenter", () => {
-            gsap.to(tween, { timeScale: 0.15, duration: 0.5, ease: "power3.out" });
-          });
-          strip.addEventListener("mouseleave", () => {
-            gsap.to(tween, { timeScale: 1, duration: 0.5, ease: "power3.out" });
-          });
+      // Hero Entrance Timeline
+      const heroTl = gsap.timeline();
+      rootEl.querySelectorAll("[data-hero-wrap]").forEach((el) => {
+        heroTl.from(el, { scale: 1.08, duration: 1, ease: "power1.out" }, 0);
+      });
+      rootEl.querySelectorAll("[data-hero-bg]").forEach((el) => {
+        heroTl.from(el, { scale: 1.18, duration: 1.5, ease: "power1.inOut" }, 0);
+      });
+      rootEl.querySelectorAll("[data-hero-visual]").forEach((el) => {
+        heroTl.from(
+          el,
+          { scale: 0, autoAlpha: 0, duration: 1.25, ease: "back.out(1.7)" },
+          0
+        );
+      });
+      const heroTexts = rootEl.querySelectorAll("[hero-text]");
+      if (heroTexts.length) {
+        heroTl.from(
+          heroTexts,
+          { autoAlpha: 0, y: "1.5rem", duration: 0.6, stagger: 0.1, ease: "power2.out" },
+          0
+        );
+      }
+      const heroBtns = rootEl.querySelectorAll("[data-hero-button]");
+      if (heroBtns.length) {
+        heroTl.from(
+          heroBtns,
+          {
+            scale: 0,
+            autoAlpha: 0,
+            duration: 0.6,
+            stagger: { amount: 0.25 },
+            ease: "power2.out",
+          },
+          0.3
+        );
+      }
+
+      // 3D Hero Rings Continuous Rotation
+      gsap.utils.toArray<Element>("._3d .group", rootEl).forEach((el) => {
+        gsap.to(el, {
+          rotation: "-=360",
+          duration: 40,
+          ease: "none",
+          repeat: -1,
+        });
+      });
+
+      // Partner & Dept Marquee Loop
+      rootEl.querySelectorAll(".loop").forEach((el) => {
+        if (el.querySelectorAll(".loop_logos").length >= 2) {
+          gsap.to(el, { xPercent: -50, duration: 24, ease: "none", repeat: -1 });
         }
       });
 
-      // Dropdown menu
-      const hasDropdown = document.querySelector<HTMLElement>(".has-dropdown");
-      const dropdown = document.querySelector<HTMLElement>(".dropdown");
-      const dropdownItems = dropdown?.querySelectorAll("li");
-      if (hasDropdown && dropdown && dropdownItems) {
-        const menuTl = gsap.timeline({
-          paused: true,
-          onStart: () => {
-            gsap.set(dropdown, { autoAlpha: 1, pointerEvents: "auto" });
-          },
-          onReverseComplete: () => {
-            gsap.set(dropdown, { autoAlpha: 0, pointerEvents: "none" });
-          },
+      // Title Inline Icons Width Wipe
+      if (!window.matchMedia("(max-width: 767px)").matches) {
+        rootEl.querySelectorAll(".title-wrap").forEach((wrap) => {
+          const icons = wrap.querySelectorAll(".title-icon");
+          if (icons.length) {
+            const tl = gsap.from(icons, {
+              width: 0,
+              duration: 1,
+              ease: "power3.out",
+              paused: true,
+            });
+            observeOnce(wrap, () => tl.play());
+          }
+        });
+      }
+
+      // Number Count-Up Elements
+      rootEl
+        .querySelectorAll("[fs-numbercount-element='number'], [fs-numbercount-end]")
+        .forEach((el) => {
+          const endVal = parseFloat(
+            el.getAttribute("fs-numbercount-end") || el.textContent || "0"
+          );
+          const startVal = parseFloat(
+            el.getAttribute("fs-numbercount-start") || "0"
+          );
+          const dur =
+            parseFloat(el.getAttribute("fs-numbercount-duration") || "1200") / 1000;
+          if (Number.isNaN(endVal)) return;
+
+          const obj = { v: startVal };
+          const update = () => {
+            el.textContent = Math.round(obj.v).toLocaleString("en-US");
+          };
+          update();
+          observeOnce(el, () => {
+            gsap.to(obj, { v: endVal, duration: dur, ease: "power1.out", onUpdate: update });
+          });
         });
 
-        menuTl.fromTo(
-          dropdown,
-          { backgroundColor: "rgba(12,10,7,0)" },
-          { backgroundColor: "rgba(12,10,7,0.92)", duration: 0.35, ease: "power2.out" },
-          0
-        );
+      // Bento Card Reveals (progress bars, rows, bar chart, word stagger)
+      rootEl.querySelectorAll('[data-anim="card-reveal"]').forEach((card) => {
+        const tl = gsap.timeline({ paused: true });
+        tl.from(card, { autoAlpha: 0, scale: 0.92, duration: 0.55, ease: "power3.out" });
 
-        menuTl.from(
-          dropdownItems,
-          {
-            duration: 0.5,
-            ease: "back.out",
-            autoAlpha: 0,
-            y: -50,
-            stagger: { amount: 0.2 },
-          },
-          0
-        );
-
-        menuTlRef.current = menuTl;
-      }
-    }, rootRef);
-
-    // Delegated cursor scale on [data-cursor] elements
-    const onOver = (e: MouseEvent) => {
-      const target = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-cursor]");
-      if (target) {
-        cursorStateRef.current.targetWidth = parseFloat(target.dataset.cursor || "16");
-        cursorStateRef.current.targetGlow = 0;
-      }
-    };
-    const onOut = (e: MouseEvent) => {
-      const target = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-cursor]");
-      const related = (e.relatedTarget as HTMLElement | null)?.closest<HTMLElement>("[data-cursor]");
-      if (target && !related) {
-        cursorStateRef.current.targetWidth = 16;
-        cursorStateRef.current.targetGlow = 1;
-      }
-    };
-    document.addEventListener("mouseover", onOver);
-    document.addEventListener("mouseout", onOut);
-
-    // 9s failsafe in case reveal stalls
-    const failsafeTimer = window.setTimeout(() => {
-      const contentEl = document.getElementById("content");
-      if (contentEl && parseFloat(getComputedStyle(contentEl).opacity) < 0.5) {
-        if (loaderRef.current) loaderRef.current.style.display = "none";
-        gsap.set(["#main-header", "#content", "#main-title", "#main-description"], {
-          autoAlpha: 1,
-          opacity: 1,
-        });
-        if (sceneReadyRef.current) {
-          sceneReadyRef.current.camera.position.z = 12;
-          sceneReadyRef.current.sharedUniforms.uIntro.value = 1;
-          sceneReadyRef.current.grainPass.uniforms.uIntro.value = 1;
+        const fades = card.querySelectorAll('[data-anim="fade-up"]');
+        if (fades.length) {
+          tl.from(
+            fades,
+            { autoAlpha: 0, y: 10, duration: 0.4, stagger: 0.1, ease: "power2.out" },
+            "-=0.4"
+          );
         }
-      }
-    }, 9000);
+
+        card.querySelectorAll<HTMLElement>('[data-anim="progress"]').forEach((p) => {
+          const fill = p.firstElementChild as HTMLElement | null;
+          if (fill) {
+            const targetW = fill.style.width || "78%";
+            gsap.set(fill, { width: "0%" });
+            tl.to(fill, { width: targetW, duration: 0.9, ease: "power2.inOut" }, "-=0.15");
+          }
+        });
+
+        card.querySelectorAll('[data-anim="stagger-rows"]').forEach((rows) => {
+          tl.from(
+            rows.children,
+            { autoAlpha: 0, x: 20, duration: 0.4, stagger: 0.1, ease: "power2.out" },
+            "-=0.35"
+          );
+        });
+
+        const barChart = card.querySelector('[data-anim="bar-grow"]');
+        if (barChart) {
+          const bars = barChart.querySelectorAll(".bcard_bar");
+          bars.forEach((b) => gsap.set(b, { scaleY: 0, transformOrigin: "bottom center" }));
+          const years = barChart.querySelectorAll(".bcard_text-year");
+          tl.from(
+            years,
+            { autoAlpha: 0, y: 6, duration: 0.25, stagger: 0.05, ease: "power2.out" },
+            "-=0.3"
+          );
+          tl.to(
+            bars,
+            { scaleY: 1, duration: 0.6, stagger: 0.09, ease: "back.out(1.4)" },
+            "-=0.1"
+          );
+        }
+
+        card.querySelectorAll('[data-anim="stagger-text"]').forEach((st) => {
+          tl.from(
+            st.children,
+            { autoAlpha: 0, y: 12, duration: 0.35, stagger: 0.09, ease: "power2.out" },
+            "-=0.35"
+          );
+        });
+
+        observeOnce(card, () => tl.play());
+      });
+
+      // Orbit Ring Reveal + Orbital Ticker Float
+      rootEl.querySelectorAll<HTMLElement>('[data-anim="orbit-reveal"]').forEach((orbit) => {
+        const tl = gsap.timeline({ paused: true });
+        const rings = orbit.querySelectorAll(".ocard_ring");
+        tl.from(orbit, { autoAlpha: 0, duration: 0.25 });
+        tl.from(rings, { scale: 0, autoAlpha: 0, duration: 0.45, ease: "back.out(2)" }, "-=0.15");
+        const centerFade = orbit.querySelector('[data-anim="fade-up"]');
+        if (centerFade) {
+          tl.from(centerFade, { scale: 0, autoAlpha: 0, duration: 0.45, ease: "back.out(2)" }, "-=0.4");
+        }
+        const pills = orbit.querySelectorAll<HTMLElement>('[data-anim="pill-float"]');
+        pills.forEach((pill) => {
+          tl.from(pill, { autoAlpha: 0, scale: 0.7, duration: 0.5, ease: "back.out(1.5)" }, "-=0.35");
+        });
+
+        tl.call(() => {
+          const orbitRect = orbit.getBoundingClientRect();
+          const cx = orbitRect.left + orbitRect.width / 2;
+          const cy = orbitRect.top + orbitRect.height / 2;
+          const durations = [48, 58, 42];
+
+          pills.forEach((pill, i) => {
+            const pr = pill.getBoundingClientRect();
+            const px = pr.left + pr.width / 2;
+            const py = pr.top + pr.height / 2;
+            const dx = px - cx;
+            const dy = py - cy;
+            const radius = Math.hypot(dx, dy);
+            if (radius < 1) return;
+            const startAngle = Math.atan2(dy, dx);
+            const initX = Math.cos(startAngle) * radius;
+            const initY = Math.sin(startAngle) * radius;
+            const angularVel = (2 * Math.PI) / (durations[i] || 50);
+            let theta = startAngle;
+
+            const tick = () => {
+              theta += (angularVel * gsap.ticker.deltaRatio(60)) / 60;
+              gsap.set(pill, {
+                x: Math.cos(theta) * radius - initX,
+                y: Math.sin(theta) * radius - initY,
+              });
+            };
+            gsap.ticker.add(tick);
+            tickers.push(tick);
+          });
+        });
+
+        observeOnce(orbit, () => tl.play());
+      });
+
+      // Dual Pill Marquees Inside Bento Card 3
+      const initMiniMarquee = (selector: string, dir: "left" | "right", speed: number) => {
+        rootEl.querySelectorAll<HTMLElement>(selector).forEach((row) => {
+          const items = gsap.utils.toArray<HTMLElement>(row.children);
+          if (!items.length) return;
+          const half = Math.floor(items.length / 2);
+          const gap = parseFloat(getComputedStyle(row).gap || "0");
+          let dist = 0;
+          for (let i = 0; i < half; i++) {
+            dist += items[i].offsetWidth + gap;
+          }
+          if (dist <= 0) return;
+          const duration = dist / speed;
+          if (dir === "left") {
+            gsap.set(row, { x: 0 });
+            gsap.to(row, {
+              x: -dist,
+              duration,
+              ease: "none",
+              repeat: -1,
+              modifiers: { x: gsap.utils.unitize((v) => parseFloat(v) % dist) },
+            });
+          } else {
+            gsap.set(row, { x: -dist });
+            gsap.to(row, {
+              x: 0,
+              duration,
+              ease: "none",
+              repeat: -1,
+              modifiers: { x: gsap.utils.unitize((v) => -dist + ((parseFloat(v) + dist) % dist)) },
+            });
+          }
+        });
+      };
+
+      requestAnimationFrame(() => {
+        initMiniMarquee('[data-anim="marquee-right"]', "left", 32);
+        initMiniMarquee('[data-anim="marquee-left"]', "right", 32);
+      });
+
+      // Section Reveal & Stagger Animations
+      rootEl.querySelectorAll("[data-reveal]").forEach((el) => {
+        const mode = el.getAttribute("data-reveal") || "up";
+        const fromVars: gsap.TweenVars = { autoAlpha: 0, duration: 0.9, ease: "power3.out" };
+        if (mode === "scale") {
+          fromVars.scale = parseFloat(el.getAttribute("data-reveal-scale") || "0.94");
+        } else if (mode === "right") {
+          fromVars.x = "4rem";
+        } else {
+          fromVars.y = 36;
+        }
+        const tl = gsap.from(el, { ...fromVars, paused: true });
+        observeOnce(el, () => tl.play());
+      });
+
+      rootEl.querySelectorAll("[data-stagger]").forEach((group) => {
+        const children = group.children;
+        if (children.length) {
+          const tl = gsap.from(children, {
+            autoAlpha: 0,
+            y: 26,
+            duration: 0.55,
+            stagger: 0.08,
+            ease: "power3.out",
+            paused: true,
+          });
+          observeOnce(group, () => tl.play());
+        }
+      });
+    }, rootEl);
+
+    // Responsive Swipers (Testimonials & Case Studies active always; Services/Expertise/Pricing active <= 991px)
+    const initAlwaysSwiper = (sectionSelector: string) => {
+      rootEl.querySelectorAll(sectionSelector).forEach((section) => {
+        const swiperEl = section.querySelector<HTMLElement>(".swiper");
+        if (!swiperEl) return;
+        const instance = new Swiper(swiperEl, {
+          modules: [Mousewheel, Keyboard],
+          speed: 700,
+          loop: false,
+          slidesPerView: 1,
+          spaceBetween: 16,
+          mousewheel: { forceToAxis: true },
+          keyboard: { enabled: true, onlyInViewport: true },
+          breakpoints: {
+            768: { slidesPerView: 2, spaceBetween: 24 },
+            992: { slidesPerView: 3, spaceBetween: 24 },
+          },
+        });
+        swipers.push(instance);
+
+        const prevBtns = section.querySelectorAll(".slide_prev");
+        const nextBtns = section.querySelectorAll(".slide_next");
+        const onPrev = () => instance.slidePrev();
+        const onNext = () => instance.slideNext();
+        prevBtns.forEach((b) => b.addEventListener("click", onPrev));
+        nextBtns.forEach((b) => b.addEventListener("click", onNext));
+
+        mqCleanups.push(() => {
+          prevBtns.forEach((b) => b.removeEventListener("click", onPrev));
+          nextBtns.forEach((b) => b.removeEventListener("click", onNext));
+        });
+      });
+    };
+
+    const initMobileSwiper = (
+      sectionSelector: string,
+      swiperSelector: string,
+      arrowsSelector: string,
+      tabletPerView: number
+    ) => {
+      const section = rootEl.querySelector(sectionSelector);
+      if (!section) return;
+      const swiperEl = section.querySelector<HTMLElement>(swiperSelector);
+      if (!swiperEl) return;
+
+      let instance: Swiper | null = null;
+      const mq = window.matchMedia("(max-width: 991px)");
+
+      const sync = () => {
+        if (mq.matches && !instance) {
+          instance = new Swiper(swiperEl, {
+            modules: [Mousewheel, Keyboard],
+            speed: 700,
+            loop: false,
+            slidesPerView: 1,
+            spaceBetween: 16,
+            mousewheel: { forceToAxis: true },
+            keyboard: { enabled: true, onlyInViewport: true },
+            breakpoints: {
+              768: {
+                slidesPerView: tabletPerView,
+                spaceBetween: tabletPerView > 1 ? 24 : 16,
+              },
+            },
+          });
+        } else if (!mq.matches && instance) {
+          instance.destroy(true, true);
+          instance = null;
+        }
+      };
+
+      const prevBtns = section.querySelectorAll(`${arrowsSelector} .slide_prev`);
+      const nextBtns = section.querySelectorAll(`${arrowsSelector} .slide_next`);
+      const onPrev = () => instance?.slidePrev();
+      const onNext = () => instance?.slideNext();
+
+      prevBtns.forEach((b) => b.addEventListener("click", onPrev));
+      nextBtns.forEach((b) => b.addEventListener("click", onNext));
+      mq.addEventListener("change", sync);
+      sync();
+
+      mqCleanups.push(() => {
+        mq.removeEventListener("change", sync);
+        prevBtns.forEach((b) => b.removeEventListener("click", onPrev));
+        nextBtns.forEach((b) => b.removeEventListener("click", onNext));
+        instance?.destroy(true, true);
+      });
+    };
+
+    initAlwaysSwiper(".section_testimonials");
+    initAlwaysSwiper(".section_blog");
+    initMobileSwiper(".section_services", ".services_cards.swiper", ".is-services", 2);
+    initMobileSwiper(".section_expertise", ".expertise_cards.swiper", ".is-expertise", 1);
+    initMobileSwiper(".section_pricing", ".pricing_cards.swiper", ".is-pricing", 2);
 
     return () => {
-      clearTimeout(failsafeTimer);
-      document.removeEventListener("mouseover", onOver);
-      document.removeEventListener("mouseout", onOut);
-      smootherRef.current?.kill();
-      smootherRef.current = null;
-      ScrollTrigger.getAll().forEach((st) => st.kill());
+      document.documentElement.classList.remove("agency-v2-active");
+      observers.forEach((o) => o.disconnect());
+      tickers.forEach((fn) => gsap.ticker.remove(fn));
+      swipers.forEach((s) => s.destroy(true, true));
+      mqCleanups.forEach((fn) => fn());
       ctx.revert();
-      document.documentElement.classList.remove("litho-active");
     };
-  }, [fitTitle, reducedMotion]);
-
-  const toggleMenu = () => {
-    if (window.innerWidth >= 1024 || !menuTlRef.current) return;
-    if (menuTlRef.current.reversed() || menuTlRef.current.progress() === 0) {
-      menuTlRef.current.play();
-    } else {
-      menuTlRef.current.reverse();
-    }
-  };
-
-  const renderLeaderCard = (leader: (typeof TECH_LEADERSHIP)[number]) => (
-    <div
-      key={leader.name}
-      data-cursor="80"
-      className="group rounded-xl border border-[#f4ece2]/12 bg-[#16120d]/70 backdrop-blur-sm p-3.5 sm:p-4 transition-colors hover:border-[#e6002a]/50"
-    >
-      <div className="aspect-square rounded-lg overflow-hidden mb-3.5 bg-[#0c0a07] relative">
-        <img
-          src={leader.image}
-          alt={leader.name}
-          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-        />
-        <span className="absolute top-2 right-2 px-2 py-0.5 rounded bg-[#0c0a07]/85 text-[#f4ece2] text-[10px] font-mono border border-[#f4ece2]/10">
-          {leader.badge}
-        </span>
-      </div>
-      <h4
-        className="text-base sm:text-lg font-bold text-[#f4ece2] leading-tight"
-        style={{ fontFamily: "'Oswald Variable', 'Oswald', sans-serif" }}
-      >
-        {leader.name}
-      </h4>
-      <p className="text-[11px] font-mono text-[#e6002a] uppercase mt-1 leading-snug">
-        {leader.role}
-      </p>
-    </div>
-  );
+  }, [reducedMotion]);
 
   return (
-    <div ref={rootRef} className="litho-root litho-cursor-none">
-      {/* Three.js Additive Particle Morph + Film Grain Post-Processing */}
-      <LithoSceneCanvas
-        cursorStateRef={cursorStateRef}
-        cursorElRef={cursorElRef}
-        onProgress={setProgress}
-        onSceneReady={handleSceneReady}
-        onFitTitle={fitTitle}
-        reducedMotion={reducedMotion}
-      />
-
-      {/* Minimal Header matching User Selection: Logo Left + About, Start Project, Burger Menu Right */}
-      <header id="main-header">
-        <nav>
-          <a
-            href="#home"
-            data-cursor="320"
-            className="litho-logo"
-            aria-label="FUERA Home"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToTarget("#home");
-            }}
-          >
-            FUERA<i aria-hidden="true" />
-          </a>
-
-          <ul className="litho-nav-list">
-            <li>
-              <a
-                href="#about"
-                data-cursor="100"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToTarget("#about");
-                }}
-              >
-                About
-              </a>
-            </li>
-            <li>
-              <button
-                type="button"
-                data-cursor="110"
-                onClick={() => openEnquiry("Both Departments (Full Spectrum Integration)")}
-              >
-                Start Project
-              </button>
-            </li>
-            <li
-              className="has-dropdown"
-              onMouseEnter={() => {
-                if (window.innerWidth >= 1024) menuTlRef.current?.play();
-              }}
-              onMouseLeave={() => {
-                if (window.innerWidth >= 1024) menuTlRef.current?.reverse();
-              }}
-            >
-              <span
-                className="burger"
-                data-cursor="100"
-                aria-label="Menu"
-                role="button"
-                tabIndex={0}
-                onClick={toggleMenu}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    toggleMenu();
-                  }
-                }}
-              >
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                >
-                  <path d="M3 6h18M3 12h18M3 18h18" />
-                </svg>
-              </span>
-
-              <ul className="dropdown">
-                <li>
-                  <a
-                    href="#home"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      scrollToTarget("#home");
-                    }}
-                  >
-                    Home
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#craft"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      scrollToTarget("#craft");
-                    }}
-                  >
-                    Craft
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#about"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      scrollToTarget("#about");
-                    }}
-                  >
-                    About
-                  </a>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    className="dd-link"
-                    onClick={() => {
-                      menuTlRef.current?.reverse();
-                      openEnquiry("Both Departments (Full Spectrum Integration)");
-                    }}
-                  >
-                    Let&apos;s talk
-                  </button>
-                </li>
-                <li
-                  className="close"
-                  onClick={() => menuTlRef.current?.reverse()}
-                >
-                  <span>close</span>
-                </li>
-              </ul>
-            </li>
-          </ul>
-        </nav>
-      </header>
-
-      {/* Litho Kinetic Counter Loader */}
-      <div id="loader" ref={loaderRef}>
-        <h3>FUERA</h3>
-        <span id="counter" ref={counterRef}>
-          0
-        </span>
-        <span>%</span>
+    <div ref={rootRef} className="agency-v2-root">
+      <div className="page-wrapper">
+        <main className="main-wrapper">
+          <AgencyHeroAndNav onEnquire={handleEnquire} onScrollTo={handleScrollTo} />
+          <AgencyAboutAndLeadership />
+          <AgencyServicesAndDivisions onEnquire={handleEnquire} />
+          <AgencyExpertiseBento />
+          <AgencyTracksAndWork onEnquire={handleEnquire} />
+          <AgencyCTAAndFooter onEnquire={handleEnquire} onScrollTo={handleScrollTo} />
+        </main>
       </div>
 
-      {/* Difference Mix-Blend Custom Cursor */}
-      <div id="cursor" ref={cursorElRef} />
-
-      <div id="smooth-wrapper">
-        <div id="smooth-content">
-          <main id="content">
-            {/* ── SECTION 1: HERO ── */}
-            <section id="home">
-              <div className="container">
-                <h1 id="main-title" ref={titleRef} className="title">
-                  BUILD <span className="text-outline">THE</span> FUTURE
-                </h1>
-                <p id="main-description" className="subtitle">
-                  <strong>Growth Powered by Strategy.</strong> We shape{" "}
-                  <strong>software systems</strong> through FUERA Tech Solutions and accelerate{" "}
-                  <strong>brand demand</strong> via Digital Marketing from Bangalore.
-                </p>
-              </div>
-            </section>
-
-            {/* ── SECTION 2: CORE 4 CRAFT COLUMNS (FUERA TECH & DIGITAL MARKETING) ── */}
-            <section id="craft">
-              <div className="ov">
-                <h3 className="marquee strip" data-duration="30">
-                  {[0, 1, 2, 3].map((k) => (
-                    <span key={k} className="inline-flex">
-                      <span className="text-outline">Our craft</span>
-                      <span>Our craft</span>
-                    </span>
-                  ))}
-                </h3>
-              </div>
-
-              <div className="container">
-                <div className="cols">
-                  {CRAFT_COLUMNS.map((col) => (
-                    <div key={col.code} className="words-splitted" data-amount="1">
-                      <h3>
-                        <span>{col.title}</span>
-                        <span className="text-xs tracking-[0.2em] text-[#e6002a] font-mono">
-                          {col.code}
-                        </span>
-                      </h3>
-                      <ul>
-                        {col.items.map((item) => (
-                          <li key={item.label} data-cursor="70">
-                            <button
-                              type="button"
-                              onClick={() => openEnquiry(item.scope)}
-                              title={`Request ${item.scope} Proposal`}
-                            >
-                              {item.label}
-                            </button>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-            {/* ── SECTION 3: ABOUT FUERA (MONUMENT + OPPOSING TEAM MARQUEES + PORTRAITS) ── */}
-            <section id="about">
-              <div className="container">
-                <div className="guild-copy words-splitted" data-amount="3">
-                  <h2 className="title">
-                    ABOUT
-                    <br />
-                    <span className="text-outline">FUERA</span>
-                    <br />
-                    TEAM
-                  </h2>
-                  <p className="subtitle">
-                    A multidisciplinary executive team across{" "}
-                    <strong>FUERA Tech Solutions</strong> &amp;{" "}
-                    <strong>Digital Marketing</strong>, united in{" "}
-                    <strong>Koramangala, Bangalore</strong>.
-                  </p>
-                </div>
-              </div>
-
-              {/* Alternating Opposite-Direction Executive Name Marquees */}
-              <div className="ov">
-                <h3 className="strip-row strip first" data-duration="32">
-                  {[0, 1, 2, 3].map((dup) =>
-                    TECH_LEADERSHIP.map((m, idx) => (
-                      <span key={`t-${dup}-${m.name}`} className="member">
-                        <span className="who">
-                          <span className={idx % 2 === 1 ? "name text-outline" : "name"}>
-                            {m.name}
-                          </span>
-                          <span className="role">{m.role}</span>
-                          <span className="dept-badge">01 Tech Solutions</span>
-                        </span>
-                      </span>
-                    ))
-                  )}
-                </h3>
-
-                <h3 className="strip-row strip" data-duration="35" data-direction="reverse">
-                  {[0, 1, 2, 3].map((dup) =>
-                    MARKETING_LEADERSHIP.map((m, idx) => (
-                      <span key={`m-${dup}-${m.name}`} className="member">
-                        <span className="who">
-                          <span className={idx % 2 === 1 ? "name text-outline" : "name"}>
-                            {m.name}
-                          </span>
-                          <span className="role">{m.role}</span>
-                          <span className="dept-badge">02 Digital Marketing</span>
-                        </span>
-                      </span>
-                    ))
-                  )}
-                </h3>
-              </div>
-
-              {/* Minimal Uploaded Executive & Department Portrait Grid */}
-              <div className="container pt-16 sm:pt-24 space-y-12">
-                {/* Main Executive Team // 01 FUERA Tech Solutions */}
-                <div className="space-y-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#f4ece2]/15 pb-3">
-                    <span className="text-[11px] font-mono font-bold tracking-[0.22em] text-[#e6002a] uppercase">
-                      MAIN EXECUTIVE TEAM // 01 FUERA TECH SOLUTIONS
-                    </span>
-                    <span className="text-xs text-[#b9a993]">
-                      Founder &amp; Director · Co-Founder &amp; Technical Director · President &amp; MD · CEO
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-                    {TECH_LEADERSHIP.map(renderLeaderCard)}
-                  </div>
-                </div>
-
-                {/* Department 02 // FUERA Digital Marketing */}
-                <div className="space-y-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#f4ece2]/15 pb-3">
-                    <span className="text-[11px] font-mono font-bold tracking-[0.22em] text-[#e6002a] uppercase">
-                      DEPARTMENT 02 // FUERA DIGITAL MARKETING
-                    </span>
-                    <span className="text-xs text-[#b9a993]">
-                      COO · CMO · MD Field Marketing · GM
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-                    {MARKETING_LEADERSHIP.map(renderLeaderCard)}
-                  </div>
-                </div>
-              </div>
-
-              {/* Minimal Editorial Contact & Footer Strip */}
-              <footer className="container pt-16 sm:pt-24">
-                <div className="border-t border-[#f4ece2]/15 pt-10 flex flex-col md:flex-row md:items-end justify-between gap-8">
-                  <div className="space-y-2 max-w-md">
-                    <span className="text-[11px] font-mono tracking-[0.22em] text-[#e6002a] uppercase block">
-                      KORAMANGALA HQ · BANGALORE
-                    </span>
-                    <h3
-                      className="text-3xl sm:text-5xl font-semibold text-[#f4ece2] leading-none"
-                      style={{ fontFamily: "'Oswald Variable', 'Oswald', sans-serif" }}
-                    >
-                      LET&apos;S BUILD WITH <span className="text-outline">FUERA</span>
-                    </h3>
-                  </div>
-
-                  <button
-                    type="button"
-                    data-cursor="130"
-                    onClick={() => openEnquiry("Both Departments (Full Spectrum Integration)")}
-                    className="self-start md:self-auto inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#e6002a] hover:bg-[#c90024] text-white text-xs font-bold uppercase tracking-widest transition-transform hover:scale-[1.03]"
-                  >
-                    <span>Start Project</span>
-                    <ArrowUpRight size={15} />
-                  </button>
-                </div>
-
-                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 py-8 mt-8 border-t border-[#f4ece2]/10 text-xs text-[#b9a993]">
-                  <div className="flex items-center gap-2">
-                    <MapPin size={14} className="text-[#e6002a] shrink-0" />
-                    <span>{FUERA_CONTACT.hqShort}</span>
-                  </div>
-                  <a href="tel:+919449658382" className="flex items-center gap-2 hover:text-[#f4ece2]">
-                    <Phone size={14} className="text-[#e6002a] shrink-0" />
-                    <span>+91 94496 58382 / 78999 45862</span>
-                  </a>
-                  <a
-                    href={`mailto:${FUERA_CONTACT.primaryEmail}`}
-                    className="flex items-center gap-2 hover:text-[#f4ece2]"
-                  >
-                    <Mail size={14} className="text-[#e6002a] shrink-0" />
-                    <span>{FUERA_CONTACT.primaryEmail}</span>
-                  </a>
-                  <a
-                    href={FUERA_CONTACT.instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 hover:text-[#f4ece2]"
-                  >
-                    <Instagram size={14} className="text-[#e6002a] shrink-0" />
-                    <span>{FUERA_CONTACT.instagramHandle}</span>
-                  </a>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#f4ece2]/10 text-[11px] text-[#b9a993]">
-                  <span>© 2026 FUERA Tech Solutions Pvt. Ltd.</span>
-                  <div className="flex items-center gap-5">
-                    <button
-                      type="button"
-                      onClick={() => navigate("/about")}
-                      className="hover:text-[#f4ece2]"
-                    >
-                      About
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => navigate("/privacy")}
-                      className="hover:text-[#f4ece2]"
-                    >
-                      Privacy
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => navigate("/terms")}
-                      className="hover:text-[#f4ece2]"
-                    >
-                      Terms
-                    </button>
-                  </div>
-                </div>
-              </footer>
-            </section>
-
-            <div id="end" />
-          </main>
-        </div>
-      </div>
-
-      {/* Live Web3Forms Enquiry Modal (Rendered outside ScrollSmoother fixed stack) */}
       <EnquiryModal
         open={enquiryModalOpen}
         onClose={() => setEnquiryModalOpen(false)}

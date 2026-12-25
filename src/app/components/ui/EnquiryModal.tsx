@@ -85,7 +85,7 @@ export default function EnquiryModal({ open, onClose, initialScope }: EnquiryMod
   };
 
   const inputCls =
-    "w-full border border-[#f4ece2]/15 bg-[#1a1510] text-sm text-[#f4ece2] px-4 py-2.5 rounded-lg focus:outline-none focus:border-[#e81c2e] transition-colors placeholder:text-[#b9a993]/60";
+    "w-full border border-white/15 bg-[#1b1b1b] text-sm text-white px-4 py-2.5 rounded-xl focus:outline-none focus:border-[#d6fd70] transition-colors placeholder:text-white/40";
 
   return (
     <AnimatePresence>
@@ -97,16 +97,16 @@ export default function EnquiryModal({ open, onClose, initialScope }: EnquiryMod
           exit={{ opacity: 0 }}
         >
           <motion.div
-            className="bg-[#120f0b] border border-[#f4ece2]/15 rounded-2xl p-6 sm:p-8 w-full max-w-lg overflow-y-auto max-h-[95vh] shadow-[0_30px_70px_rgba(0,0,0,0.95)] text-[#f4ece2]"
+            className="bg-[#131313] border border-white/15 rounded-3xl p-6 sm:p-8 w-full max-w-lg overflow-y-auto max-h-[95vh] shadow-[0_30px_70px_rgba(0,0,0,0.85)] text-white"
             initial={{ scale: 0.95, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 20 }}
           >
             <div className="flex justify-between items-start mb-6 border-b border-white/10 pb-4">
               <div>
-                <span className="text-[#e81c2e] text-[10px] font-mono font-bold uppercase tracking-widest block mb-1">FUERA ENTERPRISE DISCOVERY</span>
-                <h2 className="text-white text-xl font-black">
-                  Request Technology Proposal
+                <span className="text-[#d6fd70] text-[10px] font-mono font-bold uppercase tracking-widest block mb-1">FUERA STRATEGY & PROPOSAL</span>
+                <h2 className="text-white text-xl font-bold">
+                  Request Project Proposal
                 </h2>
               </div>
               <button
@@ -243,7 +243,7 @@ export default function EnquiryModal({ open, onClose, initialScope }: EnquiryMod
                   checked={form.privacy}
                   onChange={set("privacy")}
                   required
-                  className="mt-0.5 w-4 h-4 accent-[#e81c2e]"
+                  className="mt-0.5 w-4 h-4 accent-[#d6fd70]"
                 />
                 <label htmlFor="modal-privacy" className="text-xs text-white/50 leading-tight">
                   I agree to FUERA's privacy policy and consent to technical follow-up regarding this proposal request.
@@ -256,7 +256,7 @@ export default function EnquiryModal({ open, onClose, initialScope }: EnquiryMod
                 className={`w-full py-3.5 font-bold text-sm transition-all rounded-full cursor-pointer flex items-center justify-center gap-2 ${
                   done
                     ? "bg-emerald-500 text-white"
-                    : "bg-[#e81c2e] hover:bg-[#d01728] text-white shadow-[0_4px_20px_rgba(232,28,46,0.5)]"
+                    : "bg-[#d6fd70] hover:bg-[#c5f059] text-[#131313] shadow-[0_4px_20px_rgba(214,253,112,0.28)]"
                 }`}
               >
                 {done ? (
