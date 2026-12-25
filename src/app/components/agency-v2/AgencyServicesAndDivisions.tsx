@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useNavigate } from "react-router";
 import { ArrowUpRight, Cpu, Layers, Megaphone } from "lucide-react";
 import {
@@ -7,11 +6,13 @@ import {
   TECH_SERVICES,
 } from "../../data/fueraAgencyV2Data";
 
+export type DeptTab = "all" | "tech" | "marketing";
+
 interface AgencyServicesAndDivisionsProps {
   onEnquire: (scope?: string) => void;
+  activeTab: DeptTab;
+  onTabChange: (tab: DeptTab) => void;
 }
-
-type DeptTab = "all" | "tech" | "marketing";
 
 function PillarIcon({ pillarKey }: { pillarKey: string }) {
   if (pillarKey === "tech") return <Cpu size={22} className="text-white" />;
@@ -21,9 +22,10 @@ function PillarIcon({ pillarKey }: { pillarKey: string }) {
 
 export default function AgencyServicesAndDivisions({
   onEnquire,
+  activeTab,
+  onTabChange,
 }: AgencyServicesAndDivisionsProps) {
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState<DeptTab>("all");
 
   const visibleDivisions =
     activeTab === "tech"
@@ -181,7 +183,7 @@ export default function AgencyServicesAndDivisions({
                         type="button"
                         role="tab"
                         aria-selected={active}
-                        onClick={() => setActiveTab(tab.id)}
+                        onClick={() => onTabChange(tab.id)}
                         className={`rounded-full px-4 py-2 text-xs font-medium uppercase tracking-[0.08em] transition-all cursor-pointer border-0 ${
                           active
                             ? "bg-[#e6002a] text-white shadow-sm"

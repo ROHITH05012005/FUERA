@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Mail, Phone, Star } from "lucide-react";
+import { ArrowUpRight, Mail, Phone, Star } from "lucide-react";
 import {
   FUERA_BRAND_ASSETS,
   FUERA_CONTACT,
@@ -10,6 +10,7 @@ import HeroWorkRingCard, { HERO_WORK_BOXES } from "./HeroWorkRingCard";
 interface AgencyHeroAndNavProps {
   onEnquire: (scope?: string) => void;
   onScrollTo: (id: string) => void;
+  onSelectDept?: (dept: "tech" | "marketing") => void;
 }
 
 const NAV_LINKS = [
@@ -31,7 +32,11 @@ const RING_POSITIONS = [
   "is-seven",
 ];
 
-export default function AgencyHeroAndNav({ onEnquire, onScrollTo }: AgencyHeroAndNavProps) {
+export default function AgencyHeroAndNav({
+  onEnquire,
+  onScrollTo,
+  onSelectDept,
+}: AgencyHeroAndNavProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [navHidden, setNavHidden] = useState(false);
 
@@ -222,9 +227,69 @@ export default function AgencyHeroAndNav({ onEnquire, onScrollTo }: AgencyHeroAn
 
               <div className="spacer-medium" />
 
-              <div className="max-width-medium is-34rem">
-                <div hero-text="" className="text-base text-color-on-primary text-align-center opacity-90">
-                  {FUERA_CONTACT.tagline} Two dedicated departments: FUERA Tech Solutions (AI, ERP/CRM, apps & cloud) and FUERA Digital Marketing (SEO, Reels, Meta/Google Ads & branding).
+              <div hero-text="" className="w-full max-w-3xl text-center">
+                <p className="text-sm sm:text-base font-semibold text-white tracking-tight mb-3">
+                  {FUERA_CONTACT.tagline} <span className="text-white/65 font-normal">Two dedicated departments working under one roof:</span>
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onSelectDept ? onSelectDept("tech") : onScrollTo("divisions")
+                    }
+                    className="group rounded-2xl bg-white/[0.08] hover:bg-white/[0.14] backdrop-blur-md border border-white/20 hover:border-[#e6002a] px-4 py-3.5 transition-all cursor-pointer flex items-start justify-between gap-3"
+                  >
+                    <div className="flex items-start gap-3">
+                      <span
+                        className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#e6002a] text-[10px] font-bold text-white"
+                        style={{ fontFamily: "'Geist Mono', monospace" }}
+                      >
+                        01
+                      </span>
+                      <div>
+                        <div className="text-sm font-bold text-white tracking-tight">
+                          FUERA Tech Solutions
+                        </div>
+                        <div className="text-xs text-white/75 mt-0.5 leading-snug">
+                          AI, ERP/CRM, apps &amp; cloud engineering
+                        </div>
+                      </div>
+                    </div>
+                    <ArrowUpRight
+                      size={16}
+                      className="text-white/50 group-hover:text-[#e6002a] transition-colors shrink-0 mt-0.5"
+                    />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onSelectDept ? onSelectDept("marketing") : onScrollTo("divisions")
+                    }
+                    className="group rounded-2xl bg-[#e6002a]/15 hover:bg-[#e6002a]/25 backdrop-blur-md border border-[#e6002a]/45 hover:border-[#e6002a] px-4 py-3.5 transition-all cursor-pointer flex items-start justify-between gap-3"
+                  >
+                    <div className="flex items-start gap-3">
+                      <span
+                        className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-white text-[10px] font-bold text-[#131313]"
+                        style={{ fontFamily: "'Geist Mono', monospace" }}
+                      >
+                        02
+                      </span>
+                      <div>
+                        <div className="text-sm font-bold text-white tracking-tight">
+                          FUERA Digital Marketing
+                        </div>
+                        <div className="text-xs text-white/80 mt-0.5 leading-snug">
+                          SEO, Reels, Meta/Google Ads &amp; branding
+                        </div>
+                      </div>
+                    </div>
+                    <ArrowUpRight
+                      size={16}
+                      className="text-[#ff5c78] group-hover:text-white transition-colors shrink-0 mt-0.5"
+                    />
+                  </button>
                 </div>
               </div>
 

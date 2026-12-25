@@ -7,7 +7,9 @@ import "swiper/css";
 import EnquiryModal from "./components/ui/EnquiryModal";
 import AgencyHeroAndNav from "./components/agency-v2/AgencyHeroAndNav";
 import AgencyAboutAndLeadership from "./components/agency-v2/AgencyAboutAndLeadership";
-import AgencyServicesAndDivisions from "./components/agency-v2/AgencyServicesAndDivisions";
+import AgencyServicesAndDivisions, {
+  type DeptTab,
+} from "./components/agency-v2/AgencyServicesAndDivisions";
 import AgencyExpertiseBento from "./components/agency-v2/AgencyExpertiseBento";
 import AgencyTracksAndWork from "./components/agency-v2/AgencyTracksAndWork";
 import AgencyCTAAndFooter from "./components/agency-v2/AgencyCTAAndFooter";
@@ -29,6 +31,15 @@ export default function App() {
   const [enquiryScope, setEnquiryScope] = useState(
     "Both Departments (Full Spectrum Integration)"
   );
+  const [activeDeptTab, setActiveDeptTab] = useState<DeptTab>("all");
+
+  const handleSelectDept = useCallback((dept: "tech" | "marketing") => {
+    setActiveDeptTab(dept);
+    const el = document.getElementById("divisions");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, []);
 
   const reducedMotion = useMemo(
     () =>
@@ -511,9 +522,17 @@ export default function App() {
     <div ref={rootRef} className="agency-v2-root">
       <div className="page-wrapper">
         <main className="main-wrapper">
-          <AgencyHeroAndNav onEnquire={handleEnquire} onScrollTo={handleScrollTo} />
+          <AgencyHeroAndNav
+            onEnquire={handleEnquire}
+            onScrollTo={handleScrollTo}
+            onSelectDept={handleSelectDept}
+          />
           <AgencyAboutAndLeadership />
-          <AgencyServicesAndDivisions onEnquire={handleEnquire} />
+          <AgencyServicesAndDivisions
+            onEnquire={handleEnquire}
+            activeTab={activeDeptTab}
+            onTabChange={setActiveDeptTab}
+          />
           <AgencyExpertiseBento />
           <AgencyTracksAndWork onEnquire={handleEnquire} />
           <AgencyCTAAndFooter onEnquire={handleEnquire} onScrollTo={handleScrollTo} />
