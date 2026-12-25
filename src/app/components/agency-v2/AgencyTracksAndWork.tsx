@@ -13,9 +13,9 @@ interface AgencyTracksAndWorkProps {
 }
 
 function TrackIcon({ type }: { type: string }) {
-  if (type === "star") return <Star size={20} fill="#d6fd70" stroke="#d6fd70" />;
-  if (type === "flame") return <Flame size={20} fill="currentColor" />;
-  return <Rocket size={20} fill="currentColor" />;
+  if (type === "star") return <Star size={20} fill="#ffffff" stroke="#ffffff" />;
+  if (type === "flame") return <Flame size={20} fill="#ffffff" stroke="#ffffff" />;
+  return <Rocket size={20} fill="#ffffff" stroke="#ffffff" />;
 }
 
 export default function AgencyTracksAndWork({ onEnquire }: AgencyTracksAndWorkProps) {
@@ -77,32 +77,64 @@ export default function AgencyTracksAndWork({ onEnquire }: AgencyTracksAndWorkPr
                   >
                     <div className="space-y-6">
                       <div className="horizontal-left-center is-small">
-                        <div className={`container-icon ${track.isHighlighted ? "bg-black" : "bg-green"}`}>
+                        <div className={`container-icon ${track.isHighlighted ? "bg-green" : "bg-black"}`}>
                           <TrackIcon type={track.badgeIcon} />
                         </div>
-                        <div className="geistmono text-style-nowrap font-semibold text-sm">
+                        <div
+                          className={`geistmono text-style-nowrap font-semibold text-sm ${
+                            track.isHighlighted ? "text-white" : "text-[#131313]"
+                          }`}
+                        >
                           {track.name}
                         </div>
                       </div>
 
-                      <div className="text-base text-color-secondary leading-relaxed">
+                      <div
+                        className={`text-base leading-relaxed ${
+                          track.isHighlighted ? "text-white/75" : "text-color-secondary"
+                        }`}
+                      >
                         {track.summary}
                       </div>
 
                       <div className="horizontal-left-center is-small">
-                        <div className="text-4xl font-semibold text-[#131313]">
+                        <div
+                          className={`text-4xl font-semibold ${
+                            track.isHighlighted ? "text-white" : "text-[#131313]"
+                          }`}
+                        >
                           {track.headlineMetric}
                         </div>
-                        <div className="text-base text-color-secondary">{track.unit}</div>
+                        <div
+                          className={`text-base ${
+                            track.isHighlighted ? "text-white/60" : "text-color-secondary"
+                          }`}
+                        >
+                          {track.unit}
+                        </div>
                       </div>
 
                       <div className="gap-xsmall space-y-3.5">
                         {track.items.map((item) => (
                           <div key={item} className="horizontal-left-center is-small">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24" fill="none" className="icon-1x1-medium shrink-0 text-[#131313]">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="100%"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              className={`icon-1x1-medium shrink-0 ${
+                                track.isHighlighted ? "text-[#e6002a]" : "text-[#e6002a]"
+                              }`}
+                            >
                               <use href="#chk" />
                             </svg>
-                            <div className="text-color-secondary text-sm text-[#363636]">{item}</div>
+                            <div
+                              className={`text-sm ${
+                                track.isHighlighted ? "text-white/85" : "text-[#363636]"
+                              }`}
+                            >
+                              {item}
+                            </div>
                           </div>
                         ))}
                       </div>
@@ -182,12 +214,12 @@ export default function AgencyTracksAndWork({ onEnquire }: AgencyTracksAndWorkPr
                       className="testimonials_card swiper-slide bg-[#131313] border border-white/10"
                       style={{
                         backgroundImage:
-                          "radial-gradient(circle at 80% 15%, rgba(214,253,112,0.12) 0%, transparent 55%), linear-gradient(160deg, #16161a 0%, #0b0b0e 100%)",
+                          "radial-gradient(circle at 80% 15%, rgba(230,0,42,0.16) 0%, transparent 55%), linear-gradient(160deg, #16161a 0%, #0b0b0e 100%)",
                       }}
                     >
                       <div className="testimonials_logo-container flex items-center justify-between gap-2">
                         <span
-                          className="inline-block rounded-full bg-white/10 border border-white/15 px-3 py-1 text-[11px] text-[#d6fd70] uppercase tracking-[0.1em]"
+                          className="inline-block rounded-full bg-white/10 border border-white/15 px-3 py-1 text-[11px] text-[#ff3b5c] uppercase tracking-[0.1em]"
                           style={{ fontFamily: "'Geist Mono', monospace" }}
                         >
                           {item.dept}
@@ -202,14 +234,14 @@ export default function AgencyTracksAndWork({ onEnquire }: AgencyTracksAndWorkPr
 
                       <div className="testimonial_card-container mt-auto">
                         <div className="relative text-color-on-primary">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 32 32" fill="none" className="icon-1x1-large mb-3 text-[#d6fd70]">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 32 32" fill="none" className="icon-1x1-large mb-3 text-[#e6002a]">
                             <path d="M3.33398 6.66797H14.6673V16.868L8.69132 25.3346H5.06065L8.61532 17.3346H3.33398V6.66797ZM17.334 6.66797H28.6673V16.868L22.6913 25.3346H19.0607L22.6153 17.3346H17.334V6.66797Z" fill="currentColor" />
                           </svg>
                           <div className="text-lg leading-relaxed text-white/95">“{item.quote}”</div>
                           <div className="spacer-large" />
                           <div className="pt-4 border-t border-white/10 flex items-center justify-between text-sm text-white/80">
                             <span className="font-semibold text-white">{item.author}</span>
-                            <span className="text-xs text-[#d6fd70]">{item.company}</span>
+                            <span className="text-xs text-[#ff3b5c]">{item.company}</span>
                           </div>
                         </div>
                       </div>
@@ -323,7 +355,7 @@ export default function AgencyTracksAndWork({ onEnquire }: AgencyTracksAndWorkPr
                             {cs.dept}
                           </span>
                           <span
-                            className="rounded-full bg-[#d6fd70] px-3 py-1 text-[11px] font-semibold text-[#131313]"
+                            className="rounded-full bg-[#e6002a] px-3 py-1 text-[11px] font-semibold text-white"
                             style={{ fontFamily: "'Geist Mono', monospace" }}
                           >
                             {cs.result}
@@ -331,7 +363,7 @@ export default function AgencyTracksAndWork({ onEnquire }: AgencyTracksAndWorkPr
                         </div>
 
                         <div className="mt-auto">
-                          <div className="text-xs text-[#d6fd70] uppercase tracking-[0.08em] mb-1">
+                          <div className="text-xs text-[#ff3b5c] uppercase tracking-[0.08em] mb-1">
                             {cs.industry}
                           </div>
                           <h3 className="text-xl text-color-on-primary mb-2">

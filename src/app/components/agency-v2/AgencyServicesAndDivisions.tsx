@@ -14,9 +14,9 @@ interface AgencyServicesAndDivisionsProps {
 type DeptTab = "all" | "tech" | "marketing";
 
 function PillarIcon({ pillarKey }: { pillarKey: string }) {
-  if (pillarKey === "tech") return <Cpu size={22} className="text-[#131313]" />;
-  if (pillarKey === "marketing") return <Megaphone size={22} className="text-[#131313]" />;
-  return <Layers size={22} className="text-[#131313]" />;
+  if (pillarKey === "tech") return <Cpu size={22} className="text-white" />;
+  if (pillarKey === "marketing") return <Megaphone size={22} className="text-white" />;
+  return <Layers size={22} className="text-white" />;
 }
 
 export default function AgencyServicesAndDivisions({
@@ -184,7 +184,7 @@ export default function AgencyServicesAndDivisions({
                         onClick={() => setActiveTab(tab.id)}
                         className={`rounded-full px-4 py-2 text-xs font-medium uppercase tracking-[0.08em] transition-all cursor-pointer border-0 ${
                           active
-                            ? "bg-[#131313] text-[#d6fd70] shadow-sm"
+                            ? "bg-[#e6002a] text-white shadow-sm"
                             : "bg-transparent text-[#585858] hover:text-[#131313]"
                         }`}
                         style={{ fontFamily: "'Geist Mono', monospace" }}
@@ -211,8 +211,8 @@ export default function AgencyServicesAndDivisions({
                             <div
                               className={`h-10 w-10 rounded-xl flex items-center justify-center shrink-0 ${
                                 isTech
-                                  ? "bg-[#131313] text-[#d6fd70]"
-                                  : "bg-[#d6fd70] text-[#131313]"
+                                  ? "bg-[#131313] text-white"
+                                  : "bg-[#e6002a] text-white"
                               }`}
                             >
                               <IconComponent size={18} />
@@ -259,7 +259,7 @@ export default function AgencyServicesAndDivisions({
                         <button
                           type="button"
                           onClick={() => onEnquire(svc.scope)}
-                          className="inline-flex items-center gap-1 rounded-full bg-[#131313] text-[#d6fd70] px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.08em] border-0 cursor-pointer hover:bg-[#2f2f2f] transition-colors"
+                          className="inline-flex items-center gap-1 rounded-full bg-[#131313] text-white px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.08em] border-0 cursor-pointer hover:bg-[#e6002a] transition-colors"
                           style={{ fontFamily: "'Geist Mono', monospace" }}
                         >
                           <span>Scope</span>

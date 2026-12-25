@@ -25,7 +25,7 @@ import {
   Layers,
 } from "lucide-react";
 
-export type CardTheme = "white" | "dark" | "sky" | "subtle" | "lime";
+export type CardTheme = "white" | "dark" | "crimson" | "subtle" | "silver";
 
 export interface HeroWorkBox {
   id: string;
@@ -46,7 +46,7 @@ export const HERO_WORK_BOXES: HeroWorkBox[] = [
     dept: "01 TECH",
     title: "AI & Chatbots",
     subtitle: "WhatsApp & Web AI",
-    theme: "sky",
+    theme: "crimson",
     visual: "centerIcon",
     iconKey: "bot",
   },
@@ -114,7 +114,7 @@ export const HERO_WORK_BOXES: HeroWorkBox[] = [
     dept: "01 TECH",
     title: "Platform API",
     subtitle: "Pinterest & Sync",
-    theme: "lime",
+    theme: "silver",
     visual: "centerIcon",
     iconKey: "share",
   },
@@ -154,7 +154,7 @@ export const HERO_WORK_BOXES: HeroWorkBox[] = [
     dept: "02 MKTG",
     title: "Google Maps",
     subtitle: "Business Profile",
-    theme: "sky",
+    theme: "crimson",
     visual: "centerIcon",
     iconKey: "pin",
   },
@@ -203,7 +203,7 @@ export const HERO_WORK_BOXES: HeroWorkBox[] = [
     dept: "02 MKTG",
     title: "Branding Design",
     subtitle: "Logo & Catalogues",
-    theme: "lime",
+    theme: "silver",
     visual: "rows",
     tags: ["Logo Kit", "Packaging"],
     iconKey: "palette",
@@ -213,7 +213,7 @@ export const HERO_WORK_BOXES: HeroWorkBox[] = [
     dept: "02 MKTG",
     title: "WhatsApp & Email",
     subtitle: "Automated Flows",
-    theme: "sky",
+    theme: "crimson",
     visual: "bubbles",
     tags: ["WhatsApp", "Newsletters"],
     iconKey: "mail",
@@ -316,23 +316,23 @@ export default function HeroWorkRingCard({
   onClick?: () => void;
 }) {
   const themeStyle =
-    card.theme === "sky"
+    card.theme === "crimson"
       ? {
-          background: "linear-gradient(145deg, #62c7f7 0%, #2b8be6 100%)",
+          background: "linear-gradient(145deg, #e6002a 0%, #a8001e 100%)",
           color: "#ffffff",
-          borderColor: "rgba(255,255,255,0.45)",
+          borderColor: "rgba(255,255,255,0.28)",
         }
       : card.theme === "dark"
       ? {
-          background: "linear-gradient(160deg, #1a1a1d 0%, #0d0d10 100%)",
+          background: "linear-gradient(160deg, #1b1b20 0%, #0d0d10 100%)",
           color: "#ffffff",
-          borderColor: "rgba(255,255,255,0.16)",
+          borderColor: "rgba(230,0,42,0.32)",
         }
-      : card.theme === "lime"
+      : card.theme === "silver"
       ? {
-          background: "#d6fd70",
+          background: "linear-gradient(145deg, #ffffff 0%, #e5e7eb 100%)",
           color: "#131313",
-          borderColor: "rgba(19,19,19,0.14)",
+          borderColor: "rgba(19,19,19,0.12)",
         }
       : card.theme === "subtle"
       ? {
@@ -359,11 +359,11 @@ export default function HeroWorkRingCard({
           <div className="h-full w-full flex flex-col items-center justify-center text-center gap-1.5">
             <div
               className={`h-8 w-8 rounded-full flex items-center justify-center shadow-sm ${
-                card.theme === "sky"
-                  ? "bg-white text-[#2b8be6]"
+                card.theme === "crimson"
+                  ? "bg-white text-[#e6002a]"
                   : card.theme === "dark"
-                  ? "bg-[#d6fd70] text-[#131313]"
-                  : "bg-[#131313] text-[#d6fd70]"
+                  ? "bg-[#e6002a] text-white"
+                  : "bg-[#131313] text-[#e6002a]"
               }`}
             >
               <WorkIcon iconKey={card.iconKey} size={16} />
@@ -384,7 +384,7 @@ export default function HeroWorkRingCard({
               </div>
               <span
                 className={`h-4 w-4 rounded-md flex items-center justify-center ${
-                  card.theme === "dark" ? "bg-[#d6fd70] text-[#131313]" : "bg-[#f2f2f2] text-[#131313]"
+                  card.theme === "dark" ? "bg-[#e6002a] text-white" : "bg-[#f2f2f2] text-[#131313]"
                 }`}
               >
                 <WorkIcon iconKey={card.iconKey} size={10} />
@@ -397,12 +397,10 @@ export default function HeroWorkRingCard({
                   style={{ height: `${h}%` }}
                   className={`rounded-sm ${
                     i === 4
-                      ? card.theme === "dark"
-                        ? "bg-[#d6fd70]"
-                        : "bg-[#38c6f6]"
+                      ? "bg-[#e6002a]"
                       : card.theme === "dark"
                       ? "bg-white/20"
-                      : "bg-[#e7eef5]"
+                      : "bg-[#ececec]"
                   }`}
                 />
               ))}
@@ -421,11 +419,11 @@ export default function HeroWorkRingCard({
                 <div
                   key={t}
                   className={`rounded-md px-2 py-1 text-[8.5px] font-medium flex items-center justify-between ${
-                    card.theme === "lime" ? "bg-[#131313]/10 text-[#131313]" : "bg-[#f2f2f2] text-[#131313]"
+                    card.theme === "silver" ? "bg-white text-[#131313]" : "bg-[#f2f2f2] text-[#131313]"
                   }`}
                 >
                   <span>{t}</span>
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#1db82b]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#e6002a]" />
                 </div>
               ))}
               <div className="text-[8px] opacity-60 pt-0.5">{card.subtitle}</div>
@@ -465,15 +463,15 @@ export default function HeroWorkRingCard({
                 <div
                   key={t}
                   className={`rounded-full px-2 py-1 text-[8px] font-medium flex items-center justify-between shadow-xs ${
-                    card.theme === "sky"
+                    card.theme === "crimson"
                       ? "bg-white text-[#131313]"
                       : idx === 0
-                      ? "bg-[#131313] text-[#d6fd70]"
+                      ? "bg-[#131313] text-white"
                       : "bg-[#f2f2f2] text-[#131313]"
                   }`}
                 >
                   <span>{t}</span>
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#1db82b]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#e6002a]" />
                 </div>
               ))}
             </div>
@@ -482,12 +480,12 @@ export default function HeroWorkRingCard({
         ) : card.visual === "statement" ? (
           <div className="h-full flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-[8px] font-mono text-[#d6fd70]">{card.dept}</span>
+              <span className="text-[8px] font-mono text-[#ff3b5c]">{card.dept}</span>
               <WorkIcon iconKey={card.iconKey} size={12} />
             </div>
             <div className="text-[11px] font-medium leading-[1.25] tracking-tight">
               <span className="text-white">{(card.tags || [])[0]} </span>
-              <span className="inline-block h-2 w-2 rounded-full bg-[#d6fd70] align-middle mx-0.5" />{" "}
+              <span className="inline-block h-2 w-2 rounded-full bg-[#e6002a] align-middle mx-0.5" />{" "}
               <span className="text-white/60">{(card.tags || [])[1]} </span>
               <span className="text-white">{(card.tags || [])[2]}</span>
             </div>
@@ -496,13 +494,13 @@ export default function HeroWorkRingCard({
         ) : card.visual === "stars" ? (
           <>
             <div className="flex items-center justify-between">
-              <span className="rounded-md bg-[#131313] text-[#d6fd70] px-1.5 py-0.5 text-[7.5px] font-mono">
+              <span className="rounded-md bg-[#131313] text-white px-1.5 py-0.5 text-[7.5px] font-mono">
                 {card.dept}
               </span>
               <WorkIcon iconKey={card.iconKey} size={12} />
             </div>
             <div>
-              <div className="text-[#f59e0b] text-[10px] tracking-wider leading-none mb-1">
+              <div className="text-[#e6002a] text-[10px] tracking-wider leading-none mb-1">
                 ★★★★★
               </div>
               <div className="text-[11px] font-semibold leading-tight">{card.title}</div>
@@ -521,7 +519,7 @@ export default function HeroWorkRingCard({
                 <span className="text-[15px] font-bold tracking-tight leading-none">
                   {card.statVal}
                 </span>
-                <span className="rounded bg-[#cdfad1] text-[#1db82b] px-1 py-0.5 text-[7px] font-semibold">
+                <span className="rounded bg-[#ffe6eb] text-[#e6002a] px-1 py-0.5 text-[7px] font-semibold">
                   FUERA
                 </span>
               </div>

@@ -206,7 +206,7 @@ export default function AgencyHeroAndNav({ onEnquire, onScrollTo }: AgencyHeroAn
                 className="mb-4 inline-flex items-center gap-2 rounded-full bg-black/50 backdrop-blur-md border border-white/15 px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-white/95"
                 style={{ fontFamily: "'Geist Mono', monospace" }}
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#d6fd70]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#e6002a]" />
                 <span>FUERA • {FUERA_BRAND_ASSETS.parentCredit} • Bangalore HQ</span>
               </div>
 
@@ -303,14 +303,14 @@ export default function AgencyHeroAndNav({ onEnquire, onScrollTo }: AgencyHeroAn
           </div>
         </div>
 
-        {/* Clean Atmospheric Horizon Sky Backdrop Matching Curved 3D Boxes */}
+        {/* Clean Obsidian, Silver & Crimson Backdrop Matched to Official FUERA Logo */}
         <div
           data-hero-bg=""
           aria-hidden="true"
           className="img is-hero"
           style={{
             background:
-              "radial-gradient(ellipse 110% 60% at 50% 0%, #0b1628 0%, #153b6e 38%, #2e7dc9 68%, #6ec3f7 100%)",
+              "radial-gradient(ellipse 110% 60% at 50% 0%, #09090b 0%, #141418 42%, #1d1e24 72%, #2b1218 100%)",
           }}
         />
         <div
@@ -318,7 +318,7 @@ export default function AgencyHeroAndNav({ onEnquire, onScrollTo }: AgencyHeroAn
           className="img is-hero"
           style={{
             background:
-              "radial-gradient(circle at 20% 78%, rgba(255,255,255,0.42) 0%, transparent 45%), radial-gradient(circle at 82% 72%, rgba(255,255,255,0.38) 0%, transparent 48%), linear-gradient(180deg, rgba(8,14,26,0.52) 0%, transparent 52%, rgba(8,14,26,0.42) 100%)",
+              "radial-gradient(circle at 22% 76%, rgba(230,0,42,0.28) 0%, transparent 46%), radial-gradient(circle at 78% 72%, rgba(255,255,255,0.14) 0%, transparent 48%), linear-gradient(180deg, rgba(9,9,11,0.45) 0%, transparent 52%, rgba(9,9,11,0.58) 100%)",
           }}
         />
 
@@ -331,7 +331,7 @@ export default function AgencyHeroAndNav({ onEnquire, onScrollTo }: AgencyHeroAn
           <div className="spacer-xsmall" />
           <div className="stars-wrap" aria-hidden="true">
             {Array.from({ length: 5 }).map((_, i) => (
-              <Star key={i} size={15} fill="#d6fd70" stroke="#d6fd70" />
+              <Star key={i} size={15} fill="#e6002a" stroke="#e6002a" />
             ))}
           </div>
         </div>

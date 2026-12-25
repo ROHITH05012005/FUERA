@@ -85,7 +85,7 @@ export default function EnquiryModal({ open, onClose, initialScope }: EnquiryMod
   };
 
   const inputCls =
-    "w-full border border-white/15 bg-[#1b1b1b] text-sm text-white px-4 py-2.5 rounded-xl focus:outline-none focus:border-[#d6fd70] transition-colors placeholder:text-white/40";
+    "w-full border border-white/15 bg-[#1b1b1b] text-sm text-white px-4 py-2.5 rounded-xl focus:outline-none focus:border-[#e6002a] transition-colors placeholder:text-white/40";
 
   return (
     <AnimatePresence>
@@ -104,7 +104,7 @@ export default function EnquiryModal({ open, onClose, initialScope }: EnquiryMod
           >
             <div className="flex justify-between items-start mb-6 border-b border-white/10 pb-4">
               <div>
-                <span className="text-[#d6fd70] text-[10px] font-mono font-bold uppercase tracking-widest block mb-1">FUERA STRATEGY & PROPOSAL</span>
+                <span className="text-[#e6002a] text-[10px] font-mono font-bold uppercase tracking-widest block mb-1">FUERA STRATEGY & PROPOSAL</span>
                 <h2 className="text-white text-xl font-bold">
                   Request Project Proposal
                 </h2>
@@ -243,7 +243,7 @@ export default function EnquiryModal({ open, onClose, initialScope }: EnquiryMod
                   checked={form.privacy}
                   onChange={set("privacy")}
                   required
-                  className="mt-0.5 w-4 h-4 accent-[#d6fd70]"
+                  className="mt-0.5 w-4 h-4 accent-[#e6002a]"
                 />
                 <label htmlFor="modal-privacy" className="text-xs text-white/50 leading-tight">
                   I agree to FUERA's privacy policy and consent to technical follow-up regarding this proposal request.
@@ -255,8 +255,8 @@ export default function EnquiryModal({ open, onClose, initialScope }: EnquiryMod
                 disabled={submitting}
                 className={`w-full py-3.5 font-bold text-sm transition-all rounded-full cursor-pointer flex items-center justify-center gap-2 ${
                   done
-                    ? "bg-emerald-500 text-white"
-                    : "bg-[#d6fd70] hover:bg-[#c5f059] text-[#131313] shadow-[0_4px_20px_rgba(214,253,112,0.28)]"
+                    ? "bg-[#131313] border border-[#e6002a] text-white"
+                    : "bg-[#e6002a] hover:bg-[#c40024] text-white shadow-[0_4px_20px_rgba(230,0,42,0.35)]"
                 }`}
               >
                 {done ? (

@@ -31,8 +31,8 @@ function LeadershipRowCard({ exec, highlighted }: { exec: ExecMember; highlighte
             <span
               className={`absolute top-2.5 right-2.5 rounded-full px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.1em] ${
                 highlighted
-                  ? "bg-[#d6fd70] text-[#131313]"
-                  : "bg-[#131313]/85 text-white"
+                  ? "bg-[#e6002a] text-white"
+                  : "bg-[#131313]/90 text-white"
               }`}
               style={{ fontFamily: "'Geist Mono', monospace" }}
             >
@@ -81,12 +81,12 @@ export default function AgencyAboutAndLeadership() {
                 <h2>branches</h2>
                 <h2>united</h2>
                 <h2>to</h2>
-                <span className="title-icon inline-flex items-center justify-center rounded-full bg-[#38c6f6] text-[#131313] h-12 w-12 shrink-0">
+                <span className="title-icon inline-flex items-center justify-center rounded-full bg-[#131313] text-white h-12 w-12 shrink-0">
                   <Layers size={22} />
                 </span>
                 <h2>engineer</h2>
                 <h2 className="opacity-50">software</h2>
-                <span className="title-icon inline-flex items-center justify-center rounded-full bg-[#d6fd70] text-[#131313] h-12 w-12 shrink-0">
+                <span className="title-icon inline-flex items-center justify-center rounded-full bg-[#e6002a] text-white h-12 w-12 shrink-0">
                   <Sparkles size={22} />
                 </span>
                 <h2 className="opacity-50">&amp; brand</h2>
@@ -189,9 +189,9 @@ export default function AgencyAboutAndLeadership() {
             <div className="card_about bg-green height-100">
               <div className="vertical-space-between">
                 <div>
-                  <div className="text-weight-medium text-[#131313]">Verified Partner Brands</div>
+                  <div className="text-weight-medium text-white/90">Verified Partner Brands</div>
                   <div className="spacer-small" />
-                  <div className="text-wrap">
+                  <div className="text-wrap text-white">
                     <div
                       fs-numbercount-duration="1300"
                       fs-numbercount-element="number"
@@ -204,7 +204,7 @@ export default function AgencyAboutAndLeadership() {
                     <div className="text-4xl">+</div>
                   </div>
                 </div>
-                <div className="text-base text-weight-medium text-[#131313]">
+                <div className="text-base text-weight-medium text-white/95">
                   Businesses scaling with FUERA across retail, healthcare, real estate &amp; technology.
                 </div>
               </div>
@@ -250,7 +250,7 @@ export default function AgencyAboutAndLeadership() {
             {/* Department 01 — Main Executive Team & Tech Solutions */}
             <div className="mb-10">
               <div className="flex items-center gap-2 mb-4">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#d6fd70] border border-[#131313]/30" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#e6002a]" />
                 <span
                   className="text-xs font-medium uppercase tracking-[0.14em] text-[#131313]"
                   style={{ fontFamily: "'Geist Mono', monospace" }}

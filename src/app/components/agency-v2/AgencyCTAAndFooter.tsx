@@ -136,7 +136,7 @@ export default function AgencyCTAAndFooter({ onEnquire, onScrollTo }: AgencyCTAA
                         />
                       </button>
                       <span
-                        className="text-[11px] uppercase tracking-[0.14em] text-[#d6fd70]"
+                        className="text-[11px] uppercase tracking-[0.14em] text-[#ff3b5c]"
                         style={{ fontFamily: "'Geist Mono', monospace" }}
                       >
                         {FUERA_BRAND_ASSETS.parentCredit}
@@ -154,7 +154,7 @@ export default function AgencyCTAAndFooter({ onEnquire, onScrollTo }: AgencyCTAA
                     </div>
                     <div className="form-block w-full">
                       {submitted ? (
-                        <div className="inline-flex items-center gap-2 rounded-full bg-[#d6fd70] text-[#131313] px-5 py-3 text-sm font-medium">
+                        <div className="inline-flex items-center gap-2 rounded-full bg-[#e6002a] text-white px-5 py-3 text-sm font-medium">
                           <Check size={16} /> Thank you! Our Bangalore team will reach out shortly.
                         </div>
                       ) : (
@@ -245,13 +245,13 @@ export default function AgencyCTAAndFooter({ onEnquire, onScrollTo }: AgencyCTAA
                       Bangalore HQ
                     </span>
                     <a href={`tel:${FUERA_CONTACT.primaryPhone.replace(/\s+/g, "")}`} className="footer_link inline-flex items-center gap-2">
-                      <Phone size={14} className="text-[#d6fd70]" /> {FUERA_CONTACT.primaryPhone}
+                      <Phone size={14} className="text-[#e6002a]" /> {FUERA_CONTACT.primaryPhone}
                     </a>
                     <a href={`tel:${FUERA_CONTACT.secondaryPhone.replace(/\s+/g, "")}`} className="footer_link inline-flex items-center gap-2">
-                      <Phone size={14} className="text-[#d6fd70]" /> {FUERA_CONTACT.secondaryPhone}
+                      <Phone size={14} className="text-[#e6002a]" /> {FUERA_CONTACT.secondaryPhone}
                     </a>
                     <a href={`mailto:${FUERA_CONTACT.primaryEmail}`} className="footer_link inline-flex items-center gap-2">
-                      <Mail size={14} className="text-[#d6fd70]" /> {FUERA_CONTACT.primaryEmail}
+                      <Mail size={14} className="text-[#e6002a]" /> {FUERA_CONTACT.primaryEmail}
                     </a>
                     <a
                       href={FUERA_CONTACT.instagramUrl}
@@ -259,7 +259,7 @@ export default function AgencyCTAAndFooter({ onEnquire, onScrollTo }: AgencyCTAA
                       rel="noopener noreferrer"
                       className="footer_link inline-flex items-center gap-2"
                     >
-                      <Instagram size={14} className="text-[#d6fd70]" /> {FUERA_CONTACT.instagramHandle}
+                      <Instagram size={14} className="text-[#e6002a]" /> {FUERA_CONTACT.instagramHandle}
                     </a>
                   </div>
                 </div>
@@ -282,7 +282,7 @@ export default function AgencyCTAAndFooter({ onEnquire, onScrollTo }: AgencyCTAA
                     Terms of Service
                   </button>
                   <span className="inline-flex items-center gap-1.5 text-sm text-white/50">
-                    <MapPin size={13} className="text-[#d6fd70]" /> {FUERA_CONTACT.hqShort}
+                    <MapPin size={13} className="text-[#e6002a]" /> {FUERA_CONTACT.hqShort}
                   </span>
                 </div>
                 <div className="text-color-on-secondary text-sm">
