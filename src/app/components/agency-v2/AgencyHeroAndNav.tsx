@@ -207,12 +207,17 @@ export default function AgencyHeroAndNav({ onEnquire, onScrollTo }: AgencyHeroAn
                 style={{ fontFamily: "'Geist Mono', monospace" }}
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-[#e6002a]" />
-                <span>FUERA • {FUERA_BRAND_ASSETS.parentCredit} • Bangalore HQ</span>
+                <span>FUERA GROUP. BANGALORE HQ</span>
               </div>
 
-              <h1 hero-text="" className="text-align-center">
-                Build the future <br />
-                <span className="opacity-73">of your business</span>
+              <h1
+                hero-text=""
+                className="text-align-center max-w-4xl font-extrabold"
+                style={{ fontFamily: "'Syne', 'Plus Jakarta Sans', sans-serif", fontWeight: 800 }}
+              >
+                Build the future era <br />
+                <span className="text-white/85">of your business with </span>
+                <span className="text-[#e6002a]">FUERA</span>
               </h1>
 
               <div className="spacer-medium" />

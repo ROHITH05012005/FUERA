@@ -65,7 +65,7 @@ export default function AgencyCTAAndFooter({ onEnquire, onScrollTo }: AgencyCTAA
               <div className="cta_top">
                 <div className="cta_text">
                   <div className="text-color-on-primary text-sm sm:text-base font-medium">
-                    FUERA • {FUERA_BRAND_ASSETS.parentCredit} • {FUERA_CONTACT.hqShort}
+                    FUERA GROUP. BANGALORE HQ
                   </div>
                 </div>
                 <div className="avatars-wrap">

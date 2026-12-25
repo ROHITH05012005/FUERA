@@ -52,17 +52,18 @@
 
   --_typography---font-family--body: "Plus Jakarta Sans", "Inter", sans-serif;
   --_typography---font-family--headers: "Plus Jakarta Sans", "Inter", sans-serif;
+  --_typography---font-family--display: "Syne", "Plus Jakarta Sans", sans-serif;
   --_typography---font-family--alternate: "Geist Mono", "JetBrains Mono", monospace;
   --_typography---font-weight--regular: 400;
   --_typography---font-weight--medium: 500;
   --_typography---font-weight--semibold: 600;
   --_typography---font-weight--bold: 700;
 
-  --_typography---h1--font-family: var(--_typography---font-family--headers);
-  --_typography---h1--font-size: 3.75rem;
-  --_typography---h1--line-height: 1.2;
-  --_typography---h1--font-weight: var(--_typography---font-weight--medium);
-  --_typography---h1--letter-spacing: -0.06em;
+  --_typography---h1--font-family: var(--_typography---font-family--display);
+  --_typography---h1--font-size: clamp(2.35rem, 4.3vw, 3.85rem);
+  --_typography---h1--line-height: 1.12;
+  --_typography---h1--font-weight: 800;
+  --_typography---h1--letter-spacing: -0.04em;
 
   --_typography---h2--font-family: var(--_typography---font-family--headers);
   --_typography---h2--font-size: 3rem;
@@ -2445,8 +2446,8 @@
   }
 
   .agency-v2-root h1 {
-    font-size: 2.35rem;
-    line-height: 1.15;
+    font-size: 2.05rem;
+    line-height: 1.12;
   }
 
   .agency-v2-root h2 {
