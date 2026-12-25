@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Cpu, Layers, Megaphone } from "lucide-react";
 import {
   MARKETING_SERVICES,
   OVERVIEW_PILLARS,
@@ -12,6 +12,12 @@ interface AgencyServicesAndDivisionsProps {
 }
 
 type DeptTab = "all" | "tech" | "marketing";
+
+function PillarIcon({ pillarKey }: { pillarKey: string }) {
+  if (pillarKey === "tech") return <Cpu size={22} className="text-[#131313]" />;
+  if (pillarKey === "marketing") return <Megaphone size={22} className="text-[#131313]" />;
+  return <Layers size={22} className="text-[#131313]" />;
+}
 
 export default function AgencyServicesAndDivisions({
   onEnquire,
@@ -28,7 +34,7 @@ export default function AgencyServicesAndDivisions({
 
   return (
     <>
-      {/* Section 04 — Expandable Services Overview Strip */}
+      {/* Section 04 — Expandable Services Overview Strip (100% FUERA Hardware & Dept Renders) */}
       <section id="services" className="section_services">
         <div className="padding-section-large" />
         <div className="padding-global">
@@ -41,13 +47,13 @@ export default function AgencyServicesAndDivisions({
               <div className="spacer-large" />
               <div data-reveal="" className="max-width-medium is-41rem">
                 <h2 className="text-align-center">
-                  Comprehensive engineering and high-velocity growth
+                  FUERA Tech Solutions &amp; Digital Marketing
                 </h2>
               </div>
               <div className="spacer-large" />
               <div data-reveal="" className="max-width-medium">
                 <div className="text-base text-align-center text-color-secondary">
-                  Whether you are deploying enterprise AI and custom software or scaling demand across search, social, and field channels, we execute in-house with clarity.
+                  Two dedicated departments executing in-house — from custom AI, ERP/CRM &amp; Android engineering to SEO, Meta/Google Ads &amp; brand studio production.
                 </div>
               </div>
               <div className="spacer-large" />
@@ -59,7 +65,7 @@ export default function AgencyServicesAndDivisions({
               >
                 <div className="button-arrow_wrap">
                   <div className="button-arrow_text">
-                    <div className="text_button">Get Started</div>
+                    <div className="text_button">Start Project</div>
                   </div>
                   <div className="button_container-arrow is-black">
                     <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 20 20" fill="none" className="icon-1x1-main">
@@ -93,12 +99,7 @@ export default function AgencyServicesAndDivisions({
                         >
                           <div className="service_content">
                             <div className="container-icon bg-green">
-                              <img
-                                src={card.iconSrc}
-                                loading="lazy"
-                                alt=""
-                                className="icon-1x1-medium"
-                              />
+                              <PillarIcon pillarKey={card.key} />
                             </div>
                             <div>
                               <div
@@ -114,12 +115,12 @@ export default function AgencyServicesAndDivisions({
                               </div>
                             </div>
                           </div>
-                          <div className={`service_img ${card.imgClass}`}>
+                          <div className={`service_img ${card.imgClass} bg-[#0d0d12]`}>
                             <img
                               src={card.imageSrc}
                               loading="lazy"
                               alt={card.title}
-                              className="img"
+                              className="w-full h-full object-contain p-3"
                             />
                           </div>
                         </div>
@@ -158,7 +159,7 @@ export default function AgencyServicesAndDivisions({
                     <div>Full Capability Architecture • 23 Divisions</div>
                   </div>
                   <h3 className="text-2xl sm:text-4xl font-medium tracking-tight text-[#131313]">
-                    Explore Tech Solutions & Digital Marketing
+                    Explore FUERA Tech Solutions &amp; Digital Marketing
                   </h3>
                 </div>
 
@@ -202,7 +203,7 @@ export default function AgencyServicesAndDivisions({
                   return (
                     <div
                       key={`${svc.dept}-${svc.id}`}
-                      className="rounded-xl bg-white p-5 flex flex-col justify-between gap-5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md border border-black/[0.04]"
+                      className="rounded-xl bg-white p-5 flex flex-col justify-between gap-5 transition-shadow duration-300 hover:shadow-md border border-black/[0.04]"
                     >
                       <div>
                         <div className="flex items-start justify-between gap-3 mb-4">

@@ -116,8 +116,8 @@ export default function AgencyExpertiseBento() {
                       <div className="pcard_inner">
                         <div className="pcard_header">
                           <div data-anim="fade-up" className="pcard_header-text">
-                            <p className="pcard_text-title">Lead Impact</p>
-                            <p className="pcard_text-muted">RetailX & EduTech Case Studies</p>
+                            <p className="pcard_text-title">Growth Velocity</p>
+                            <p className="pcard_text-muted">FUERA Verified Impact</p>
                           </div>
                           <TrendingUp data-anim="fade-up" className="pcard_icon" />
                         </div>
@@ -209,8 +209,8 @@ export default function AgencyExpertiseBento() {
                         <div data-anim="fade-up" className="gcard_dark-block">
                           <div className="pcard_header">
                             <div className="pcard_header-text">
-                              <p className="pcard_text-title">Verified Reach</p>
-                              <p className="pcard_text-muted">RetailX Organic Growth</p>
+                              <p className="pcard_text-title">FUERA Reach</p>
+                              <p className="pcard_text-muted">SEO, Ads &amp; Web Stack</p>
                             </div>
                             <TrendingUp className="pcard_icon" />
                           </div>
@@ -315,11 +315,11 @@ export default function AgencyExpertiseBento() {
                       <div data-anim="pill-float" className="ocard_pill is-pos-1">
                         <div className="ocard_pill-inner">
                           <div className="ocard_pill-user">
-                            <div className="ocard_pill-avatar">RX</div>
-                            <p className="ocard_pill-name">RetailX</p>
+                            <div className="ocard_pill-avatar">01</div>
+                            <p className="ocard_pill-name">Tech Solutions</p>
                           </div>
                           <div className="gcard_badge">
-                            <p>3× Leads</p>
+                            <p>9 Divisions</p>
                           </div>
                         </div>
                       </div>
@@ -327,11 +327,11 @@ export default function AgencyExpertiseBento() {
                       <div data-anim="pill-float" className="ocard_pill is-pos-2">
                         <div className="ocard_pill-inner">
                           <div className="ocard_pill-user">
-                            <div className="ocard_pill-avatar">HP</div>
-                            <p className="ocard_pill-name">HealthPro</p>
+                            <div className="ocard_pill-avatar">02</div>
+                            <p className="ocard_pill-name">Digital Marketing</p>
                           </div>
                           <div className="gcard_badge">
-                            <p>+240% Bookings</p>
+                            <p>14 Divisions</p>
                           </div>
                         </div>
                       </div>
@@ -339,11 +339,11 @@ export default function AgencyExpertiseBento() {
                       <div data-anim="pill-float" className="ocard_pill is-pos-3">
                         <div className="ocard_pill-inner">
                           <div className="ocard_pill-user">
-                            <div className="ocard_pill-avatar">ED</div>
-                            <p className="ocard_pill-name">EduTech</p>
+                            <div className="ocard_pill-avatar">AK</div>
+                            <p className="ocard_pill-name">AK GROUPS</p>
                           </div>
                           <div className="gcard_badge">
-                            <p>+200% Traffic</p>
+                            <p>50+ Partners</p>
                           </div>
                         </div>
                       </div>

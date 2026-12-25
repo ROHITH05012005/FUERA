@@ -1,3 +1,13 @@
+import cardLaptopImg from "@/imports/card-laptop.png";
+import cardMegaphoneImg from "@/imports/card-megaphone.png";
+import floatingIslandImg from "@/imports/floating-island-dark.png";
+import fueraBrandLogo from "@/imports/fuera-brand-logo.png";
+import fueraTechLogo from "@/imports/fuera-tech-solutions-logo.png";
+import fueraEagleArt from "@/imports/fuera-eagle-art.png";
+import fueraEagleEmblem from "@/imports/fuera-eagle-emblem.png";
+import heroConceptImg from "@/imports/hero-concept-new.jpg";
+import zetaGradientImg from "@/imports/zeta-gradient.jpg";
+
 import {
   FUERA_CONTACT,
   STATS,
@@ -20,21 +30,60 @@ export {
   TESTIMONIALS,
 };
 
-export const HERO_RING_IMAGES = {
-  ring1: ["/images/floo/f07a75ef.webp", "/images/floo/1fbf7f75.webp", "/images/floo/bddde655.webp"],
-  ring2: ["/images/floo/ca5a0c81.webp", "/images/floo/cbf28c48.webp", "/images/floo/1ffd8e46.webp"],
-  ring3: ["/images/floo/934cd03a.webp", "/images/floo/34104a30.webp", "/images/floo/fbe024b8.webp"],
+export const FUERA_BRAND_ASSETS = {
+  brandLogo: fueraBrandLogo,
+  techLogo: fueraTechLogo,
+  eagleArt: fueraEagleArt,
+  eagleEmblem: fueraEagleEmblem,
+  cardLaptop: cardLaptopImg,
+  cardMegaphone: cardMegaphoneImg,
+  floatingIsland: floatingIslandImg,
+  heroConcept: heroConceptImg,
+  darkGradient: zetaGradientImg,
+  parentCredit: "Powered by AK GROUPS",
+  slogan: "BUILD. RANK. GROW.",
 };
 
-export const LOOP_PARTNER_LOGOS = [
-  { name: "RETAILX", tag: "E-Commerce" },
-  { name: "HEALTHPRO CLINICS", tag: "Healthcare" },
-  { name: "CORETECH ENGINEERING", tag: "Industrial IoT" },
-  { name: "ZUDDHAHERBS", tag: "D2C Ayurveda" },
-  { name: "BUILDRIGHT REAL ESTATE", tag: "Property Dev" },
-  { name: "EDUTECH SOLUTIONS", tag: "Education" },
-  { name: "FUERA TECH SOLUTIONS", tag: "Dept 01" },
-  { name: "FUERA DIGITAL MARKETING", tag: "Dept 02" },
+export const HERO_RING_CARDS = {
+  ring1: [
+    { badge: "01 TECH", title: "AI & Chatbots", metric: "WhatsApp + Web" },
+    { badge: "01 TECH", title: "Custom ERP & CRM", metric: "Billing & Leads" },
+    { badge: "01 TECH", title: "Android & Web Apps", metric: "Production Builds" },
+    { badge: "01 TECH", title: "Power BI & IoT", metric: "Live Dashboards" },
+  ],
+  ring2: [
+    { badge: "02 MKTG", title: "Google & Local SEO", metric: "Search Dominance" },
+    { badge: "02 MKTG", title: "Meta & Google Ads", metric: "Lead Generation" },
+    { badge: "02 MKTG", title: "Reels & Video", metric: "Brand Studio" },
+    { badge: "02 MKTG", title: "Field & Expos", metric: "Ground Reach" },
+  ],
+  ring3: [
+    { badge: "PACKAGE", title: "Website Launch", metric: "₹17,999 Basic" },
+    { badge: "PACKAGE", title: "Business Growth", metric: "₹45,999 Premium" },
+    { badge: "CLIENT", title: "Kanti Sweets", metric: "Collaboration" },
+    { badge: "CLIENT", title: "Zuddha Ayurveda", metric: "Collaboration" },
+  ],
+};
+
+export const VERIFIED_COLLABORATIONS = [
+  { name: "Kanti Sweets", sector: "Since 1957 • Retail" },
+  { name: "BERLYNOAK", sector: "Furniture & Decor" },
+  { name: "Chinmaya International Foundation", sector: "Research & Academia" },
+  { name: "PMI Bangalore India", sector: "Project Management" },
+  { name: "BHIMA Properties", sector: "Real Estate" },
+  { name: "Zuddha Ayurveda", sector: "Ayurveda & D2C" },
+  { name: "Crimson Lotus", sector: "Luxury Suites" },
+  { name: "Shree Mahalakshmi Sweets", sector: "Confectionery" },
+  { name: "Coders Academy", sector: "Tech Education" },
+  { name: "Kanti Bakes & Flakes", sector: "Bakery & Foods" },
+  { name: "Lambda Crunch Inc.", sector: "Speed • Scale • Savings" },
+  { name: "CORE", sector: "Industrial & Brand" },
+  { name: "InstaKAS", sector: "EdTech Platform" },
+  { name: "AYOU", sector: "Wellness" },
+  { name: "Raising A Mathematician", sector: "Education Foundation" },
+  { name: "BOM", sector: "Commerce" },
+  { name: "Cheff", sector: "Food & Hospitality" },
+  { name: "Janata Dal (Secular)", sector: "Public Outreach" },
 ];
 
 export const OVERVIEW_PILLARS = [
@@ -42,8 +91,8 @@ export const OVERVIEW_PILLARS = [
     key: "tech",
     variantClass: "is-first",
     imgClass: "is-first",
-    iconSrc: "/images/floo/b9937e9a.svg",
-    imageSrc: "/images/floo/0f5011f1.webp",
+    badge: "01",
+    imageSrc: cardLaptopImg,
     tag: "Department 01 • 9 Divisions",
     title: "FUERA Tech Solutions",
     desc: "Custom AI & WhatsApp chatbots, ERP/CRM systems, software & Android apps, cloud infrastructure, cybersecurity, Power BI, and industrial IoT.",
@@ -54,8 +103,8 @@ export const OVERVIEW_PILLARS = [
     key: "marketing",
     variantClass: "is-second",
     imgClass: "is-second",
-    iconSrc: "/images/floo/c82149e5.svg",
-    imageSrc: "/images/floo/2ff10634.webp",
+    badge: "02",
+    imageSrc: cardMegaphoneImg,
     tag: "Department 02 • 14 Divisions",
     title: "FUERA Digital Marketing",
     desc: "High-converting web & Shopify builds, technical SEO, Google Business Profile, Reels video production, Meta/Google Ads, branding & field ops.",
@@ -66,9 +115,9 @@ export const OVERVIEW_PILLARS = [
     key: "unified",
     variantClass: "is-third",
     imgClass: "is-third",
-    iconSrc: "/images/floo/88bf1c56.svg",
-    imageSrc: "/images/floo/74aae852.webp",
-    tag: "Full-Spectrum Execution",
+    badge: "01+02",
+    imageSrc: floatingIslandImg,
+    tag: "Two Branches • One FUERA",
     title: "Engineering + Growth",
     desc: "Connected in-house execution linking high-speed software and automated lead capture directly to performance media and retention campaigns.",
     scope: "Both Departments (Full Spectrum Integration)",
@@ -78,70 +127,54 @@ export const OVERVIEW_PILLARS = [
 
 export const ENGAGEMENT_TRACKS = [
   {
-    id: "tech-track",
-    name: "Tech Solutions Scope",
+    id: "basic-website",
+    name: "Basic Website Package",
     badgeIcon: "rocket",
     isHighlighted: false,
-    summary: "Ideal for businesses modernizing workflows with custom software, AI bots, or ERP/CRM systems.",
-    headlineMetric: "Dept 01",
-    unit: "/ 9 Tech Divisions",
-    scope: "Department 01 — FUERA Tech Solutions",
-    ctaLabel: "Request Tech Quote",
+    summary: "Perfect for startups and small businesses establishing a fast, secure online presence.",
+    headlineMetric: "₹17,999",
+    unit: "/ complete setup",
+    scope: "Website & E-commerce Development",
+    ctaLabel: "Choose Basic Package",
     items: [
-      "AI & WhatsApp Chatbot Automation",
-      "Custom ERP, CRM & Billing Portals",
-      "Android, Web & E-Commerce Software",
-      "Cloud Hosting, Security & AMC Support",
+      "Premium Custom & Mobile-Friendly Website",
+      "SEO-Friendly Structure & Google SEO Setup",
+      "Google Business Profile Optimization & SSL",
+      "Free Hosting Setup, Contact & Social Integration",
     ],
   },
   {
-    id: "unified-track",
-    name: "Unified Growth Partner",
+    id: "premium-growth",
+    name: "Premium Growth Package",
     badgeIcon: "star",
     isHighlighted: true,
-    summary: "End-to-end execution combining Department 01 Engineering with Department 02 Digital Marketing.",
-    headlineMetric: "Full Stack",
-    unit: "/ Tech + Marketing",
+    summary: "Everything in Basic PLUS full digital marketing, paid ads, and creative growth.",
+    headlineMetric: "₹45,999",
+    unit: "/ full growth stack",
     scope: "Both Departments (Full Spectrum Integration)",
-    ctaLabel: "Start Partnership",
+    ctaLabel: "Choose Premium Package",
     items: [
-      "High-Speed React Web & E-Commerce Build",
-      "Technical SEO, Google Maps & Paid Ads",
-      "Reels Video Studio, Branding & ORM",
-      "Power BI Dashboards & Automated Lead Sync",
+      "Custom Website + .com/.in Domain + Hosting",
+      "Complete Google SEO & Social Media Marketing",
+      "Meta & Google Ads + Instagram Reels Creation",
+      "Lead Generation Funnel & Monthly Reports",
     ],
   },
   {
-    id: "marketing-track",
-    name: "Digital Marketing Scope",
+    id: "enterprise-tech",
+    name: "Enterprise & Custom Tech",
     badgeIcon: "flame",
     isHighlighted: false,
-    summary: "Built for brands scaling search visibility, qualified lead flow, creative video, and field reach.",
-    headlineMetric: "Dept 02",
-    unit: "/ 14 Growth Divisions",
-    scope: "Department 02 — FUERA Digital Marketing",
-    ctaLabel: "Request Growth Quote",
+    summary: "Tailored architecture for AI chatbots, custom ERP/CRM software, Android apps, and AMC.",
+    headlineMetric: "Custom Scope",
+    unit: "/ Tech + SLA",
+    scope: "Department 01 — FUERA Tech Solutions",
+    ctaLabel: "Request Custom Quote",
     items: [
-      "SEO, Local Search & Google Profile",
-      "Meta, Google & YouTube Performance Ads",
-      "Instagram Reels, Photography & Identity",
-      "Field Marketing, Events & Review ORM",
+      "AI & WhatsApp Chatbot Automation",
+      "Custom ERP, CRM, Billing & Inventory Systems",
+      "Power BI Dashboards, Cloud & Security Audits",
+      "Dedicated In-House Engineers & SLA Support",
     ],
   },
-];
-
-export const CASE_STUDY_BACKDROPS = [
-  "/images/floo/60733ca0.webp",
-  "/images/floo/5b1b16f3.webp",
-  "/images/floo/c16ae467.webp",
-  "/images/floo/8c2c9a1a.webp",
-  "/images/floo/2e9dbb31.webp",
-  "/images/floo/58371052.webp",
-];
-
-export const TESTIMONIAL_BACKDROPS = [
-  "/images/floo/8c2c9a1a.webp",
-  "/images/floo/2e9dbb31.webp",
-  "/images/floo/58371052.webp",
-  "/images/floo/6ddcfe7c.webp",
 ];

@@ -2213,17 +2213,13 @@
   column-gap: var(--_sizes---fixed--medium);
   row-gap: var(--_sizes---fixed--medium);
   border-radius: var(--_sizes---fixed--xlarge);
-  background-image: url("/images/floo/066c1cda.webp");
-  background-position: 50%;
-  background-repeat: no-repeat;
-  background-size: cover;
+  background: radial-gradient(circle at 75% 20%, rgba(214, 253, 112, 0.14) 0%, rgba(19, 19, 19, 0.94) 60%), #131313;
   flex-flow: column;
   justify-content: center;
   align-items: stretch;
   display: flex;
   position: relative;
   overflow: clip;
-  background-color: #131313;
 }
 
 .agency-v2-root .cta_top {

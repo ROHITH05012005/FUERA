@@ -130,7 +130,7 @@ export default function EnquiryModal({ open, onClose, initialScope }: EnquiryMod
                     value={form.name}
                     onChange={set("name")}
                     className={inputCls}
-                    placeholder="Jane Doe"
+                    placeholder="Your Full Name"
                   />
                 </div>
                 <div>
@@ -141,7 +141,7 @@ export default function EnquiryModal({ open, onClose, initialScope }: EnquiryMod
                     value={form.company}
                     onChange={set("company")}
                     className={inputCls}
-                    placeholder="Acme Corp"
+                    placeholder="Your Business / Brand Name"
                   />
                 </div>
               </div>

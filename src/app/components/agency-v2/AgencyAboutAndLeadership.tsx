@@ -1,4 +1,6 @@
+import { Layers, Sparkles } from "lucide-react";
 import {
+  FUERA_BRAND_ASSETS,
   FUERA_CONTACT,
   MARKETING_LEADERSHIP,
   TECH_LEADERSHIP,
@@ -69,22 +71,26 @@ export default function AgencyAboutAndLeadership() {
           <div className="vertical-center">
             <div data-reveal="" className="tag">
               <div className="dot-square" />
-              <div>About us</div>
+              <div>About FUERA</div>
             </div>
             <div className="spacer-large" />
             <div data-reveal="" className="max-width-medium is-41rem">
               <div className="title-wrap">
                 <h2>Two</h2>
-                <h2>departments</h2>
-                <h2>dedicated</h2>
+                <h2>FUERA</h2>
+                <h2>branches</h2>
+                <h2>united</h2>
                 <h2>to</h2>
-                <h2>building</h2>
-                <img src="/images/floo/25822618.svg" loading="lazy" alt="" className="title-icon" />
-                <h2>smarter</h2>
-                <h2 className="opacity-50">systems</h2>
-                <img src="/images/floo/7d91f3c4.svg" loading="lazy" alt="" className="title-icon" />
-                <h2 className="opacity-50">and</h2>
-                <h2 className="opacity-50">scalable growth</h2>
+                <span className="title-icon inline-flex items-center justify-center rounded-full bg-[#38c6f6] text-[#131313] h-12 w-12 shrink-0">
+                  <Layers size={22} />
+                </span>
+                <h2>engineer</h2>
+                <h2 className="opacity-50">software</h2>
+                <span className="title-icon inline-flex items-center justify-center rounded-full bg-[#d6fd70] text-[#131313] h-12 w-12 shrink-0">
+                  <Sparkles size={22} />
+                </span>
+                <h2 className="opacity-50">&amp; brand</h2>
+                <h2 className="opacity-50">growth</h2>
               </div>
             </div>
           </div>
@@ -93,13 +99,26 @@ export default function AgencyAboutAndLeadership() {
 
           {/* Exact 4-Card Bento Metrics Layout */}
           <div className="about_layout">
-            {/* Card 1 */}
-            <div className="card_about">
-              <img src="/images/floo/fccd1270.webp" loading="lazy" alt="" className="img" />
+            {/* Card 1 — FUERA Eagle Artwork & HQ */}
+            <div className="card_about bg-[#0d0d12]">
+              <img
+                src={FUERA_BRAND_ASSETS.eagleArt}
+                loading="lazy"
+                alt="FUERA Tech Solutions & Digital Marketing"
+                className="img opacity-85"
+              />
+              <div
+                aria-hidden="true"
+                className="img"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(13,13,18,0.55) 0%, rgba(13,13,18,0.78) 100%)",
+                }}
+              />
               <div className="vertical-space-between">
                 <div className="card_1-top">
                   <span
-                    className="rounded-full bg-white/15 backdrop-blur-md px-3 py-1.5 text-xs text-white font-medium tracking-[0.1em] uppercase"
+                    className="rounded-full bg-black/60 backdrop-blur-md border border-white/15 px-3 py-1.5 text-xs text-white font-medium tracking-[0.1em] uppercase"
                     style={{ fontFamily: "'Geist Mono', monospace" }}
                   >
                     {FUERA_CONTACT.hqShort}
@@ -124,7 +143,7 @@ export default function AgencyAboutAndLeadership() {
                   </div>
                   <div className="spacer-small" />
                   <div className="text-weight-medium text-[#131313]">
-                    Specialized divisions across FUERA Tech Solutions (09) and Digital Marketing (14).
+                    Dedicated FUERA divisions: 09 Tech Solutions + 14 Digital Marketing tracks.
                   </div>
                 </div>
               </div>
@@ -133,7 +152,7 @@ export default function AgencyAboutAndLeadership() {
             {/* Card 2 */}
             <div className="card_about bg-subtle">
               <div>
-                <div className="text-weight-medium text-[#131313]">In-House Execution & SLAs</div>
+                <div className="text-weight-medium text-[#131313]">In-House Execution &amp; SLAs</div>
                 <div className="spacer-small" />
                 <div className="text-wrap">
                   <div
@@ -186,7 +205,7 @@ export default function AgencyAboutAndLeadership() {
                   </div>
                 </div>
                 <div className="text-base text-weight-medium text-[#131313]">
-                  Startups & enterprises scaling with unified software & growth campaigns.
+                  Businesses scaling with FUERA across retail, healthcare, real estate &amp; technology.
                 </div>
               </div>
             </div>
@@ -217,10 +236,10 @@ export default function AgencyAboutAndLeadership() {
               <div>
                 <div className="tag mb-3">
                   <div className="dot-square" />
-                  <div>Executive & Department Teams</div>
+                  <div>Executive &amp; Department Teams</div>
                 </div>
                 <h3 className="text-2xl sm:text-3xl font-medium tracking-tight text-[#131313]">
-                  The leadership driving Tech Solutions & Digital Marketing
+                  The leadership driving FUERA Tech Solutions &amp; Digital Marketing
                 </h3>
               </div>
               <p className="text-sm text-[#585858] max-w-md">
@@ -236,7 +255,7 @@ export default function AgencyAboutAndLeadership() {
                   className="text-xs font-medium uppercase tracking-[0.14em] text-[#131313]"
                   style={{ fontFamily: "'Geist Mono', monospace" }}
                 >
-                  01 // Main Executive Team & FUERA Tech Solutions
+                  01 // Main Executive Team &amp; FUERA Tech Solutions
                 </span>
               </div>
               <div data-stagger="" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -254,7 +273,7 @@ export default function AgencyAboutAndLeadership() {
                   className="text-xs font-medium uppercase tracking-[0.14em] text-[#131313]"
                   style={{ fontFamily: "'Geist Mono', monospace" }}
                 >
-                  02 // FUERA Digital & Field Marketing
+                  02 // FUERA Digital &amp; Field Marketing
                 </span>
               </div>
               <div data-stagger="" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

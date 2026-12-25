@@ -1,11 +1,11 @@
 import { useNavigate } from "react-router";
-import { Flame, Rocket, Star } from "lucide-react";
+import { ArrowUpRight, Flame, Rocket, Star } from "lucide-react";
 import {
   ALL_CASE_STUDIES,
-  CASE_STUDY_BACKDROPS,
   ENGAGEMENT_TRACKS,
-  TESTIMONIAL_BACKDROPS,
+  FUERA_BRAND_ASSETS,
   TESTIMONIALS,
+  VERIFIED_COLLABORATIONS,
 } from "../../data/fueraAgencyV2Data";
 
 interface AgencyTracksAndWorkProps {
@@ -23,7 +23,7 @@ export default function AgencyTracksAndWork({ onEnquire }: AgencyTracksAndWorkPr
 
   return (
     <>
-      {/* Section 06 — Engagement Tracks (Custom Proposal Tiers) */}
+      {/* Section 06 — Official FUERA Packages & Enterprise Scopes */}
       <section id="packages" className="section_pricing">
         <div className="padding-section-medium" />
         <div className="padding-global">
@@ -31,18 +31,18 @@ export default function AgencyTracksAndWork({ onEnquire }: AgencyTracksAndWorkPr
             <div className="vertical-center">
               <div data-reveal="" className="tag">
                 <div className="dot-square" />
-                <div>Engagement Models</div>
+                <div>FUERA Packages &amp; Scopes</div>
               </div>
               <div className="spacer-medium" />
               <div data-reveal="" className="max-width-medium is-41rem">
                 <h2 className="text-align-center">
-                  Tailored Scopes Built for Every Stage of Growth
+                  Transparent packages built for startups, brands &amp; enterprises
                 </h2>
               </div>
               <div className="spacer-medium" />
               <div data-reveal="" className="max-width-medium">
                 <div className="text-base text-align-center text-color-secondary">
-                  Engage FUERA Tech Solutions independently, partner solely with Digital Marketing, or unify both departments under a single roadmap.
+                  Start with our Website &amp; Business Growth packages or commission custom AI, ERP, CRM, and enterprise software engineering.
                 </div>
               </div>
               <div className="spacer-medium" />
@@ -139,7 +139,7 @@ export default function AgencyTracksAndWork({ onEnquire }: AgencyTracksAndWorkPr
         <div className="padding-section-medium" />
       </section>
 
-      {/* Section 07 — Testimonials Slider */}
+      {/* Section 07 — FUERA Partner Testimonials Carousel (FUERA Brand Surfaces, Zero Stock Faces) */}
       <section id="testimonials" className="section_testimonials">
         <div className="padding-section-medium" />
         <div className="padding-global">
@@ -147,14 +147,14 @@ export default function AgencyTracksAndWork({ onEnquire }: AgencyTracksAndWorkPr
             <div>
               <div data-reveal="right" className="tag">
                 <div className="dot-square" />
-                <div>Testimonials</div>
+                <div>Client Feedback</div>
               </div>
               <div className="spacer-medium" />
-              <h2 data-reveal="right">What partners say about FUERA</h2>
+              <h2 data-reveal="right">What partner brands say about FUERA</h2>
               <div className="spacer-medium" />
               <div className="testi_wrap">
                 <div data-reveal="right" className="text-color-secondary max-w-xl">
-                  Feedback from verified partner organizations across healthcare, retail, real estate, and education working with our teams in Bangalore.
+                  Verified feedback from retail, healthcare, real estate, and education teams partnering with FUERA in Bangalore.
                 </div>
                 <div className="arrows_wrap is-testimonals hide-mobile-landscape">
                   <button type="button" aria-label="Previous testimonial" className="arrow_container slide_prev border-0">
@@ -176,32 +176,40 @@ export default function AgencyTracksAndWork({ onEnquire }: AgencyTracksAndWorkPr
             <div className="testi_swiper">
               <div className="swiper">
                 <div className="testimonials_cards swiper-wrapper">
-                  {TESTIMONIALS.map((item, idx) => (
-                    <div key={item.author} className="testimonials_card swiper-slide">
-                      <img
-                        src={TESTIMONIAL_BACKDROPS[idx % TESTIMONIAL_BACKDROPS.length]}
-                        loading="lazy"
-                        alt={item.company}
-                        className="img"
-                      />
-                      <div className="testimonials_logo-container">
+                  {TESTIMONIALS.map((item) => (
+                    <div
+                      key={item.author}
+                      className="testimonials_card swiper-slide bg-[#131313] border border-white/10"
+                      style={{
+                        backgroundImage:
+                          "radial-gradient(circle at 80% 15%, rgba(214,253,112,0.12) 0%, transparent 55%), linear-gradient(160deg, #16161a 0%, #0b0b0e 100%)",
+                      }}
+                    >
+                      <div className="testimonials_logo-container flex items-center justify-between gap-2">
                         <span
-                          className="inline-block rounded-full bg-black/50 backdrop-blur-md border border-white/15 px-3 py-1 text-[11px] text-[#d6fd70] uppercase tracking-[0.1em]"
+                          className="inline-block rounded-full bg-white/10 border border-white/15 px-3 py-1 text-[11px] text-[#d6fd70] uppercase tracking-[0.1em]"
                           style={{ fontFamily: "'Geist Mono', monospace" }}
                         >
                           {item.dept}
                         </span>
+                        <img
+                          src={FUERA_BRAND_ASSETS.eagleEmblem}
+                          alt=""
+                          aria-hidden="true"
+                          className="h-7 w-7 object-contain opacity-65"
+                        />
                       </div>
-                      <div className="testimonial_card-container">
-                        <div className="card-black-gradient" />
+
+                      <div className="testimonial_card-container mt-auto">
                         <div className="relative text-color-on-primary">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 32 32" fill="none" className="icon-1x1-large mb-2">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 32 32" fill="none" className="icon-1x1-large mb-3 text-[#d6fd70]">
                             <path d="M3.33398 6.66797H14.6673V16.868L8.69132 25.3346H5.06065L8.61532 17.3346H3.33398V6.66797ZM17.334 6.66797H28.6673V16.868L22.6913 25.3346H19.0607L22.6153 17.3346H17.334V6.66797Z" fill="currentColor" />
                           </svg>
-                          <div className="text-lg text-style-3lines">“{item.quote}”</div>
+                          <div className="text-lg leading-relaxed text-white/95">“{item.quote}”</div>
                           <div className="spacer-large" />
-                          <div className="text-align-right text-sm text-white/90 font-medium">
-                            — {item.author}, {item.company}
+                          <div className="pt-4 border-t border-white/10 flex items-center justify-between text-sm text-white/80">
+                            <span className="font-semibold text-white">{item.author}</span>
+                            <span className="text-xs text-[#d6fd70]">{item.company}</span>
                           </div>
                         </div>
                       </div>
@@ -228,7 +236,7 @@ export default function AgencyTracksAndWork({ onEnquire }: AgencyTracksAndWorkPr
         <div className="padding-section-medium" />
       </section>
 
-      {/* Section 08 — Verified Case Studies / Delivered Impact */}
+      {/* Section 08 — Verified FUERA Case Studies & Collaborations */}
       <section id="work" className="section_blog">
         <div className="padding-section-large" />
         <div className="padding-global">
@@ -237,13 +245,13 @@ export default function AgencyTracksAndWork({ onEnquire }: AgencyTracksAndWorkPr
               <div>
                 <div data-reveal="right" className="tag">
                   <div className="dot-square" />
-                  <div>Verified Case Studies</div>
+                  <div>FUERA Collaborations &amp; Case Studies</div>
                 </div>
                 <div className="spacer-medium" />
-                <h2 data-reveal="right">Real business impact & shipped systems</h2>
+                <h2 data-reveal="right">Real client results &amp; collaborations</h2>
                 <div className="spacer-medium" />
                 <div data-reveal="right" className="text-color-secondary max-w-xl">
-                  Browse verified outcomes across FUERA Tech Solutions and Digital Marketing — swipe through all six partner deployments.
+                  Explore delivered engineering and performance marketing work alongside FUERA&apos;s verified client collaborations across India.
                 </div>
               </div>
 
@@ -286,19 +294,30 @@ export default function AgencyTracksAndWork({ onEnquire }: AgencyTracksAndWorkPr
                       onKeyDown={(e) => {
                         if (e.key === "Enter" || e.key === " ") navigate("/case-studies");
                       }}
-                      className="blog_card swiper-slide"
+                      className="blog_card swiper-slide bg-[#131313] border border-black/10"
                     >
                       <img
-                        src={CASE_STUDY_BACKDROPS[idx % CASE_STUDY_BACKDROPS.length]}
+                        src={
+                          idx % 2 === 0
+                            ? FUERA_BRAND_ASSETS.cardLaptop
+                            : FUERA_BRAND_ASSETS.cardMegaphone
+                        }
                         loading="eager"
-                        alt={cs.client}
-                        className="img"
+                        alt={`${cs.client} — ${cs.dept}`}
+                        className="img opacity-35"
                       />
-                      <div className="card-black-gradient" />
+                      <div
+                        aria-hidden="true"
+                        className="img"
+                        style={{
+                          background:
+                            "linear-gradient(180deg, rgba(19,19,19,0.35) 0%, rgba(19,19,19,0.95) 85%)",
+                        }}
+                      />
                       <div className="blog_card-content flex flex-col justify-between h-full">
                         <div className="flex items-center justify-between gap-2">
                           <span
-                            className="rounded-full bg-black/55 backdrop-blur-md border border-white/15 px-3 py-1 text-[11px] text-white uppercase tracking-[0.1em]"
+                            className="rounded-full bg-white/10 backdrop-blur-md border border-white/15 px-3 py-1 text-[11px] text-white uppercase tracking-[0.1em]"
                             style={{ fontFamily: "'Geist Mono', monospace" }}
                           >
                             {cs.dept}
@@ -312,18 +331,61 @@ export default function AgencyTracksAndWork({ onEnquire }: AgencyTracksAndWorkPr
                         </div>
 
                         <div className="mt-auto">
-                          <div className="text-xs text-white/75 uppercase tracking-[0.08em] mb-1">
+                          <div className="text-xs text-[#d6fd70] uppercase tracking-[0.08em] mb-1">
                             {cs.industry}
                           </div>
                           <h3 className="text-xl text-color-on-primary mb-2">
                             {cs.client} — {cs.metrics[0]}
                           </h3>
-                          <p className="text-sm text-white/80 line-clamp-2">{cs.solution}</p>
+                          <p className="text-sm text-white/80 line-clamp-2 mb-3">{cs.solution}</p>
+                          <div className="flex flex-wrap gap-1.5">
+                            {cs.metrics.map((m) => (
+                              <span
+                                key={m}
+                                className="rounded-full bg-white/10 border border-white/10 px-2.5 py-0.5 text-[11px] text-white/90"
+                              >
+                                {m}
+                              </span>
+                            ))}
+                          </div>
                         </div>
                       </div>
                     </div>
                   ))}
                 </div>
+              </div>
+            </div>
+
+            {/* Verified Collaborations Roster from Official FUERA Client Portfolio */}
+            <div className="mt-8 rounded-[1.5rem] bg-[#f2f2f2] p-5 sm:p-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <div className="tag">
+                  <div className="dot-square" />
+                  <div>Our Most Successful Collaborations</div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => navigate("/clients")}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.1em] text-[#131313] hover:opacity-75 bg-transparent border-0 p-0 cursor-pointer"
+                  style={{ fontFamily: "'Geist Mono', monospace" }}
+                >
+                  <span>Full Client Directory</span>
+                  <ArrowUpRight size={14} />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
+                {VERIFIED_COLLABORATIONS.slice(0, 12).map((partner) => (
+                  <div
+                    key={partner.name}
+                    className="rounded-xl bg-white px-3 py-3 border border-black/[0.04] flex flex-col justify-between"
+                  >
+                    <div className="text-xs font-semibold text-[#131313] leading-snug">
+                      {partner.name}
+                    </div>
+                    <div className="text-[10px] text-[#585858] mt-1">{partner.sector}</div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>

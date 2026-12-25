@@ -1,9 +1,13 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { Check, Instagram, Mail, MapPin, Phone } from "lucide-react";
-import fueraBrandLogo from "@/imports/fuera-brand-logo.png";
 import { WEB3FORMS_ACCESS_KEY } from "../../helpers";
-import { FUERA_CONTACT, MARKETING_LEADERSHIP, TECH_LEADERSHIP } from "../../data/fueraAgencyV2Data";
+import {
+  FUERA_BRAND_ASSETS,
+  FUERA_CONTACT,
+  MARKETING_LEADERSHIP,
+  TECH_LEADERSHIP,
+} from "../../data/fueraAgencyV2Data";
 
 interface AgencyCTAAndFooterProps {
   onEnquire: (scope?: string) => void;
@@ -39,7 +43,7 @@ export default function AgencyCTAAndFooter({ onEnquire, onScrollTo }: AgencyCTAA
         setCallbackEmail("");
       }
     } catch {
-      // fallback silently keeps input available for retry
+      // keep input intact for retry
     } finally {
       setSubmitting(false);
     }
@@ -47,15 +51,21 @@ export default function AgencyCTAAndFooter({ onEnquire, onScrollTo }: AgencyCTAA
 
   return (
     <>
-      {/* Section 09 — Atmospheric Closing CTA */}
+      {/* Section 09 — Atmospheric Closing CTA (100% FUERA Brand Backdrop) */}
       <section className="section_cta">
         <div className="padding-global is-cta">
           <div className="cta-wrap">
+            <img
+              src={FUERA_BRAND_ASSETS.heroConcept}
+              loading="lazy"
+              alt="FUERA Tech Solutions & Digital Marketing"
+              className="img opacity-35"
+            />
             <div data-reveal="scale" className="container-large">
               <div className="cta_top">
                 <div className="cta_text">
                   <div className="text-color-on-primary text-sm sm:text-base font-medium">
-                    50+ Verified Partner Brands • {FUERA_CONTACT.hqShort}
+                    FUERA • {FUERA_BRAND_ASSETS.parentCredit} • {FUERA_CONTACT.hqShort}
                   </div>
                 </div>
                 <div className="avatars-wrap">
@@ -69,13 +79,13 @@ export default function AgencyCTAAndFooter({ onEnquire, onScrollTo }: AgencyCTAA
 
               <div className="spacer-huge" />
               <h2 className="text-color-on-primary">
-                Your vision powered by <br />
-                software & growth strategy
+                Ready to build the future <br />
+                of your business with FUERA?
               </h2>
               <div className="spacer-medium" />
               <div className="max-width-medium is-33rem">
                 <div className="text-color-on-primary text-base opacity-90">
-                  Our in-house engineering and marketing specialists work alongside founders to deploy AI automation, custom software, and measurable demand engines.
+                  Partner with our in-house Bangalore engineering and digital marketing specialists for custom software, AI automation, SEO, and performance growth.
                 </div>
               </div>
               <div className="spacer-huge" />
@@ -87,7 +97,7 @@ export default function AgencyCTAAndFooter({ onEnquire, onScrollTo }: AgencyCTAA
                 >
                   <div className="button-arrow_wrap">
                     <div className="button-arrow_text">
-                      <div className="text_button">Get Started</div>
+                      <div className="text_button">Start Project</div>
                     </div>
                     <div className="button_container-arrow">
                       <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 20 20" fill="none" className="icon-1x1-main">
@@ -112,22 +122,35 @@ export default function AgencyCTAAndFooter({ onEnquire, onScrollTo }: AgencyCTAA
               <div className="footer_top">
                 <div className="footer_content">
                   <div className="footer_content-wrap">
-                    <button
-                      type="button"
-                      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                      aria-label="FUERA home"
-                      className="inline-flex items-center gap-2 bg-transparent border-0 p-0 cursor-pointer"
-                    >
-                      <img src={fueraBrandLogo} alt="FUERA" className="h-9 w-auto object-contain" />
-                    </button>
+                    <div className="flex flex-col items-start gap-2">
+                      <button
+                        type="button"
+                        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                        aria-label="FUERA home"
+                        className="inline-flex items-center gap-2 bg-transparent border-0 p-0 cursor-pointer"
+                      >
+                        <img
+                          src={FUERA_BRAND_ASSETS.brandLogo}
+                          alt="FUERA"
+                          className="h-9 w-auto object-contain"
+                        />
+                      </button>
+                      <span
+                        className="text-[11px] uppercase tracking-[0.14em] text-[#d6fd70]"
+                        style={{ fontFamily: "'Geist Mono', monospace" }}
+                      >
+                        {FUERA_BRAND_ASSETS.parentCredit}
+                      </span>
+                    </div>
+
                     <div className="text-sm sm:text-base text-white/75 leading-relaxed">
-                      {FUERA_CONTACT.tagline} {FUERA_CONTACT.subBrand} Engineering and growth solutions built in-house from {FUERA_CONTACT.hqFull}.
+                      {FUERA_CONTACT.tagline} {FUERA_CONTACT.subBrand} Built in-house from {FUERA_CONTACT.hqFull}.
                     </div>
                   </div>
 
                   <div className="footer_content-wrap">
                     <div className="text-sm font-medium text-white/90">
-                      Request a callback or proposal deck
+                      Request a callback or proposal deck from FUERA
                     </div>
                     <div className="form-block w-full">
                       {submitted ? (
@@ -189,7 +212,7 @@ export default function AgencyCTAAndFooter({ onEnquire, onScrollTo }: AgencyCTAA
                       23 Divisions
                     </button>
                     <button type="button" onClick={() => onScrollTo("about")} className="footer_link text-left bg-transparent border-0">
-                      About & Leadership
+                      About &amp; Leadership
                     </button>
                   </div>
 
@@ -198,19 +221,19 @@ export default function AgencyCTAAndFooter({ onEnquire, onScrollTo }: AgencyCTAA
                       className="text-[11px] uppercase tracking-[0.14em] text-white/40 mb-1"
                       style={{ fontFamily: "'Geist Mono', monospace" }}
                     >
-                      Work & Scopes
+                      Work &amp; Scopes
                     </span>
                     <button type="button" onClick={() => onScrollTo("expertise")} className="footer_link text-left bg-transparent border-0">
                       Expertise
                     </button>
                     <button type="button" onClick={() => onScrollTo("packages")} className="footer_link text-left bg-transparent border-0">
-                      Engagement Models
+                      Packages
                     </button>
                     <button type="button" onClick={() => navigate("/case-studies")} className="footer_link text-left bg-transparent border-0">
                       Case Studies
                     </button>
-                    <button type="button" onClick={() => onEnquire()} className="footer_link text-left bg-transparent border-0">
-                      Request Proposal
+                    <button type="button" onClick={() => navigate("/clients")} className="footer_link text-left bg-transparent border-0">
+                      Collaborations
                     </button>
                   </div>
 
@@ -263,7 +286,7 @@ export default function AgencyCTAAndFooter({ onEnquire, onScrollTo }: AgencyCTAA
                   </span>
                 </div>
                 <div className="text-color-on-secondary text-sm">
-                  © 2026 FUERA Tech Solutions & Digital Marketing. All rights reserved.
+                  © 2026 FUERA Tech Solutions &amp; Digital Marketing · Powered by AK GROUPS.
                 </div>
               </div>
             </div>
