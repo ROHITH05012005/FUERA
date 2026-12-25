@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { Check, Instagram, Mail, MapPin, Phone } from "lucide-react";
+import { Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { WEB3FORMS_ACCESS_KEY } from "../../helpers";
+import { CheckmarkDraw, TextDecode } from "../ui/FueraMotionPrimitives";
+import { useFueraToast } from "../ui/FueraToastStack";
 import {
   FUERA_BRAND_ASSETS,
   FUERA_CONTACT,
@@ -16,34 +18,45 @@ interface AgencyCTAAndFooterProps {
 
 export default function AgencyCTAAndFooter({ onEnquire, onScrollTo }: AgencyCTAAndFooterProps) {
   const navigate = useNavigate();
+  const { pushToast } = useFueraToast();
   const [callbackEmail, setCallbackEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [callbackError, setCallbackError] = useState<string | null>(null);
 
   const ctaAvatars = [...TECH_LEADERSHIP.slice(0, 2), ...MARKETING_LEADERSHIP.slice(0, 1)];
 
   const handleQuickEmail = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!callbackEmail.trim()) return;
+    const submittedAddress = callbackEmail.trim();
     setSubmitting(true);
+    setCallbackError(null);
     try {
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
-          email: callbackEmail.trim(),
+          email: submittedAddress,
           subject: "FUERA Quick Callback / Strategy Updates",
-          message: `Quick contact request submitted via FUERA homepage footer from ${callbackEmail.trim()}.`,
+          message: `Quick contact request submitted via FUERA homepage footer from ${submittedAddress}.`,
         }),
       });
       const json = await res.json();
       if (json.success) {
         setSubmitted(true);
         setCallbackEmail("");
+        pushToast({
+          tag: "CALLBACK SCHEDULED",
+          title: "Email registered with Bangalore HQ",
+          detail: submittedAddress,
+        });
+      } else {
+        setCallbackError("Could not send right now. Please email contact@fuera.in.net.");
       }
     } catch {
-      // keep input intact for retry
+      setCallbackError("Network error while submitting. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -58,6 +71,7 @@ export default function AgencyCTAAndFooter({ onEnquire, onScrollTo }: AgencyCTAA
             <img
               src={FUERA_BRAND_ASSETS.darkGradient}
               loading="lazy"
+              decoding="async"
               alt="FUERA Tech Solutions & Digital Marketing"
               className="img opacity-80"
             />
@@ -65,13 +79,13 @@ export default function AgencyCTAAndFooter({ onEnquire, onScrollTo }: AgencyCTAA
               <div className="cta_top">
                 <div className="cta_text">
                   <div className="text-color-on-primary text-sm sm:text-base font-medium">
-                    FUERA GROUP. BANGALORE HQ
+                    <TextDecode text="FUERA GROUP. BANGALORE HQ" durationMs={480} />
                   </div>
                 </div>
-                <div className="avatars-wrap">
+                <div className="avatars-wrap" data-avatar-fan="">
                   {ctaAvatars.map((member, idx) => (
-                    <div key={member.name} className={`avatar-item is-${idx + 1}`}>
-                      <img loading="lazy" src={member.image} alt={member.name} className="img object-top" />
+                    <div key={member.name} title={`${member.name} — ${member.role}`} className={`avatar-item is-${idx + 1}`}>
+                      <img loading="lazy" decoding="async" src={member.image} alt={member.name} className="img object-top" />
                     </div>
                   ))}
                 </div>
@@ -154,40 +168,55 @@ export default function AgencyCTAAndFooter({ onEnquire, onScrollTo }: AgencyCTAA
                     </div>
                     <div className="form-block w-full">
                       {submitted ? (
-                        <div className="inline-flex items-center gap-2 rounded-full bg-[#e6002a] text-white px-5 py-3 text-sm font-medium">
-                          <Check size={16} /> Thank you! Our Bangalore team will reach out shortly.
+                        <div role="status" aria-live="polite" className="inline-flex items-center gap-2 rounded-full bg-[#e6002a] text-white px-5 py-3 text-sm font-medium">
+                          <CheckmarkDraw size={18} /> Thank you! Our Bangalore team will reach out shortly.
                         </div>
                       ) : (
-                        <form onSubmit={handleQuickEmail} className="footer-form">
-                          <input
-                            className="text-field"
-                            maxLength={256}
-                            placeholder="Enter your work email"
-                            type="email"
-                            required
-                            value={callbackEmail}
-                            onChange={(e) => setCallbackEmail(e.target.value)}
-                          />
-                          <button
-                            type="submit"
-                            disabled={submitting}
-                            className="button-arrow shrink-0"
-                            aria-label="Submit email"
-                          >
-                            <div className="button-arrow_wrap">
-                              <div className="button-arrow_text hide-mobile-portrait">
-                                <div className="text_button">
-                                  {submitting ? "Sending" : "Submit"}
+                        <form onSubmit={handleQuickEmail} className="space-y-2 w-full">
+                          <div className="footer-form">
+                            <label htmlFor="footer-callback-email" className="sr-only">
+                              Work email address
+                            </label>
+                            <input
+                              id="footer-callback-email"
+                              className="text-field"
+                              maxLength={256}
+                              placeholder="Enter your work email"
+                              type="email"
+                              autoComplete="email"
+                              required
+                              value={callbackEmail}
+                              onChange={(e) => {
+                                setCallbackEmail(e.target.value);
+                                if (callbackError) setCallbackError(null);
+                              }}
+                            />
+                            <button
+                              type="submit"
+                              disabled={submitting}
+                              className="button-arrow shrink-0"
+                              aria-label="Submit callback email"
+                            >
+                              <div className="button-arrow_wrap">
+                                <div className="button-arrow_text hide-mobile-portrait">
+                                  <div className="text_button">
+                                    {submitting ? "Sending" : "Submit"}
+                                  </div>
                                 </div>
+                                <div className="button_container-arrow">
+                                  <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 20 20" fill="none" className="icon-1x1-main">
+                                    <path d="M13.0457 8.13128L5.8733 15.3037L4.69479 14.1252L11.8672 6.95277L5.54568 6.95277L5.54568 5.28636H14.7121V14.4528L13.0457 14.4528V8.13128Z" fill="currentColor" />
+                                  </svg>
+                                </div>
+                                <div className="button-arrow_bg" />
                               </div>
-                              <div className="button_container-arrow">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 20 20" fill="none" className="icon-1x1-main">
-                                  <path d="M13.0457 8.13128L5.8733 15.3037L4.69479 14.1252L11.8672 6.95277L5.54568 6.95277L5.54568 5.28636H14.7121V14.4528L13.0457 14.4528V8.13128Z" fill="currentColor" />
-                                </svg>
-                              </div>
-                              <div className="button-arrow_bg" />
-                            </div>
-                          </button>
+                            </button>
+                          </div>
+                          {callbackError && (
+                            <p role="alert" className="text-xs text-[#ff6b85] pl-4">
+                              {callbackError}
+                            </p>
+                          )}
                         </form>
                       )}
                     </div>
@@ -197,7 +226,7 @@ export default function AgencyCTAAndFooter({ onEnquire, onScrollTo }: AgencyCTAA
                 <div className="footer_right">
                   <div className="footer_links">
                     <span
-                      className="text-[11px] uppercase tracking-[0.14em] text-white/40 mb-1"
+                      className="text-[11px] uppercase tracking-[0.14em] text-white/75 mb-1"
                       style={{ fontFamily: "'Geist Mono', monospace" }}
                     >
                       Navigate
@@ -218,7 +247,7 @@ export default function AgencyCTAAndFooter({ onEnquire, onScrollTo }: AgencyCTAA
 
                   <div className="footer_links">
                     <span
-                      className="text-[11px] uppercase tracking-[0.14em] text-white/40 mb-1"
+                      className="text-[11px] uppercase tracking-[0.14em] text-white/75 mb-1"
                       style={{ fontFamily: "'Geist Mono', monospace" }}
                     >
                       Work &amp; Scopes
@@ -226,20 +255,20 @@ export default function AgencyCTAAndFooter({ onEnquire, onScrollTo }: AgencyCTAA
                     <button type="button" onClick={() => onScrollTo("expertise")} className="footer_link text-left bg-transparent border-0">
                       Expertise
                     </button>
-                    <button type="button" onClick={() => onScrollTo("packages")} className="footer_link text-left bg-transparent border-0">
-                      Packages
-                    </button>
                     <button type="button" onClick={() => navigate("/case-studies")} className="footer_link text-left bg-transparent border-0">
                       Case Studies
                     </button>
                     <button type="button" onClick={() => navigate("/clients")} className="footer_link text-left bg-transparent border-0">
-                      Collaborations
+                      Successful Clients
+                    </button>
+                    <button type="button" onClick={() => onEnquire("Both Departments (Full Spectrum Integration)")} className="footer_link text-left bg-transparent border-0">
+                      Request Proposal
                     </button>
                   </div>
 
                   <div className="footer_links">
                     <span
-                      className="text-[11px] uppercase tracking-[0.14em] text-white/40 mb-1"
+                      className="text-[11px] uppercase tracking-[0.14em] text-white/75 mb-1"
                       style={{ fontFamily: "'Geist Mono', monospace" }}
                     >
                       Bangalore HQ
@@ -281,7 +310,7 @@ export default function AgencyCTAAndFooter({ onEnquire, onScrollTo }: AgencyCTAA
                   >
                     Terms of Service
                   </button>
-                  <span className="inline-flex items-center gap-1.5 text-sm text-white/50">
+                  <span className="inline-flex items-center gap-1.5 text-sm text-white/75">
                     <MapPin size={13} className="text-[#e6002a]" /> {FUERA_CONTACT.hqShort}
                   </span>
                 </div>

@@ -1,177 +1,35 @@
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
-import { ArrowUpRight, Flame, Rocket, Star } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { TextDecode } from "../ui/FueraMotionPrimitives";
 import {
   ALL_CASE_STUDIES,
-  ENGAGEMENT_TRACKS,
   FUERA_BRAND_ASSETS,
+  SUCCESSFUL_CLIENTS,
   TESTIMONIALS,
-  VERIFIED_COLLABORATIONS,
 } from "../../data/fueraAgencyV2Data";
 
-interface AgencyTracksAndWorkProps {
-  onEnquire: (scope?: string) => void;
-}
-
-function TrackIcon({ type }: { type: string }) {
-  if (type === "star") return <Star size={20} fill="#ffffff" stroke="#ffffff" />;
-  if (type === "flame") return <Flame size={20} fill="#ffffff" stroke="#ffffff" />;
-  return <Rocket size={20} fill="#ffffff" stroke="#ffffff" />;
-}
-
-export default function AgencyTracksAndWork({ onEnquire }: AgencyTracksAndWorkProps) {
+export default function AgencyTracksAndWork() {
   const navigate = useNavigate();
+  const workSectionRef = useRef<HTMLElement | null>(null);
+  const [activeWorkSlide, setActiveWorkSlide] = useState(0);
+
+  useEffect(() => {
+    const section = workSectionRef.current;
+    if (!section) return;
+    const onWorkSlide = (e: Event) => {
+      const idx = (e as CustomEvent<{ index: number }>).detail?.index;
+      if (typeof idx === "number") {
+        setActiveWorkSlide(idx);
+      }
+    };
+    section.addEventListener("fuera:work-slide", onWorkSlide);
+    return () => section.removeEventListener("fuera:work-slide", onWorkSlide);
+  }, []);
 
   return (
     <>
-      {/* Section 06 — Official FUERA Packages & Enterprise Scopes */}
-      <section id="packages" className="section_pricing">
-        <div className="padding-section-medium" />
-        <div className="padding-global">
-          <div className="container-large">
-            <div className="vertical-center">
-              <div data-reveal="" className="tag">
-                <div className="dot-square" />
-                <div>FUERA Packages &amp; Scopes</div>
-              </div>
-              <div className="spacer-medium" />
-              <div data-reveal="" className="max-width-medium is-41rem">
-                <h2 className="text-align-center">
-                  Transparent packages built for startups, brands &amp; enterprises
-                </h2>
-              </div>
-              <div className="spacer-medium" />
-              <div data-reveal="" className="max-width-medium">
-                <div className="text-base text-align-center text-color-secondary">
-                  Start with our Website &amp; Business Growth packages or commission custom AI, ERP, CRM, and enterprise software engineering.
-                </div>
-              </div>
-              <div className="spacer-medium" />
-              <button
-                type="button"
-                data-reveal=""
-                onClick={() => onEnquire("Both Departments (Full Spectrum Integration)")}
-                className="button-arrow is-black"
-              >
-                <div className="button-arrow_wrap">
-                  <div className="button-arrow_text">
-                    <div className="text_button">Request Custom Quote</div>
-                  </div>
-                  <div className="button_container-arrow is-black">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 20 20" fill="none" className="icon-1x1-main">
-                      <path d="M13.0457 8.13128L5.8733 15.3037L4.69479 14.1252L11.8672 6.95277L5.54568 6.95277L5.54568 5.28636H14.7121V14.4528L13.0457 14.4528V8.13128Z" fill="currentColor" />
-                    </svg>
-                  </div>
-                  <div className="button-arrow_bg is-black" />
-                </div>
-              </button>
-            </div>
-
-            <div className="spacer-section-medium" />
-
-            <div className="pricing_cards swiper">
-              <div className="pricing-cards-wrapper swiper-wrapper">
-                {ENGAGEMENT_TRACKS.map((track) => (
-                  <div
-                    key={track.id}
-                    className={`pricing_card ${track.isHighlighted ? "is-top" : ""} swiper-slide`}
-                  >
-                    <div className="space-y-6">
-                      <div className="horizontal-left-center is-small">
-                        <div className={`container-icon ${track.isHighlighted ? "bg-green" : "bg-black"}`}>
-                          <TrackIcon type={track.badgeIcon} />
-                        </div>
-                        <div
-                          className={`geistmono text-style-nowrap font-semibold text-sm ${
-                            track.isHighlighted ? "text-white" : "text-[#131313]"
-                          }`}
-                        >
-                          {track.name}
-                        </div>
-                      </div>
-
-                      <div
-                        className={`text-base leading-relaxed ${
-                          track.isHighlighted ? "text-white/75" : "text-color-secondary"
-                        }`}
-                      >
-                        {track.summary}
-                      </div>
-
-                      <div className="horizontal-left-center is-small">
-                        <div
-                          className={`text-4xl font-semibold ${
-                            track.isHighlighted ? "text-white" : "text-[#131313]"
-                          }`}
-                        >
-                          {track.headlineMetric}
-                        </div>
-                        <div
-                          className={`text-base ${
-                            track.isHighlighted ? "text-white/60" : "text-color-secondary"
-                          }`}
-                        >
-                          {track.unit}
-                        </div>
-                      </div>
-
-                      <div className="gap-xsmall space-y-3.5">
-                        {track.items.map((item) => (
-                          <div key={item} className="horizontal-left-center is-small">
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              width="100%"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              className={`icon-1x1-medium shrink-0 ${
-                                track.isHighlighted ? "text-[#e6002a]" : "text-[#e6002a]"
-                              }`}
-                            >
-                              <use href="#chk" />
-                            </svg>
-                            <div
-                              className={`text-sm ${
-                                track.isHighlighted ? "text-white/85" : "text-[#363636]"
-                              }`}
-                            >
-                              {item}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => onEnquire(track.scope)}
-                      className="button is-dark-lime w-full mt-4"
-                    >
-                      <div className="text-button-wrap">
-                        <div>{track.ctaLabel}</div>
-                      </div>
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="arrows_wrap is-pricing">
-              <button type="button" aria-label="Previous track" className="arrow_container slide_prev border-0">
-                <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24" fill="none" className="icon-1x1-medium">
-                  <path d="M7.828 13.0007L20 13.0007L20 11.0007L7.828 11.0007L13.192 5.63666L11.778 4.22266L4 12.0007L11.778 19.7787L13.192 18.3647L7.828 13.0007Z" fill="currentColor" />
-                </svg>
-              </button>
-              <button type="button" aria-label="Next track" className="arrow_container slide_next border-0">
-                <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24" fill="none" className="icon-1x1-medium">
-                  <path d="M16.172 13.0007L4 13.0007L4 11.0007L16.172 11.0007L10.808 5.63666L12.222 4.22266L20 12.0007L12.222 19.7787L10.808 18.3647L16.172 13.0007Z" fill="currentColor" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-        <div className="padding-section-medium" />
-      </section>
-
-      {/* Section 07 — FUERA Partner Testimonials Carousel (FUERA Brand Surfaces, Zero Stock Faces) */}
+      {/* Section 06 — FUERA Partner Testimonials Carousel (FUERA Brand Surfaces, Zero Stock Faces) */}
       <section id="testimonials" className="section_testimonials">
         <div className="padding-section-medium" />
         <div className="padding-global">
@@ -179,7 +37,7 @@ export default function AgencyTracksAndWork({ onEnquire }: AgencyTracksAndWorkPr
             <div>
               <div data-reveal="right" className="tag">
                 <div className="dot-square" />
-                <div>Client Feedback</div>
+                <TextDecode text="Client Feedback" durationMs={400} />
               </div>
               <div className="spacer-medium" />
               <h2 data-reveal="right">What partner brands say about FUERA</h2>
@@ -268,8 +126,8 @@ export default function AgencyTracksAndWork({ onEnquire }: AgencyTracksAndWorkPr
         <div className="padding-section-medium" />
       </section>
 
-      {/* Section 08 — Verified FUERA Case Studies & Collaborations */}
-      <section id="work" className="section_blog">
+      {/* Section 08 — Verified FUERA Case Studies & Collaborations (Drag Left Track) */}
+      <section ref={workSectionRef} id="work" className="section_blog">
         <div className="padding-section-large" />
         <div className="padding-global">
           <div className="container-large">
@@ -277,7 +135,7 @@ export default function AgencyTracksAndWork({ onEnquire }: AgencyTracksAndWorkPr
               <div>
                 <div data-reveal="right" className="tag">
                   <div className="dot-square" />
-                  <div>FUERA Collaborations &amp; Case Studies</div>
+                  <TextDecode text="FUERA Collaborations & Case Studies" durationMs={480} />
                 </div>
                 <div className="spacer-medium" />
                 <h2 data-reveal="right">Real client results &amp; collaborations</h2>
@@ -287,7 +145,18 @@ export default function AgencyTracksAndWork({ onEnquire }: AgencyTracksAndWorkPr
                 </div>
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
+                <span
+                  data-drag-left-cue=""
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#f2f2f2] border border-black/[0.08] px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.1em] text-[#131313]"
+                  style={{ fontFamily: "'Geist Mono', monospace" }}
+                >
+                  <TextDecode
+                    text={`← Drag Left • ${String(activeWorkSlide + 1).padStart(2, "0")} / ${String(ALL_CASE_STUDIES.length).padStart(2, "0")}`}
+                    triggerKey={activeWorkSlide}
+                    durationMs={340}
+                  />
+                </span>
                 <div className="arrows_wrap">
                   <button type="button" aria-label="Previous case study" className="arrow_container slide_prev border-0">
                     <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24" fill="none" className="icon-1x1-medium">
@@ -315,7 +184,7 @@ export default function AgencyTracksAndWork({ onEnquire }: AgencyTracksAndWorkPr
             <div className="spacer-section-medium" />
 
             <div className="blog_swiper">
-              <div className="swiper">
+              <div className="swiper cursor-grab active:cursor-grabbing">
                 <div role="list" className="blog_track swiper-wrapper">
                   {ALL_CASE_STUDIES.map((cs, idx) => (
                     <div
@@ -324,7 +193,10 @@ export default function AgencyTracksAndWork({ onEnquire }: AgencyTracksAndWorkPr
                       tabIndex={0}
                       onClick={() => navigate("/case-studies")}
                       onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") navigate("/case-studies");
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          navigate("/case-studies");
+                        }
                       }}
                       className="blog_card swiper-slide bg-[#131313] border border-black/10"
                     >
@@ -334,7 +206,8 @@ export default function AgencyTracksAndWork({ onEnquire }: AgencyTracksAndWorkPr
                             ? FUERA_BRAND_ASSETS.cardLaptop
                             : FUERA_BRAND_ASSETS.cardMegaphone
                         }
-                        loading="eager"
+                        loading="lazy"
+                        decoding="async"
                         alt={`${cs.client} — ${cs.dept}`}
                         className="img opacity-35"
                       />
@@ -387,42 +260,127 @@ export default function AgencyTracksAndWork({ onEnquire }: AgencyTracksAndWorkPr
                 </div>
               </div>
             </div>
-
-            {/* Verified Collaborations Roster from Official FUERA Client Portfolio */}
-            <div className="mt-8 rounded-[1.5rem] bg-[#f2f2f2] p-5 sm:p-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                <div className="tag">
-                  <div className="dot-square" />
-                  <div>Our Most Successful Collaborations</div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => navigate("/clients")}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.1em] text-[#131313] hover:opacity-75 bg-transparent border-0 p-0 cursor-pointer"
-                  style={{ fontFamily: "'Geist Mono', monospace" }}
-                >
-                  <span>Full Client Directory</span>
-                  <ArrowUpRight size={14} />
-                </button>
-              </div>
-
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
-                {VERIFIED_COLLABORATIONS.slice(0, 12).map((partner) => (
-                  <div
-                    key={partner.name}
-                    className="rounded-xl bg-white px-3 py-3 border border-black/[0.04] flex flex-col justify-between"
-                  >
-                    <div className="text-xs font-semibold text-[#131313] leading-snug">
-                      {partner.name}
-                    </div>
-                    <div className="text-[10px] text-[#585858] mt-1">{partner.sector}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
         <div className="padding-section-large" />
+      </section>
+
+      {/* Section 09 — Our Successful Clients (Opens Full 13-Client Directory) */}
+      <section id="clients" className="bg-[#f2f2f2] border-t border-black/[0.06]">
+        <div className="padding-section-medium" />
+        <div className="padding-global">
+          <div className="container-large">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+              <div>
+                <div data-reveal="right" className="tag mb-3">
+                  <div className="dot-square" />
+                  <TextDecode text="Our Successful Clients" durationMs={400} />
+                </div>
+                <h2 data-reveal="right" className="text-[#131313]">
+                  Our Successful Clients
+                </h2>
+                <p data-reveal="right" className="text-color-secondary max-w-2xl mt-3">
+                  Trusted by 10+ businesses and creators partnering with FUERA across hospitality, 3D printing, fintech, events, fashion, real estate, healthcare, e-commerce, and education.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => navigate("/clients")}
+                className="button is-dark-lime shrink-0 self-start lg:self-auto"
+              >
+                <div className="text-button-wrap inline-flex items-center gap-2">
+                  <span>View All Clients ({SUCCESSFUL_CLIENTS.length})</span>
+                  <ArrowUpRight size={15} />
+                </div>
+              </button>
+            </div>
+
+            {/* Signature Featured Client Cards — Clicking Any Card Opens the Full Directory */}
+            <div data-collab-grid="" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {SUCCESSFUL_CLIENTS.slice(0, 6).map((client, idx) => (
+                <button
+                  key={client.slug}
+                  type="button"
+                  data-collab-tile=""
+                  onClick={() => navigate(`/clients?client=${client.slug}`)}
+                  className="text-left rounded-2xl bg-white p-5 sm:p-6 border border-black/[0.06] flex flex-col justify-between gap-5 transition-[border-color,box-shadow,transform] duration-300 hover:border-[#e6002a]/40 hover:shadow-md hover:-translate-y-0.5 cursor-pointer"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                      <span
+                        className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#585858]"
+                        style={{ fontFamily: "'Geist Mono', monospace" }}
+                      >
+                        CLIENT {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <span className="rounded-full bg-[#f2f2f2] px-3 py-1 text-[11px] font-medium text-[#131313]">
+                        {client.sector}
+                      </span>
+                    </div>
+
+                    <h3 className="text-xl font-semibold text-[#131313] tracking-tight mb-1.5">
+                      {client.name}
+                    </h3>
+                    <p className="text-sm text-[#585858] leading-relaxed">
+                      {client.engagement}
+                    </p>
+                  </div>
+
+                  <div className="pt-4 border-t border-black/[0.06] flex items-center justify-between gap-3 w-full">
+                    <span
+                      className="text-[11px] uppercase tracking-[0.1em] text-[#e6002a] font-medium"
+                      style={{ fontFamily: "'Geist Mono', monospace" }}
+                    >
+                      {client.badge}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-[#131313]">
+                      Open Client <ArrowUpRight size={14} className="text-[#e6002a]" />
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+
+            {/* Portfolio Client Preview Strip & Open-All Action */}
+            <div className="mt-6 rounded-2xl bg-[#131313] text-white p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+              <div className="space-y-3">
+                <div className="flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-[#e6002a]" aria-hidden="true" />
+                  <span
+                    className="text-[11px] uppercase tracking-[0.14em] text-white/75"
+                    style={{ fontFamily: "'Geist Mono', monospace" }}
+                  >
+                    +7 Delivered Case Study Clients • {SUCCESSFUL_CLIENTS.length} Total Verified Clients
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {SUCCESSFUL_CLIENTS.slice(6).map((client) => (
+                    <button
+                      key={client.slug}
+                      type="button"
+                      onClick={() => navigate(`/clients?client=${client.slug}`)}
+                      className="rounded-full bg-white/10 hover:bg-[#e6002a] border border-white/15 px-3.5 py-1.5 text-xs font-medium text-white transition-colors cursor-pointer"
+                    >
+                      {client.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => navigate("/clients")}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#e6002a] hover:bg-[#c40024] text-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.1em] transition-colors shrink-0 border-0 cursor-pointer"
+                style={{ fontFamily: "'Geist Mono', monospace" }}
+              >
+                <span>Open All {SUCCESSFUL_CLIENTS.length} Clients</span>
+                <ArrowUpRight size={15} />
+              </button>
+            </div>
+          </div>
+        </div>
+        <div className="padding-section-medium" />
       </section>
     </>
   );

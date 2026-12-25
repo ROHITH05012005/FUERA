@@ -5,23 +5,8 @@ import {
   ShieldCheck,
   Cloud,
   Cpu,
-  Code2,
+  Smartphone,
   Database,
-  Share2,
-  GraduationCap,
-  Globe,
-  Search,
-  MapPin,
-  Video,
-  Megaphone,
-  Users,
-  Palette,
-  Mail,
-  ShoppingBag,
-  Compass,
-  Calendar,
-  Target,
-  Award,
   Layers,
 } from "lucide-react";
 
@@ -29,252 +14,255 @@ export type CardTheme = "white" | "dark" | "crimson" | "subtle" | "silver";
 
 export interface HeroWorkBox {
   id: string;
-  dept: "01 TECH" | "02 MKTG" | "FUERA";
+  dept: "01 TECH" | "FUERA";
   title: string;
   subtitle: string;
   theme: CardTheme;
-  visual: "bars" | "pills" | "stat" | "centerIcon" | "rows" | "bubbles" | "statement" | "stars";
+  visual: "bars" | "pills" | "stat" | "centerIcon" | "rows" | "bubbles" | "statement";
   tags?: string[];
   statVal?: string;
   iconKey: string;
 }
 
 export const HERO_WORK_BOXES: HeroWorkBox[] = [
-  // ── 01 TECH SOLUTIONS (Divisions 01–09) ──
+  // ── Ring 1 (Slots 0–7): 7 Core User-Specified Tech Solutions Tracks ──
   {
-    id: "ai-automation",
-    dept: "01 TECH",
-    title: "AI & Chatbots",
-    subtitle: "WhatsApp & Web AI",
-    theme: "crimson",
-    visual: "centerIcon",
-    iconKey: "bot",
-  },
-  {
-    id: "erp-crm",
+    id: "r1-erp-crm",
     dept: "01 TECH",
     title: "ERP & CRM",
     subtitle: "Custom Systems",
     theme: "white",
     visual: "rows",
-    tags: ["CRM Leads", "Inventory"],
+    tags: ["ERP Systems", "CRM Leads"],
     iconKey: "database",
   },
   {
-    id: "software-apps",
+    id: "r1-ai-automation",
     dept: "01 TECH",
-    title: "Software & Apps",
-    subtitle: "Web & Android",
-    theme: "dark",
-    visual: "statement",
-    tags: ["Custom", "Web & Android", "Apps"],
-    iconKey: "code",
+    title: "AI & Automation",
+    subtitle: "Bots & Workflows",
+    theme: "crimson",
+    visual: "centerIcon",
+    iconKey: "bot",
   },
   {
-    id: "cloud-it",
+    id: "r1-software-mobile",
     dept: "01 TECH",
-    title: "Cloud & Hosting",
-    subtitle: "Migration & Infra",
+    title: "Software Dev",
+    subtitle: "Android & iOS App",
+    theme: "dark",
+    visual: "statement",
+    tags: ["Software Dev", "Android &", "iOS Apps"],
+    iconKey: "mobile",
+  },
+  {
+    id: "r1-cloud-it",
+    dept: "01 TECH",
+    title: "Cloud & IT",
+    subtitle: "IT Solutions",
     theme: "subtle",
     visual: "pills",
-    tags: ["Deploy", "Backup", "99.9%"],
+    tags: ["Cloud", "Hosting", "Migration"],
     iconKey: "cloud",
   },
   {
-    id: "cybersecurity",
+    id: "r1-cybersecurity",
     dept: "01 TECH",
     title: "Cybersecurity",
-    subtitle: "Audits & AMC",
+    subtitle: "& IT Support",
     theme: "white",
     visual: "bubbles",
-    tags: ["Security Audit", "Email Shield"],
+    tags: ["Security Audit", "IT Support"],
     iconKey: "shield",
   },
   {
-    id: "bi-analytics",
+    id: "r1-bi-analytics",
     dept: "01 TECH",
-    title: "Power BI",
-    subtitle: "Sales & BI Data",
+    title: "BI & Analytics",
+    subtitle: "Business Intelligence",
+    theme: "dark",
+    visual: "bars",
+    iconKey: "chart",
+  },
+  {
+    id: "r1-engineering",
+    dept: "01 TECH",
+    title: "Engineering",
+    subtitle: "Industrial Solutions",
+    theme: "silver",
+    visual: "rows",
+    tags: ["Industrial IoT", "Sensors"],
+    iconKey: "cpu",
+  },
+  {
+    id: "r1-apps-highlight",
+    dept: "01 TECH",
+    title: "Software Dev",
+    subtitle: "Android & iOS App",
+    theme: "white",
+    visual: "stat",
+    statVal: "iOS+App",
+    iconKey: "mobile",
+  },
+
+  // ── Ring 2 (Slots 8–15): All 7 Tracks in Alternate Layouts & Colors ──
+  {
+    id: "r2-ai-automation",
+    dept: "01 TECH",
+    title: "AI & Automation",
+    subtitle: "Intelligent Systems",
+    theme: "dark",
+    visual: "bubbles",
+    tags: ["WhatsApp AI", "Auto Workflows"],
+    iconKey: "bot",
+  },
+  {
+    id: "r2-erp-crm",
+    dept: "01 TECH",
+    title: "ERP & CRM",
+    subtitle: "Business Suite",
+    theme: "subtle",
+    visual: "pills",
+    tags: ["ERP", "Billing", "Inventory"],
+    iconKey: "database",
+  },
+  {
+    id: "r2-cybersecurity",
+    dept: "01 TECH",
+    title: "Cybersecurity",
+    subtitle: "& IT Support",
+    theme: "crimson",
+    visual: "centerIcon",
+    iconKey: "shield",
+  },
+  {
+    id: "r2-bi-analytics",
+    dept: "01 TECH",
+    title: "BI & Analytics",
+    subtitle: "Power BI Dashboards",
     theme: "white",
     visual: "bars",
     iconKey: "chart",
   },
   {
-    id: "industrial-iot",
+    id: "r2-software-mobile",
     dept: "01 TECH",
-    title: "Industrial IoT",
-    subtitle: "Smart Sensors",
+    title: "Software Dev",
+    subtitle: "Custom & Mobile",
+    theme: "silver",
+    visual: "rows",
+    tags: ["Android App", "iOS App"],
+    iconKey: "mobile",
+  },
+  {
+    id: "r2-engineering",
+    dept: "01 TECH",
+    title: "Engineering",
+    subtitle: "& Industrial Solutions",
     theme: "dark",
-    visual: "stat",
-    statVal: "IoT",
+    visual: "centerIcon",
     iconKey: "cpu",
   },
   {
-    id: "pinterest-platform",
+    id: "r2-cloud-it",
     dept: "01 TECH",
-    title: "Platform API",
-    subtitle: "Pinterest & Sync",
-    theme: "silver",
-    visual: "centerIcon",
-    iconKey: "share",
+    title: "Cloud & IT",
+    subtitle: "Cloud & IT Solutions",
+    theme: "white",
+    visual: "stat",
+    statVal: "99.9%",
+    iconKey: "cloud",
   },
   {
-    id: "tech-training",
+    id: "r2-bi-pills",
     dept: "01 TECH",
-    title: "Tech Training",
-    subtitle: "Internships & AI",
+    title: "BI & Analytics",
+    subtitle: "Business Intelligence",
     theme: "subtle",
     visual: "pills",
-    tags: ["Software", "AI Dev", "Web"],
-    iconKey: "grad",
+    tags: ["Power BI", "Sales", "Data"],
+    iconKey: "chart",
   },
 
-  // ── 02 DIGITAL MARKETING (Divisions 01–14) ──
+  // ── Ring 3 (Slots 16–23): All 7 Tracks Completed Balanced ──
   {
-    id: "web-ecommerce",
-    dept: "02 MKTG",
-    title: "Web & Shopify",
-    subtitle: "Stores & Landings",
-    theme: "white",
-    visual: "stat",
-    statVal: "₹17,999+",
-    iconKey: "globe",
-  },
-  {
-    id: "seo-search",
-    dept: "02 MKTG",
-    title: "Google SEO",
-    subtitle: "Local & Technical",
-    theme: "dark",
-    visual: "bars",
-    iconKey: "search",
-  },
-  {
-    id: "gbp-maps",
-    dept: "02 MKTG",
-    title: "Google Maps",
-    subtitle: "Business Profile",
-    theme: "crimson",
-    visual: "centerIcon",
-    iconKey: "pin",
-  },
-  {
-    id: "social-media",
-    dept: "02 MKTG",
-    title: "Social Media",
-    subtitle: "IG, YT & LinkedIn",
-    theme: "subtle",
-    visual: "pills",
-    tags: ["Reels", "Posts", "Growth"],
-    iconKey: "share",
-  },
-  {
-    id: "video-reels",
-    dept: "02 MKTG",
-    title: "Reels & Video",
-    subtitle: "Ad Shoots & Edits",
+    id: "r3-cybersecurity",
+    dept: "01 TECH",
+    title: "Cybersecurity",
+    subtitle: "& IT Support",
     theme: "dark",
     visual: "statement",
-    tags: ["Reels", "Product", "Video Studio"],
-    iconKey: "video",
+    tags: ["Cybersecurity", "Audits &", "IT Support"],
+    iconKey: "shield",
   },
   {
-    id: "paid-ads",
-    dept: "02 MKTG",
-    title: "Meta & Google Ads",
-    subtitle: "Lead Campaigns",
-    theme: "white",
-    visual: "stat",
-    statVal: "ROAS",
-    iconKey: "megaphone",
-  },
-  {
-    id: "influencers",
-    dept: "02 MKTG",
-    title: "Influencers",
-    subtitle: "Creator Collabs",
+    id: "r3-engineering",
+    dept: "01 TECH",
+    title: "Engineering",
+    subtitle: "Industrial Solutions",
     theme: "white",
     visual: "bubbles",
-    tags: ["Creators", "Brand Promos"],
-    iconKey: "users",
+    tags: ["IoT Automation", "Smart Energy"],
+    iconKey: "cpu",
   },
   {
-    id: "branding-id",
-    dept: "02 MKTG",
-    title: "Branding Design",
-    subtitle: "Logo & Catalogues",
-    theme: "silver",
+    id: "r3-software-mobile",
+    dept: "01 TECH",
+    title: "Android & iOS",
+    subtitle: "Software Development",
+    theme: "crimson",
+    visual: "centerIcon",
+    iconKey: "mobile",
+  },
+  {
+    id: "r3-cloud-it",
+    dept: "01 TECH",
+    title: "Cloud & IT",
+    subtitle: "IT Solutions",
+    theme: "dark",
     visual: "rows",
-    tags: ["Logo Kit", "Packaging"],
-    iconKey: "palette",
+    tags: ["Cloud Deploy", "Backup"],
+    iconKey: "cloud",
   },
   {
-    id: "whatsapp-email",
-    dept: "02 MKTG",
-    title: "WhatsApp & Email",
-    subtitle: "Automated Flows",
+    id: "r3-erp-crm",
+    dept: "01 TECH",
+    title: "ERP & CRM",
+    subtitle: "Sales & Inventory",
     theme: "crimson",
     visual: "bubbles",
-    tags: ["WhatsApp", "Newsletters"],
-    iconKey: "mail",
+    tags: ["Custom ERP", "Lead CRM"],
+    iconKey: "database",
   },
   {
-    id: "ecommerce-mktg",
-    dept: "02 MKTG",
-    title: "E-Com Growth",
-    subtitle: "Shopping Ads & CRO",
-    theme: "white",
-    visual: "rows",
-    tags: ["Product SEO", "Shop Ads"],
-    iconKey: "bag",
-  },
-  {
-    id: "field-marketing",
-    dept: "02 MKTG",
-    title: "Field Marketing",
-    subtitle: "Stalls & Ground Ops",
-    theme: "dark",
-    visual: "centerIcon",
-    iconKey: "compass",
-  },
-  {
-    id: "events-expos",
-    dept: "02 MKTG",
-    title: "Events & Expos",
-    subtitle: "Launch Activations",
-    theme: "subtle",
-    visual: "pills",
-    tags: ["Stalls", "Expos", "Leads"],
-    iconKey: "calendar",
-  },
-  {
-    id: "lead-generation",
-    dept: "02 MKTG",
-    title: "Lead Funnels",
-    subtitle: "B2B & B2C Growth",
+    id: "r3-bi-analytics",
+    dept: "01 TECH",
+    title: "BI & Analytics",
+    subtitle: "Business Intelligence",
     theme: "white",
     visual: "stat",
-    statVal: "3×",
-    iconKey: "target",
+    statVal: "Power BI",
+    iconKey: "chart",
   },
   {
-    id: "online-reputation",
-    dept: "02 MKTG",
-    title: "Review ORM",
-    subtitle: "Brand Sentiment",
-    theme: "white",
-    visual: "stars",
-    iconKey: "award",
+    id: "r3-engineering-pills",
+    dept: "01 TECH",
+    title: "Engineering",
+    subtitle: "Industrial Tech",
+    theme: "subtle",
+    visual: "pills",
+    tags: ["IoT", "Sensors", "Industrial"],
+    iconKey: "cpu",
   },
   {
-    id: "fuera-unified",
-    dept: "FUERA",
-    title: "Full Spectrum",
-    subtitle: "Tech + Marketing",
+    id: "r3-ai-statement",
+    dept: "01 TECH",
+    title: "AI & Automation",
+    subtitle: "FUERA Tech Solutions",
     theme: "dark",
     visual: "statement",
-    tags: ["23", "FUERA", "Services"],
-    iconKey: "layers",
+    tags: ["AI Bots", "ERP &", "Cloud Ops"],
+    iconKey: "bot",
   },
 ];
 
@@ -282,26 +270,11 @@ function WorkIcon({ iconKey, size = 16 }: { iconKey: string; size?: number }): R
   switch (iconKey) {
     case "bot": return <Bot size={size} />;
     case "database": return <Database size={size} />;
-    case "code": return <Code2 size={size} />;
+    case "mobile": return <Smartphone size={size} />;
     case "cloud": return <Cloud size={size} />;
     case "shield": return <ShieldCheck size={size} />;
     case "chart": return <BarChart3 size={size} />;
     case "cpu": return <Cpu size={size} />;
-    case "share": return <Share2 size={size} />;
-    case "grad": return <GraduationCap size={size} />;
-    case "globe": return <Globe size={size} />;
-    case "search": return <Search size={size} />;
-    case "pin": return <MapPin size={size} />;
-    case "video": return <Video size={size} />;
-    case "megaphone": return <Megaphone size={size} />;
-    case "users": return <Users size={size} />;
-    case "palette": return <Palette size={size} />;
-    case "mail": return <Mail size={size} />;
-    case "bag": return <ShoppingBag size={size} />;
-    case "compass": return <Compass size={size} />;
-    case "calendar": return <Calendar size={size} />;
-    case "target": return <Target size={size} />;
-    case "award": return <Award size={size} />;
     default: return <Layers size={size} />;
   }
 }
@@ -371,7 +344,7 @@ export default function HeroWorkRingCard({
             <div className="text-[11px] font-semibold leading-tight tracking-tight">
               {card.title}
             </div>
-            <div className="text-[8.5px] opacity-75 leading-tight">{card.subtitle}</div>
+            <div className="text-[8.5px] opacity-85 leading-tight">{card.subtitle}</div>
           </div>
         ) : card.visual === "bars" ? (
           <>
@@ -380,10 +353,10 @@ export default function HeroWorkRingCard({
                 <div className="text-[11px] font-semibold leading-tight tracking-tight">
                   {card.title}
                 </div>
-                <div className="text-[8px] opacity-65">{card.subtitle}</div>
+                <div className="text-[8px] opacity-80">{card.subtitle}</div>
               </div>
               <span
-                className={`h-4 w-4 rounded-md flex items-center justify-center ${
+                className={`h-4 w-4 rounded-md flex items-center justify-center shrink-0 ${
                   card.theme === "dark" ? "bg-[#e6002a] text-white" : "bg-[#f2f2f2] text-[#131313]"
                 }`}
               >
@@ -408,7 +381,7 @@ export default function HeroWorkRingCard({
           </>
         ) : card.visual === "rows" ? (
           <>
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-1">
               <div className="text-[10.5px] font-semibold tracking-tight leading-none">
                 {card.title}
               </div>
@@ -419,14 +392,18 @@ export default function HeroWorkRingCard({
                 <div
                   key={t}
                   className={`rounded-md px-2 py-1 text-[8.5px] font-medium flex items-center justify-between ${
-                    card.theme === "silver" ? "bg-white text-[#131313]" : "bg-[#f2f2f2] text-[#131313]"
+                    card.theme === "silver"
+                      ? "bg-white text-[#131313]"
+                      : card.theme === "dark"
+                      ? "bg-white/10 text-white"
+                      : "bg-[#f2f2f2] text-[#131313]"
                   }`}
                 >
                   <span>{t}</span>
                   <span className="h-1.5 w-1.5 rounded-full bg-[#e6002a]" />
                 </div>
               ))}
-              <div className="text-[8px] opacity-60 pt-0.5">{card.subtitle}</div>
+              <div className="text-[8px] opacity-80 pt-0.5">{card.subtitle}</div>
             </div>
           </>
         ) : card.visual === "pills" ? (
@@ -442,8 +419,8 @@ export default function HeroWorkRingCard({
               ))}
             </div>
             <div>
-              <div className="text-[8px] uppercase tracking-[0.08em] text-[#585858]">
-                {card.dept}
+              <div className="text-[8px] uppercase tracking-[0.08em] text-[#525252]">
+                {card.subtitle}
               </div>
               <div className="text-[12px] font-bold tracking-tight leading-tight text-[#131313]">
                 {card.title}
@@ -453,7 +430,7 @@ export default function HeroWorkRingCard({
         ) : card.visual === "bubbles" ? (
           <div className="h-full flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-[8px] font-mono uppercase tracking-[0.08em] opacity-75">
+              <span className="text-[8px] font-mono uppercase tracking-[0.08em] opacity-85">
                 {card.dept}
               </span>
               <WorkIcon iconKey={card.iconKey} size={12} />
@@ -465,6 +442,10 @@ export default function HeroWorkRingCard({
                   className={`rounded-full px-2 py-1 text-[8px] font-medium flex items-center justify-between shadow-xs ${
                     card.theme === "crimson"
                       ? "bg-white text-[#131313]"
+                      : card.theme === "dark"
+                      ? idx === 0
+                        ? "bg-white/15 text-white"
+                        : "bg-white/10 text-white"
                       : idx === 0
                       ? "bg-[#131313] text-white"
                       : "bg-[#f2f2f2] text-[#131313]"
@@ -475,7 +456,9 @@ export default function HeroWorkRingCard({
                 </div>
               ))}
             </div>
-            <div className="text-[9.5px] font-semibold leading-tight">{card.title}</div>
+            <div className="text-[9.5px] font-semibold leading-tight">
+              {card.title}
+            </div>
           </div>
         ) : card.visual === "statement" ? (
           <div className="h-full flex flex-col justify-between">
@@ -486,27 +469,11 @@ export default function HeroWorkRingCard({
             <div className="text-[11px] font-medium leading-[1.25] tracking-tight">
               <span className="text-white">{(card.tags || [])[0]} </span>
               <span className="inline-block h-2 w-2 rounded-full bg-[#e6002a] align-middle mx-0.5" />{" "}
-              <span className="text-white/60">{(card.tags || [])[1]} </span>
+              <span className="text-white/80">{(card.tags || [])[1]} </span>
               <span className="text-white">{(card.tags || [])[2]}</span>
             </div>
-            <div className="text-[8.5px] text-white/65">{card.subtitle}</div>
+            <div className="text-[8.5px] text-white/80">{card.subtitle}</div>
           </div>
-        ) : card.visual === "stars" ? (
-          <>
-            <div className="flex items-center justify-between">
-              <span className="rounded-md bg-[#131313] text-white px-1.5 py-0.5 text-[7.5px] font-mono">
-                {card.dept}
-              </span>
-              <WorkIcon iconKey={card.iconKey} size={12} />
-            </div>
-            <div>
-              <div className="text-[#e6002a] text-[10px] tracking-wider leading-none mb-1">
-                ★★★★★
-              </div>
-              <div className="text-[11px] font-semibold leading-tight">{card.title}</div>
-              <div className="text-[8px] opacity-65 mt-0.5">{card.subtitle}</div>
-            </div>
-          </>
         ) : (
           /* stat visual */
           <>
@@ -516,14 +483,14 @@ export default function HeroWorkRingCard({
             </div>
             <div>
               <div className="flex items-center gap-1">
-                <span className="text-[15px] font-bold tracking-tight leading-none">
+                <span className="text-[13.5px] font-bold tracking-tight leading-none">
                   {card.statVal}
                 </span>
-                <span className="rounded bg-[#ffe6eb] text-[#e6002a] px-1 py-0.5 text-[7px] font-semibold">
-                  FUERA
+                <span className="rounded bg-[#ffe6eb] text-[#c40024] px-1 py-0.5 text-[7px] font-semibold">
+                  TECH
                 </span>
               </div>
-              <div className="text-[8px] opacity-70 mt-0.5">{card.subtitle}</div>
+              <div className="text-[8px] opacity-80 mt-0.5">{card.subtitle}</div>
             </div>
           </>
         )}

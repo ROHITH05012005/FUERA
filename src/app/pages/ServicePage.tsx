@@ -17,6 +17,8 @@ export default function ServicePage() {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   // Fallback / redirect if serviceId is invalid
   const service = serviceId ? SERVICES_DATA[serviceId] : null;
@@ -42,11 +44,10 @@ export default function ServicePage() {
     );
   }
 
-  const [submitting, setSubmitting] = useState(false);
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
+    setSubmitError(null);
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -72,11 +73,11 @@ export default function ServicePage() {
         setFormData({ name: "", email: "", phone: "", message: "" });
         setTimeout(() => setSubmitted(false), 5000);
       } else {
-        alert("Something went wrong. Please try again or reach out directly via email.");
+        setSubmitError("Something went wrong. Please try again or email contact@fuera.in.net directly.");
       }
     } catch (err) {
       console.error(err);
-      alert("Error sending message. Please check your connection and try again.");
+      setSubmitError("Connection error while sending message. Please retry or email contact@fuera.in.net.");
     } finally {
       setSubmitting(false);
     }
@@ -280,6 +281,12 @@ export default function ServicePage() {
                       placeholder={`Tell us what you're looking to achieve with ${service.title}...`}
                       className="w-full bg-[#14141c] border border-white/10 text-white rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#e81c2e] transition-colors resize-none placeholder:text-white/40" />
                   </div>
+
+                  {submitError && (
+                    <p role="alert" className="text-sm text-[#ff5c78] bg-[#e81c2e]/10 border border-[#e81c2e]/30 rounded-lg px-4 py-2.5">
+                      {submitError}
+                    </p>
+                  )}
 
                   <button type="submit"
                     disabled={submitting}

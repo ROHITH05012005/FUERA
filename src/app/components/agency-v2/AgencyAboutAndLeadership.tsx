@@ -1,4 +1,5 @@
 import { Layers, Sparkles } from "lucide-react";
+import { NumberOdometer, TextDecode } from "../ui/FueraMotionPrimitives";
 import {
   FUERA_BRAND_ASSETS,
   FUERA_CONTACT,
@@ -26,6 +27,7 @@ function LeadershipRowCard({ exec, highlighted }: { exec: ExecMember; highlighte
               src={exec.image}
               alt={exec.name}
               loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover object-top"
             />
             <span
@@ -71,27 +73,33 @@ export default function AgencyAboutAndLeadership() {
           <div className="vertical-center">
             <div data-reveal="" className="tag">
               <div className="dot-square" />
-              <div>About FUERA</div>
+              <TextDecode text="About FUERA" durationMs={380} />
             </div>
             <div className="spacer-large" />
             <div data-reveal="" className="max-width-medium is-41rem">
-              <div className="title-wrap">
-                <h2>Two</h2>
-                <h2>FUERA</h2>
-                <h2>branches</h2>
-                <h2>united</h2>
-                <h2>to</h2>
-                <span className="title-icon inline-flex items-center justify-center rounded-full bg-[#131313] text-white h-12 w-12 shrink-0">
+              <h2 className="title-wrap">
+                <span>FUERA</span>{" "}
+                <span>branches</span>{" "}
+                <span>into</span>{" "}
+                <span
+                  aria-hidden="true"
+                  className="title-icon inline-flex items-center justify-center rounded-full bg-[#131313] text-white h-12 w-12 shrink-0"
+                >
                   <Layers size={22} />
-                </span>
-                <h2>engineer</h2>
-                <h2 className="opacity-50">software</h2>
-                <span className="title-icon inline-flex items-center justify-center rounded-full bg-[#e6002a] text-white h-12 w-12 shrink-0">
+                </span>{" "}
+                <span>Engineering</span>{" "}
+                <span className="text-[#585858]">Software</span>{" "}
+                <span
+                  aria-hidden="true"
+                  className="title-icon inline-flex items-center justify-center rounded-full bg-[#e6002a] text-white h-12 w-12 shrink-0"
+                >
                   <Sparkles size={22} />
-                </span>
-                <h2 className="opacity-50">&amp; brand</h2>
-                <h2 className="opacity-50">growth</h2>
-              </div>
+                </span>{" "}
+                <span className="text-[#585858]">and</span>{" "}
+                <span className="text-[#585858]">Digital</span>{" "}
+                <span className="text-[#585858]">Brand</span>{" "}
+                <span className="text-[#585858]">Growth</span>
+              </h2>
             </div>
           </div>
 
@@ -100,10 +108,11 @@ export default function AgencyAboutAndLeadership() {
           {/* Exact 4-Card Bento Metrics Layout */}
           <div className="about_layout">
             {/* Card 1 — FUERA Eagle Artwork & HQ */}
-            <div className="card_about bg-[#0d0d12]">
+            <div data-about-card="" className="card_about bg-[#0d0d12]">
               <img
                 src={FUERA_BRAND_ASSETS.eagleArt}
                 loading="lazy"
+                decoding="async"
                 alt="FUERA Tech Solutions & Digital Marketing"
                 className="img opacity-85"
               />
@@ -131,15 +140,7 @@ export default function AgencyAboutAndLeadership() {
                 </div>
                 <div className="about_card-float">
                   <div className="text-wrap">
-                    <div
-                      fs-numbercount-duration="1100"
-                      fs-numbercount-element="number"
-                      fs-numbercount-start="0"
-                      fs-numbercount-end="23"
-                      className="text-5xl"
-                    >
-                      23
-                    </div>
+                    <NumberOdometer value={23} className="text-5xl font-semibold" />
                   </div>
                   <div className="spacer-small" />
                   <div className="text-weight-medium text-[#131313]">
@@ -150,30 +151,33 @@ export default function AgencyAboutAndLeadership() {
             </div>
 
             {/* Card 2 */}
-            <div className="card_about bg-subtle">
+            <div data-about-card="" className="card_about bg-subtle">
               <div>
                 <div className="text-weight-medium text-[#131313]">In-House Execution &amp; SLAs</div>
                 <div className="spacer-small" />
                 <div className="text-wrap">
-                  <div
-                    fs-numbercount-duration="1000"
-                    fs-numbercount-element="number"
-                    fs-numbercount-start="0"
-                    fs-numbercount-end="100"
-                    className="text-4xl"
-                  >
-                    100
-                  </div>
-                  <div className="text-4xl">%</div>
+                  <NumberOdometer value={100} suffix="%" className="text-4xl font-semibold" />
                 </div>
               </div>
               <div>
-                <div className="avatars-wrap">
-                  {TECH_LEADERSHIP.map((leader, idx) => (
-                    <div key={leader.name} className={`avatar-item is-${idx + 1}`}>
-                      <img loading="lazy" src={leader.image} alt={leader.name} className="img object-top" />
-                    </div>
-                  ))}
+                <div className="flex flex-wrap items-center gap-3">
+                  <div className="avatars-wrap" data-avatar-fan="">
+                    {TECH_LEADERSHIP.map((leader, idx) => (
+                      <div
+                        key={leader.name}
+                        title={`${leader.name} — ${leader.role}`}
+                        className={`avatar-item is-${idx + 1}`}
+                      >
+                        <img loading="lazy" src={leader.image} alt={leader.name} className="img object-top" />
+                      </div>
+                    ))}
+                  </div>
+                  <span
+                    className="avatar-fan-meta text-[10px] uppercase tracking-[0.12em] text-[#585858]"
+                    style={{ fontFamily: "'Geist Mono', monospace" }}
+                  >
+                    Executive Lead Team
+                  </span>
                 </div>
                 <div className="spacer-small" />
                 <div className="text-base text-weight-medium text-[#131313]">
@@ -186,45 +190,27 @@ export default function AgencyAboutAndLeadership() {
             </div>
 
             {/* Card 3 */}
-            <div className="card_about bg-green height-100">
+            <div data-about-card="" className="card_about bg-green height-100">
               <div className="vertical-space-between">
                 <div>
-                  <div className="text-weight-medium text-white/90">Verified Partner Brands</div>
+                  <div className="text-weight-medium text-white/95">Trusted Clients</div>
                   <div className="spacer-small" />
                   <div className="text-wrap text-white">
-                    <div
-                      fs-numbercount-duration="1300"
-                      fs-numbercount-element="number"
-                      fs-numbercount-start="0"
-                      fs-numbercount-end="50"
-                      className="text-4xl"
-                    >
-                      50
-                    </div>
-                    <div className="text-4xl">+</div>
+                    <NumberOdometer value={10} suffix="+" className="text-4xl font-semibold" durationMs={1150} />
                   </div>
                 </div>
                 <div className="text-base text-weight-medium text-white/95">
-                  Businesses scaling with FUERA across retail, healthcare, real estate &amp; technology.
+                  Brands scaling with FUERA across hospitality, 3D printing, fintech, events &amp; real estate.
                 </div>
               </div>
             </div>
 
             {/* Card 4 */}
-            <div className="card_about bg-black">
+            <div data-about-card="" className="card_about bg-black">
               <div className="card_4-content">
                 <div className="text-weight-medium text-color-on-primary">Cities Across India</div>
                 <div className="text-wrap text-color-on-primary">
-                  <div
-                    fs-numbercount-duration="1000"
-                    fs-numbercount-element="number"
-                    fs-numbercount-start="0"
-                    fs-numbercount-end="12"
-                    className="text-4xl"
-                  >
-                    12
-                  </div>
-                  <div className="text-4xl">+</div>
+                  <NumberOdometer value={3} className="text-4xl font-semibold" durationMs={850} />
                 </div>
               </div>
             </div>
@@ -236,7 +222,7 @@ export default function AgencyAboutAndLeadership() {
               <div>
                 <div className="tag mb-3">
                   <div className="dot-square" />
-                  <div>Executive &amp; Department Teams</div>
+                  <TextDecode text="Executive & Department Teams" durationMs={460} />
                 </div>
                 <h3 className="text-2xl sm:text-3xl font-medium tracking-tight text-[#131313]">
                   The leadership driving FUERA Tech Solutions &amp; Digital Marketing

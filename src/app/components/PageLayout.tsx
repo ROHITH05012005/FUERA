@@ -37,8 +37,10 @@ const SERVICE_LINKS = [
 function FueraLogo() {
   const navigate = useNavigate();
   return (
-    <div
-      className="cursor-pointer shrink-0 flex items-center group select-none"
+    <button
+      type="button"
+      aria-label="FUERA home"
+      className="cursor-pointer shrink-0 flex items-center group select-none bg-transparent border-0 p-0"
       onClick={() => navigate("/")}
     >
       <img
@@ -46,7 +48,7 @@ function FueraLogo() {
         alt="FUERA"
         className="h-8 sm:h-10 w-auto object-contain transition-transform group-hover:scale-105 drop-shadow-[0_4px_14px_rgba(232,28,46,0.25)]"
       />
-    </div>
+    </button>
   );
 }
 
@@ -84,7 +86,8 @@ export default function PageLayout({ children }: { children: React.ReactNode }) 
   const NAV_ITEMS = [
     { label: "Home", action: () => goHome("#home") },
     { label: "Services", action: () => goHome("#services"), hasChildren: true },
-    { label: "Work", action: () => goHome("#featured-work") },
+    { label: "Work", action: () => goHome("#work") },
+    { label: "Clients", action: () => { setMenuOpen(false); navigate("/clients"); } },
     { label: "About", action: () => navigate("/about") },
     { label: "Insights", action: () => goHome("#insights") },
     { label: "Contact", action: () => navigate("/contact") },
@@ -92,6 +95,12 @@ export default function PageLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <div className="min-h-screen bg-[#050508] text-white selection:bg-[#e81c2e] selection:text-white relative overflow-x-hidden" style={{ fontFamily: "'Inter', sans-serif" }}>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[1200] focus:rounded-full focus:bg-[#e6002a] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
+      >
+        Skip to main content
+      </a>
       
       {/* Grid Pattern Background */}
       <div className="fixed inset-0 grid-pattern pointer-events-none z-0" />
@@ -146,6 +155,8 @@ export default function PageLayout({ children }: { children: React.ReactNode }) 
               item.hasChildren ? (
                 <div key={item.label} className="relative">
                   <button
+                    type="button"
+                    aria-expanded={servicesOpen}
                     className="flex items-center gap-1.5 text-sm font-medium text-white/80 hover:text-white transition-colors py-1 cursor-pointer"
                     onClick={() => setServicesOpen(v => !v)}>
                     {item.label}
@@ -160,6 +171,7 @@ export default function PageLayout({ children }: { children: React.ReactNode }) 
                         {SERVICE_LINKS.map((item) => (
                           <button
                             key={item.path}
+                            type="button"
                             onClick={() => {
                               setServicesOpen(false);
                               navigate(item.path);
@@ -175,7 +187,7 @@ export default function PageLayout({ children }: { children: React.ReactNode }) 
                   </AnimatePresence>
                 </div>
               ) : (
-                <button key={item.label} onClick={item.action}
+                <button key={item.label} type="button" onClick={item.action}
                   className="text-sm font-medium text-white/80 hover:text-white transition-colors py-1 cursor-pointer">
                   {item.label}
                 </button>
@@ -184,12 +196,18 @@ export default function PageLayout({ children }: { children: React.ReactNode }) 
           </nav>
 
           <div className="flex items-center gap-4">
-            <button onClick={() => setModalOpen(true)}
+            <button type="button" onClick={() => setModalOpen(true)}
               className="hidden sm:inline-flex items-center gap-2 bg-[#e81c2e] hover:bg-[#d01728] text-white font-medium text-sm px-6 py-3 rounded-full transition-all duration-200 shadow-[0_4px_20px_rgba(232,28,46,0.4)] hover:scale-[1.02] cursor-pointer">
               Start a Project <ArrowRight size={15} />
             </button>
 
-            <button className="lg:hidden p-2 text-white/80 hover:text-white" onClick={() => setMenuOpen(v => !v)}>
+            <button
+              type="button"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              className="lg:hidden p-2 text-white/80 hover:text-white min-w-[44px] min-h-[44px] flex items-center justify-center"
+              onClick={() => setMenuOpen(v => !v)}
+            >
               {menuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
@@ -202,13 +220,13 @@ export default function PageLayout({ children }: { children: React.ReactNode }) 
               className="lg:hidden overflow-hidden bg-[#0a0a0d] border-b border-white/10 px-6 py-5">
               <div className="flex flex-col gap-3">
                 {NAV_ITEMS.map(item => (
-                  <button key={item.label} onClick={item.action}
+                  <button key={item.label} type="button" onClick={item.action}
                     className="text-left py-2 text-sm font-medium text-white/80 hover:text-white">
                     {item.label}
                   </button>
                 ))}
                 <div className="pt-3 border-t border-white/10">
-                  <button onClick={() => { setMenuOpen(false); setModalOpen(true); }}
+                  <button type="button" onClick={() => { setMenuOpen(false); setModalOpen(true); }}
                     className="w-full inline-flex items-center justify-center gap-2 bg-[#e81c2e] hover:bg-[#d01728] text-white font-medium text-sm px-6 py-3 rounded-full transition-all">
                     Start a Project <ArrowRight size={15} />
                   </button>
@@ -222,7 +240,7 @@ export default function PageLayout({ children }: { children: React.ReactNode }) 
       <EnquiryModal open={modalOpen} onClose={() => setModalOpen(false)} />
 
       {/* Page content */}
-      <main>{children}</main>
+      <main id="main-content" tabIndex={-1}>{children}</main>
 
       {/* Footer */}
       <footer className="bg-[#040406] text-white py-12">
@@ -233,6 +251,7 @@ export default function PageLayout({ children }: { children: React.ReactNode }) 
             {NAV_ITEMS.map((item) => (
               <button
                 key={item.label}
+                type="button"
                 onClick={item.action}
                 className="hover:text-white transition-colors cursor-pointer"
               >

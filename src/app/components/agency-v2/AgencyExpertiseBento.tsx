@@ -1,4 +1,5 @@
 import { Lightbulb, TrendingUp, Cpu } from "lucide-react";
+import { NumberOdometer, TextDecode } from "../ui/FueraMotionPrimitives";
 import { MARKETING_LEADERSHIP, TECH_LEADERSHIP } from "../../data/fueraAgencyV2Data";
 
 const WORKFLOW_ROWS = [
@@ -42,7 +43,7 @@ export default function AgencyExpertiseBento() {
           <div className="vertical-center">
             <div data-reveal="" className="tag">
               <div className="dot-square" />
-              <div>Expertise</div>
+              <TextDecode text="Expertise" durationMs={380} />
             </div>
             <div className="spacer-large" />
             <div data-reveal="" className="max-width-medium is-41rem">
@@ -75,22 +76,14 @@ export default function AgencyExpertiseBento() {
                             </p>
                             <div data-anim="fade-up" className="vcard_amount-wrap">
                               <div className="text-wrap">
-                                <div
-                                  fs-numbercount-duration="1400"
-                                  fs-numbercount-element="number"
-                                  fs-numbercount-start="0"
-                                  fs-numbercount-end="23"
-                                  className="vcard_text-amount"
-                                >
-                                  23
-                                </div>
+                                <NumberOdometer value={23} className="vcard_text-amount" durationMs={1150} />
                               </div>
                               <p className="vcard_text-amount-muted text-weight-medium">
                                 / 9 Tech + 14 Growth
                               </p>
                             </div>
                           </div>
-                          <div data-anim="progress" className="vcard_progress-bg">
+                          <div data-anim="progress" data-progress="0.86" className="vcard_progress-bg">
                             <div className="vcard_progress-fill" style={{ width: "86%" }} />
                           </div>
                         </div>
@@ -123,16 +116,7 @@ export default function AgencyExpertiseBento() {
                         </div>
                         <div data-anim="fade-up" className="pcard_body">
                           <div className="text-wrap">
-                            <div
-                              fs-numbercount-duration="1000"
-                              fs-numbercount-element="number"
-                              fs-numbercount-start="0"
-                              fs-numbercount-end="3"
-                              className="pcard_text-value"
-                            >
-                              3
-                            </div>
-                            <div className="pcard_text-value">×</div>
+                            <NumberOdometer value={3} suffix="×" className="pcard_text-value" durationMs={850} />
                           </div>
                           <p className="pcard_text-muted">Average inbound lead velocity</p>
                         </div>
@@ -219,17 +203,7 @@ export default function AgencyExpertiseBento() {
                         <div data-anim="fade-up" className="gcard_stats">
                           <div className="gcard_value-row">
                             <div className="text-wrap">
-                              <div className="pcard_text-value">+</div>
-                              <div
-                                fs-numbercount-duration="1200"
-                                fs-numbercount-element="number"
-                                fs-numbercount-start="0"
-                                fs-numbercount-end="180"
-                                className="pcard_text-value"
-                              >
-                                180
-                              </div>
-                              <div className="pcard_text-value">%</div>
+                              <NumberOdometer value={180} prefix="+" suffix="%" className="pcard_text-value" durationMs={1150} />
                             </div>
                             <div className="gcard_badge">
                               <p>420% ROI</p>
@@ -260,14 +234,14 @@ export default function AgencyExpertiseBento() {
                     <div data-anim="card-reveal" className="scard">
                       <div className="scard_inner">
                         <div data-anim="fade-up" className="scard_top-bar">
-                          <div className="scard_avatars">
+                          <div className="scard_avatars" data-avatar-fan="">
                             {executiveThumbs.map((m) => (
-                              <div key={m.name} className="scard_avatar">
-                                <img loading="lazy" src={m.image} alt={m.name} className="img object-top" />
+                              <div key={m.name} title={m.name} className="scard_avatar avatar-item">
+                                <img loading="lazy" decoding="async" src={m.image} alt={m.name} className="img object-top" />
                               </div>
                             ))}
                           </div>
-                          <p className="pcard_text-muted">50+ partner brands</p>
+                          <p className="pcard_text-muted">10+ trusted clients</p>
                         </div>
                         <div data-anim="stagger-text" className="scard_text-wrap">
                           <p className="text-muted-40">Build.</p>
@@ -343,7 +317,7 @@ export default function AgencyExpertiseBento() {
                             <p className="ocard_pill-name">AK GROUPS</p>
                           </div>
                           <div className="gcard_badge">
-                            <p>50+ Partners</p>
+                            <p>10+ Clients</p>
                           </div>
                         </div>
                       </div>

@@ -45,9 +45,9 @@ export const FUERA_CONTACT = {
 };
 
 export const STATS = [
-  { val: "50+", label: "Verified Partner Brands", sub: "Startups & Enterprises" },
+  { val: "10+", label: "Trusted Clients", sub: "Startups & Enterprises" },
   { val: "3×", label: "Average Growth Impact", sub: "Measurable Lead Velocity" },
-  { val: "12+", label: "Cities Across India", sub: "Bangalore HQ & Regional Reach" },
+  { val: "3", label: "Cities Across India", sub: "Bangalore HQ & Regional Reach" },
   { val: "100%", label: "In-House Execution", sub: "Zero Outsourcing • Strict SLAs" },
 ];
 
