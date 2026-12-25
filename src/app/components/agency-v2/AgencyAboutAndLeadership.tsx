@@ -16,8 +16,8 @@ interface ExecMember {
 
 function LeadershipRowCard({ exec, highlighted }: { exec: ExecMember; highlighted?: boolean }) {
   return (
-    <div className="rounded-2xl bg-[#f2f2f2] p-2.5 transition-all duration-300 hover:-translate-y-1">
-      <div className="rounded-xl bg-white p-4 h-full flex flex-col justify-between gap-4">
+    <div className="rounded-2xl bg-[#f2f2f2] p-2.5">
+      <div className="rounded-xl bg-white p-4 h-full flex flex-col justify-between gap-4 transition-shadow duration-300 hover:shadow-md">
         <div>
           <div className="relative w-full aspect-[4/4.2] rounded-xl overflow-hidden bg-[#ececec] mb-4">
             <img

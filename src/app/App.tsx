@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Swiper from "swiper";
 import { Keyboard, Mousewheel } from "swiper/modules";
 import "swiper/css";
@@ -12,6 +13,8 @@ import AgencyTracksAndWork from "./components/agency-v2/AgencyTracksAndWork";
 import AgencyCTAAndFooter from "./components/agency-v2/AgencyCTAAndFooter";
 import "./components/agency-v2/agencyV2.css";
 import { useSEO } from "./hooks/useSEO";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
   useSEO({
@@ -54,35 +57,62 @@ export default function App() {
     const rootEl = rootRef.current;
     if (!rootEl) return;
 
-    const observers: IntersectionObserver[] = [];
     const tickers: Array<() => void> = [];
     const swipers: Swiper[] = [];
     const mqCleanups: Array<() => void> = [];
+    const pendingScrollChecks: Array<() => void> = [];
 
-    const observeOnce = (el: Element, cb: () => void) => {
-      const obs = new IntersectionObserver(
-        (entries) => {
-          const entry = entries[entries.length - 1];
-          if (
-            entry.isIntersecting &&
-            entry.intersectionRect.height >=
-              Math.min(80, entry.boundingClientRect.height * 0.25)
-          ) {
-            obs.disconnect();
-            cb();
-          }
-        },
-        { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] }
-      );
-      obs.observe(el);
-      observers.push(obs);
+    const onRevealEnter = (el: Element, cb: () => void) => {
+      let triggered = false;
+      const fire = () => {
+        if (triggered) return;
+        triggered = true;
+        cb();
+      };
+
+      const isVisible = () => {
+        const rect = el.getBoundingClientRect();
+        return rect.top <= window.innerHeight * 0.96 && rect.bottom >= 0;
+      };
+
+      ScrollTrigger.create({
+        trigger: el,
+        start: "top 95%",
+        end: "bottom top",
+        once: true,
+        onEnter: fire,
+        onEnterBack: fire,
+      });
+
+      const checkVisible = () => {
+        if (!triggered && isVisible()) {
+          fire();
+        }
+      };
+      pendingScrollChecks.push(checkVisible);
+      requestAnimationFrame(checkVisible);
     };
+
+    const onScrollSafety = () => {
+      pendingScrollChecks.forEach((fn) => fn());
+    };
+    window.addEventListener("scroll", onScrollSafety, { passive: true });
+    window.addEventListener("resize", onScrollSafety, { passive: true });
+    const refreshTimer = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+      onScrollSafety();
+    }, 600);
+    const onLoadRefresh = () => {
+      ScrollTrigger.refresh();
+      onScrollSafety();
+    };
+    window.addEventListener("load", onLoadRefresh);
 
     const ctx = gsap.context(() => {
       if (reducedMotion) {
         gsap.set(
           "[data-anim], [hero-text], [data-hero-bg], [data-hero-visual], [data-hero-wrap], [data-hero-button], [data-stagger] > *, [data-reveal]",
-          { clearProps: "all", autoAlpha: 1 }
+          { clearProps: "all", autoAlpha: 1, opacity: 1 }
         );
         return;
       }
@@ -153,7 +183,7 @@ export default function App() {
               ease: "power3.out",
               paused: true,
             });
-            observeOnce(wrap, () => tl.play());
+            onRevealEnter(wrap, () => tl.play());
           }
         });
       }
@@ -177,7 +207,7 @@ export default function App() {
             el.textContent = Math.round(obj.v).toLocaleString("en-US");
           };
           update();
-          observeOnce(el, () => {
+          onRevealEnter(el, () => {
             gsap.to(obj, { v: endVal, duration: dur, ease: "power1.out", onUpdate: update });
           });
         });
@@ -185,13 +215,13 @@ export default function App() {
       // Bento Card Reveals (progress bars, rows, bar chart, word stagger)
       rootEl.querySelectorAll('[data-anim="card-reveal"]').forEach((card) => {
         const tl = gsap.timeline({ paused: true });
-        tl.from(card, { autoAlpha: 0, scale: 0.92, duration: 0.55, ease: "power3.out" });
+        tl.from(card, { opacity: 0, scale: 0.92, duration: 0.55, ease: "power3.out", clearProps: "opacity,transform" });
 
         const fades = card.querySelectorAll('[data-anim="fade-up"]');
         if (fades.length) {
           tl.from(
             fades,
-            { autoAlpha: 0, y: 10, duration: 0.4, stagger: 0.1, ease: "power2.out" },
+            { opacity: 0, y: 10, duration: 0.4, stagger: 0.1, ease: "power2.out", clearProps: "opacity,transform" },
             "-=0.4"
           );
         }
@@ -207,8 +237,8 @@ export default function App() {
 
         card.querySelectorAll('[data-anim="stagger-rows"]').forEach((rows) => {
           tl.from(
-            rows.children,
-            { autoAlpha: 0, x: 20, duration: 0.4, stagger: 0.1, ease: "power2.out" },
+            gsap.utils.toArray(rows.children),
+            { opacity: 0, x: 20, duration: 0.4, stagger: 0.1, ease: "power2.out", clearProps: "opacity,transform" },
             "-=0.35"
           );
         });
@@ -220,7 +250,7 @@ export default function App() {
           const years = barChart.querySelectorAll(".bcard_text-year");
           tl.from(
             years,
-            { autoAlpha: 0, y: 6, duration: 0.25, stagger: 0.05, ease: "power2.out" },
+            { opacity: 0, y: 6, duration: 0.25, stagger: 0.05, ease: "power2.out", clearProps: "opacity,transform" },
             "-=0.3"
           );
           tl.to(
@@ -232,28 +262,28 @@ export default function App() {
 
         card.querySelectorAll('[data-anim="stagger-text"]').forEach((st) => {
           tl.from(
-            st.children,
-            { autoAlpha: 0, y: 12, duration: 0.35, stagger: 0.09, ease: "power2.out" },
+            gsap.utils.toArray(st.children),
+            { opacity: 0, y: 12, duration: 0.35, stagger: 0.09, ease: "power2.out", clearProps: "opacity,transform" },
             "-=0.35"
           );
         });
 
-        observeOnce(card, () => tl.play());
+        onRevealEnter(card, () => tl.play());
       });
 
       // Orbit Ring Reveal + Orbital Ticker Float
       rootEl.querySelectorAll<HTMLElement>('[data-anim="orbit-reveal"]').forEach((orbit) => {
         const tl = gsap.timeline({ paused: true });
         const rings = orbit.querySelectorAll(".ocard_ring");
-        tl.from(orbit, { autoAlpha: 0, duration: 0.25 });
-        tl.from(rings, { scale: 0, autoAlpha: 0, duration: 0.45, ease: "back.out(2)" }, "-=0.15");
+        tl.from(orbit, { opacity: 0, duration: 0.25, clearProps: "opacity" });
+        tl.from(rings, { scale: 0, opacity: 0, duration: 0.45, ease: "back.out(2)", clearProps: "opacity,transform" }, "-=0.15");
         const centerFade = orbit.querySelector('[data-anim="fade-up"]');
         if (centerFade) {
-          tl.from(centerFade, { scale: 0, autoAlpha: 0, duration: 0.45, ease: "back.out(2)" }, "-=0.4");
+          tl.from(centerFade, { scale: 0, opacity: 0, duration: 0.45, ease: "back.out(2)", clearProps: "opacity,transform" }, "-=0.4");
         }
         const pills = orbit.querySelectorAll<HTMLElement>('[data-anim="pill-float"]');
         pills.forEach((pill) => {
-          tl.from(pill, { autoAlpha: 0, scale: 0.7, duration: 0.5, ease: "back.out(1.5)" }, "-=0.35");
+          tl.from(pill, { opacity: 0, scale: 0.7, duration: 0.5, ease: "back.out(1.5)", clearProps: "opacity,transform" }, "-=0.35");
         });
 
         tl.call(() => {
@@ -288,7 +318,7 @@ export default function App() {
           });
         });
 
-        observeOnce(orbit, () => tl.play());
+        onRevealEnter(orbit, () => tl.play());
       });
 
       // Dual Pill Marquees Inside Bento Card 3
@@ -334,30 +364,36 @@ export default function App() {
       // Section Reveal & Stagger Animations
       rootEl.querySelectorAll("[data-reveal]").forEach((el) => {
         const mode = el.getAttribute("data-reveal") || "up";
-        const fromVars: gsap.TweenVars = { autoAlpha: 0, duration: 0.9, ease: "power3.out" };
+        const fromVars: gsap.TweenVars = {
+          opacity: 0,
+          duration: 0.85,
+          ease: "power3.out",
+          clearProps: "opacity,transform",
+        };
         if (mode === "scale") {
           fromVars.scale = parseFloat(el.getAttribute("data-reveal-scale") || "0.94");
         } else if (mode === "right") {
-          fromVars.x = "4rem";
+          fromVars.x = "3.5rem";
         } else {
-          fromVars.y = 36;
+          fromVars.y = 32;
         }
         const tl = gsap.from(el, { ...fromVars, paused: true });
-        observeOnce(el, () => tl.play());
+        onRevealEnter(el, () => tl.play());
       });
 
       rootEl.querySelectorAll("[data-stagger]").forEach((group) => {
-        const children = group.children;
+        const children = gsap.utils.toArray<Element>(group.children);
         if (children.length) {
           const tl = gsap.from(children, {
-            autoAlpha: 0,
-            y: 26,
+            opacity: 0,
+            y: 24,
             duration: 0.55,
             stagger: 0.08,
             ease: "power3.out",
+            clearProps: "opacity,transform",
             paused: true,
           });
-          observeOnce(group, () => tl.play());
+          onRevealEnter(group, () => tl.play());
         }
       });
     }, rootEl);
@@ -459,10 +495,14 @@ export default function App() {
 
     return () => {
       document.documentElement.classList.remove("agency-v2-active");
-      observers.forEach((o) => o.disconnect());
+      window.clearTimeout(refreshTimer);
+      window.removeEventListener("scroll", onScrollSafety);
+      window.removeEventListener("resize", onScrollSafety);
+      window.removeEventListener("load", onLoadRefresh);
       tickers.forEach((fn) => gsap.ticker.remove(fn));
       swipers.forEach((s) => s.destroy(true, true));
       mqCleanups.forEach((fn) => fn());
+      ScrollTrigger.getAll().forEach((st) => st.kill());
       ctx.revert();
     };
   }, [reducedMotion]);
